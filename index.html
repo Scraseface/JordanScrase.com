@@ -114,14 +114,16 @@
       font-family: 'Inter', sans-serif;
     }
 
-    /* Scorpios-inspired full-bleed opening video that compresses into the 80px top header */
-    #hero-scroll-stage {
+    /* Scorpios-inspired full-bleed opening headers that compress into the 80px top header */
+    #hero-scroll-stage,
+    .page-hero-stage {
       height: calc(200vh - 80px);
       position: relative;
       pointer-events: none;
     }
 
-    #hero-sticky-viewport {
+    #hero-sticky-viewport,
+    .page-hero-sticky {
       position: sticky;
       top: 0;
       height: 100vh;
@@ -131,7 +133,8 @@
       pointer-events: none;
     }
 
-    #hero-frame {
+    #hero-frame,
+    .page-hero-frame {
       position: absolute;
       top: 0;
       left: 0;
@@ -143,12 +146,14 @@
       pointer-events: auto;
     }
 
-    #hero-media-layer {
+    #hero-media-layer,
+    .page-hero-media {
       will-change: transform, opacity;
       transform-origin: center 25%;
     }
 
-    #hero-morph-logo-wrap {
+    #hero-morph-logo-wrap,
+    .page-hero-logo-wrap {
       position: absolute;
       left: 50%;
       top: 50%;
@@ -159,8 +164,9 @@
       pointer-events: auto;
     }
 
-    /* Pull Overview section flush with the bottom edge of the shrinking video header */
-    #section-summary {
+    /* Pull content flush with the bottom edge of the shrinking 100vh header */
+    #section-summary,
+    .page-content-after-hero {
       margin-top: calc(-100vh + 80px);
     }
 
@@ -530,43 +536,46 @@
         }
       ],
 
-      // Weddings & Corporate Packages (Up to 5-Piece Band Including Jordan as Singer)
+      // Weddings & Corporate Production Packages (Up to 5-Piece Band Including Jordan as Singer)
       weddingPackages: [
         {
-          tier: "Format 01 · Ceremony & Drinks",
+          tier: "Package 01 · Intimate",
           title: "Solo & Acoustic Duo",
-          idealFor: "Aisle Walks · Champagne Receptions · Intimate Dining",
-          description: "Stripped-back high-tenor vocals with acoustic guitar or piano—crafted for intimate moments, sunlit terraces, and private dining.",
+          idealFor: "Ceremonies · Champagne Receptions · Executive Dinners",
+          specs: "1–2 Performers · 2 × 45 min Sets · Compact PA",
+          description: "Stripped-back high-tenor vocals with acoustic guitar or piano—crafted for aisle walks, sunlit terraces, and intimate private dining.",
           highlights: [
-            "Bespoke aisle & first-dance song arrangements",
-            "Compact, discreet PA system for indoor or outdoor spaces",
-            "Custom setlists & UK or international destination travel"
+            "Bespoke aisle, first-dance, or keynote entrance arrangement",
+            "Discreet, concert-grade PA system for indoor or outdoor spaces",
+            "Custom setlist curated around your venue & schedule"
           ],
           inquirySubject: "Weddings & Corporate — Solo",
           comingSoon: false
         },
         {
-          tier: "Format 02 · Dinner & Reception",
+          tier: "Package 02 · Signature",
           title: "3–4 Piece Ensemble",
-          idealFor: "Cocktail Hours · Corporate Dinners · Estate Receptions",
-          description: "A warm, sophisticated live ensemble led by Jordan on vocals alongside keys, guitar, and rhythm—bridging background elegance and upbeat groove.",
+          idealFor: "Cocktail Hours · Estate Receptions · Corporate Galas",
+          specs: "3–4 Musicians · 2 × 60 min Sets · Sound & Lighting",
+          description: "A warm, sophisticated live ensemble led by Jordan on vocals alongside keys, guitar, and rhythm—bridging dinner elegance and upbeat groove.",
           highlights: [
-            "Tailored soul, acoustic pop & timeless classics",
-            "Full sound engineering & seamless venue coordination",
-            "UK & European travel included in bespoke quotes"
+            "Tailored soul, acoustic pop, Motown & timeless classics",
+            "Full sound engineering & seamless venue production management",
+            "UK, European & international destination travel options"
           ],
           inquirySubject: "Weddings & Corporate — 3–4 Piece Ensemble",
           comingSoon: false
         },
         {
-          tier: "Format 03 · Headline Evening",
+          tier: "Package 03 · Headline Production",
           title: "5-Piece Live Band",
-          idealFor: "Evening Parties · Corporate Galas · Headline Sets",
-          description: "Concert-calibre live production with Jordan on lead vocals, Nord keys, guitar, bass, and drums—built to fill the floor all night.",
+          idealFor: "Evening Parties · Awards Nights · Headline Showcases",
+          specs: "5-Piece Band · 2 × 60 min Sets · Full Concert Rig",
+          description: "Full-scale live concert production with Jordan on lead vocals, Nord keys, guitar, bass, and drums—engineered to fill the floor all night.",
           highlights: [
             "Full 5-piece frontline band including Jordan on lead vocals",
-            "Concert-grade PA, stage lighting & musical direction",
-            "Optional DJ & late-night vocal/sax afterparty add-on"
+            "Concert-grade PA, stage wash lighting & musical direction",
+            "Seamless changeover & background music between live sets"
           ],
           inquirySubject: "Weddings & Corporate — Full Band",
           comingSoon: false
@@ -745,9 +754,10 @@
         </button>
 
         <nav class="hidden xl:flex items-center gap-6 text-[11px] uppercase tracking-editorial">
-          <button onclick="scrollToSection('section-stage')" class="chrome-link transition-colors">Stage</button>
-          <button onclick="scrollToSection('section-singer')" class="chrome-link transition-colors">Live Music</button>
-          <button onclick="scrollToSection('section-model')" class="chrome-link transition-colors">Editorial</button>
+          <button onclick="navigateToView('home')" data-nav-view="home" class="chrome-link nav-view-btn transition-colors border-b border-current pb-0.5">Overview</button>
+          <button onclick="navigateToView('stage')" data-nav-view="stage" class="chrome-link nav-view-btn transition-colors border-b border-transparent pb-0.5">Stage</button>
+          <button onclick="navigateToView('live-music')" data-nav-view="live-music" class="chrome-link nav-view-btn transition-colors border-b border-transparent pb-0.5">Live Music</button>
+          <button onclick="navigateToView('editorial')" data-nav-view="editorial" class="chrome-link nav-view-btn transition-colors border-b border-transparent pb-0.5">Editorial</button>
         </nav>
       </div>
 
@@ -1091,34 +1101,54 @@
     </section>
 
     <!-- ===================================================================
-         4. ACT 1 · STAGE SECTION (CONCISE EDITORIAL BANNER + BUYER PROFILE)
+         4. ACT 1 · STAGE SECTION (FULL-SCREEN VIDEO HEADER -> 80PX HEADER + CONTENT)
          =================================================================== -->
-    <section id="section-stage" class="scroll-mt-20 border-t border-espresso/12">
-      <div id="stage-hero-banner" class="relative h-[340px] sm:h-[420px] overflow-hidden bg-espresso">
-        <img
-          src="12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2427.jpg"
-          onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=STAGE')"
-          alt="Jordan Scrase — Stage Production Banner"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/45 to-espresso/20"></div>
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-full relative flex flex-col justify-end pb-10 sm:pb-14">
-          <p class="text-[11px] uppercase tracking-wideEditorial text-goldAccent mb-2">
-            01 · Theatre · Touring · Screen
-          </p>
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl font-light uppercase tracking-editorial text-creamText">
-              Stage
-            </h2>
-            <p class="font-serif italic text-base sm:text-xl text-creamText/85 max-w-md">
-              High-tenor vocalist, actor-musician, and leading-man performer across international tours and UK theatre.
-            </p>
+    <section id="section-stage" class="scroll-mt-0">
+      <div id="stage-hero-stage" class="page-hero-stage">
+        <div class="page-hero-sticky">
+          <div id="stage-hero-frame" class="page-hero-frame">
+            <div id="stage-hero-media" class="page-hero-media absolute inset-0 w-full h-full bg-espresso">
+              <video
+                id="stage-promo-video"
+                src="9fb52ad4-e04a-4426-a8a3-e599a1537ab2.MP4"
+                autoplay
+                muted
+                loop
+                playsinline
+                webkit-playsinline
+                preload="auto"
+                class="w-full h-full object-cover grayscale contrast-115 brightness-90"
+              ></video>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/25 to-espresso/45 pointer-events-none"></div>
+
+            <div id="stage-morph-logo-wrap" class="page-hero-logo-wrap flex flex-col items-center text-center px-6">
+              <p class="hero-kicker text-[10px] sm:text-xs uppercase tracking-wideEditorial text-goldAccent mb-3 sm:mb-4 whitespace-nowrap">
+                01 · THEATRE · TOURING · SCREEN
+              </p>
+              <h2
+                onclick="scrollToTop()"
+                class="cursor-pointer font-serif text-5xl sm:text-7xl md:text-8xl font-normal uppercase tracking-editorial text-creamText whitespace-nowrap"
+              >
+                STAGE
+              </h2>
+              <p class="hero-statement font-serif italic text-lg sm:text-2xl text-creamText/85 mt-4 whitespace-nowrap">
+                “High-tenor vocalist &amp; leading-man performer.”
+              </p>
+            </div>
+
+            <div class="hero-scroll-cue absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
+              <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
+                Scroll to Enter
+              </span>
+              <span class="w-px h-9 bg-gradient-to-b from-goldAccent to-transparent scroll-cue-line"></span>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Stage Content & Expandable CV on Warm Limestone Canvas -->
-      <div id="stage-content-wrap" class="relative z-10 bg-limestone text-espresso border-t border-espresso/12 py-16 sm:py-24">
+      <div id="stage-content-wrap" class="page-content-after-hero relative z-10 bg-limestone text-espresso border-t border-espresso/12 py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-6 sm:px-10 space-y-16 sm:space-y-20">
           <!-- Minimal Bio + Spotlight + CV Drawer Trigger -->
           <div class="border-b border-espresso/12 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -1322,172 +1352,139 @@
     </section>
 
     <!-- ===================================================================
-         5. ACT 2 · LIVE MUSIC SECTION (CONCISE BANNER + BOOKABLE LINEUPS)
+         5. ACT 2 · LIVE MUSIC PRODUCTION HOUSE (FULL-SCREEN HEADER -> 80PX HEADER)
          =================================================================== -->
-    <section id="section-singer" class="scroll-mt-20 border-t border-white/10">
-      <div id="music-hero-banner" class="relative h-[340px] sm:h-[420px] overflow-hidden bg-espresso">
-        <img
-          src="DSC03810.png"
-          onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=LIVE+MUSIC')"
-          alt="Outdoor Full Band Stage & Backline Setup"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/45 to-espresso/20"></div>
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-full relative flex flex-col justify-end pb-10 sm:pb-14">
-          <p class="text-[11px] uppercase tracking-wideEditorial text-goldAccent mb-2">
-            02 · Weddings &amp; Corporate · Solo to 5-Piece Band
-          </p>
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl font-light uppercase tracking-editorial text-creamText">
-              Live Music
-            </h2>
-            <p class="font-serif italic text-base sm:text-xl text-creamText/85 max-w-md">
-              Bespoke live productions for weddings, corporate galas, and private events across the UK &amp; Europe.
-            </p>
+    <section id="section-singer" class="scroll-mt-0">
+      <div id="music-hero-stage" class="page-hero-stage">
+        <div class="page-hero-sticky">
+          <div id="music-hero-frame" class="page-hero-frame">
+            <div id="music-hero-media" class="page-hero-media absolute inset-0 w-full h-full bg-espresso">
+              <img
+                src="DSC03810.png"
+                onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=LIVE+MUSIC')"
+                alt="Live Music Production Stage & Backline Setup"
+                class="w-full h-full object-cover object-center grayscale contrast-115 brightness-90"
+              />
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/25 to-espresso/45 pointer-events-none"></div>
+
+            <div id="music-morph-logo-wrap" class="page-hero-logo-wrap flex flex-col items-center text-center px-6">
+              <p class="hero-kicker text-[10px] sm:text-xs uppercase tracking-wideEditorial text-goldAccent mb-3 sm:mb-4 whitespace-nowrap">
+                02 · PRODUCTION HOUSE · WEDDINGS &amp; CORPORATE
+              </p>
+              <h2
+                onclick="scrollToTop()"
+                class="cursor-pointer font-serif text-5xl sm:text-7xl md:text-8xl font-normal uppercase tracking-editorial text-creamText whitespace-nowrap"
+              >
+                LIVE MUSIC
+              </h2>
+              <p class="hero-statement font-serif italic text-lg sm:text-2xl text-creamText/85 mt-4 whitespace-nowrap">
+                “Turnkey live music packages for your event.”
+              </p>
+            </div>
+
+            <div class="hero-scroll-cue absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
+              <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
+                Scroll to Enter
+              </span>
+              <span class="w-px h-9 bg-gradient-to-b from-goldAccent to-transparent scroll-cue-line"></span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Live Music Experience & Lineups -->
-      <div id="music-content-wrap" class="relative z-10 bg-espresso text-creamText border-t border-white/10 py-16 sm:py-24">
+      <!-- Production Packages & Configurator -->
+      <div id="music-content-wrap" class="page-content-after-hero relative z-10 bg-espresso text-creamText border-t border-white/10 py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-6 sm:px-10 space-y-16 sm:space-y-20">
-          <!-- Bookable Live Music Lineups (Top of Section for Immediate Clarity) -->
-          <div class="space-y-12">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-10">
+          <!-- Bookable Production Packages -->
+          <div class="space-y-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-8">
               <div class="space-y-3 max-w-2xl">
                 <p class="text-[11px] uppercase tracking-wideEditorial text-goldAccent">
-                  Bespoke Live Productions · UK &amp; Worldwide
+                  Jordan Scrase Productions · Direct Event Booking
                 </p>
                 <h3 class="font-serif text-3xl sm:text-5xl font-light text-creamText leading-tight">
-                  Choose Your Live Lineup
+                  Build &amp; Book Your Event Package
                 </h3>
                 <p class="text-sm sm:text-base text-creamText/75 font-light leading-relaxed">
-                  Every production includes concert-grade sound engineering, musical direction, custom song arrangements, and travel across the UK, Europe, and destination venues.
+                  Choose your event type, select a production package below, and add optional extras—every booking includes sound engineering, musical direction, and full venue coordination.
                 </p>
               </div>
-              <span class="text-[11px] uppercase tracking-editorial text-white/55">
-                2026 &amp; 2027 Dates Open
-              </span>
+
+              <!-- Event Type Switcher (Wedding vs Corporate) -->
+              <div class="flex flex-col sm:items-end gap-2">
+                <span class="text-[10px] font-mono uppercase tracking-wideEditorial text-white/50">Event Type</span>
+                <div class="inline-flex border border-white/20 bg-charcoal p-1">
+                  <button type="button" onclick="setProductionEventType('Wedding')" data-event-type="Wedding" class="prod-event-btn px-5 py-2 text-[11px] uppercase tracking-editorial bg-creamText text-espresso font-medium transition-colors">
+                    Wedding
+                  </button>
+                  <button type="button" onclick="setProductionEventType('Corporate / Gala')" data-event-type="Corporate / Gala" class="prod-event-btn px-5 py-2 text-[11px] uppercase tracking-editorial text-creamText/75 hover:text-creamText transition-colors">
+                    Corporate / Gala
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div id="wedding-packages-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <!-- Populated dynamically from ARTIST_CONFIG.weddingPackages -->
             </div>
 
-            <!-- Included Production Spec Bar + Late-Night DJ Add-On -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
-              <div class="lg:col-span-8 bg-charcoal border border-white/10 p-6 sm:p-7 grid grid-cols-2 sm:grid-cols-4 gap-5 text-xs">
+            <!-- Interactive Production Add-Ons & Live Package Summary Bar -->
+            <div class="bg-charcoal border border-white/12 p-6 sm:p-8 space-y-6">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
                 <div>
-                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-goldAccent mb-1">01 · Sound</span>
-                  <span class="text-creamText/85 font-light">Concert-grade PA &amp; engineering</span>
+                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-goldAccent mb-1">Customise Your Production</span>
+                  <h4 class="font-serif text-2xl text-creamText font-light">Optional Production Add-Ons</h4>
                 </div>
-                <div>
-                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-goldAccent mb-1">02 · Music</span>
-                  <span class="text-creamText/85 font-light">Bespoke aisle &amp; first-dance charts</span>
-                </div>
-                <div>
-                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-goldAccent mb-1">03 · Lighting</span>
-                  <span class="text-creamText/85 font-light">Stage wash &amp; evening atmosphere</span>
-                </div>
-                <div>
-                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-goldAccent mb-1">04 · Travel</span>
-                  <span class="text-creamText/85 font-light">UK, Europe &amp; destination venues</span>
-                </div>
+                <span class="text-xs text-white/55">Click to include with your selected package</span>
               </div>
-              <div class="lg:col-span-4 bg-charcoal border border-white/10 p-6 sm:p-7 flex flex-col justify-between gap-3">
-                <div>
-                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-goldAccent mb-1">Optional Add-On</span>
-                  <p class="font-serif text-lg text-creamText">Late-Night DJ &amp; Live Vocal / Sax</p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button type="button" onclick="toggleProductionAddon(this, 'Ceremony / Drinks Acoustic Set')" class="prod-addon-btn text-left p-4 border border-white/15 hover:border-goldAccent/60 transition-colors flex items-start justify-between gap-3">
+                  <div>
+                    <span class="block text-xs font-medium text-creamText">Ceremony / Drinks Acoustic Set</span>
+                    <span class="block text-[11px] text-white/55 mt-1">Live vocal + acoustic guitar/piano before dinner</span>
+                  </div>
+                  <span class="addon-indicator text-goldAccent text-sm font-mono">+</span>
+                </button>
+
+                <button type="button" onclick="toggleProductionAddon(this, 'Late-Night DJ & Live Vocal / Sax')" class="prod-addon-btn text-left p-4 border border-white/15 hover:border-goldAccent/60 transition-colors flex items-start justify-between gap-3">
+                  <div>
+                    <span class="block text-xs font-medium text-creamText">Late-Night DJ &amp; Live Vocal / Sax</span>
+                    <span class="block text-[11px] text-white/55 mt-1">Seamless band-to-DJ transition until curfew</span>
+                  </div>
+                  <span class="addon-indicator text-goldAccent text-sm font-mono">+</span>
+                </button>
+
+                <button type="button" onclick="toggleProductionAddon(this, 'Bespoke Song / Branded Arrangement')" class="prod-addon-btn text-left p-4 border border-white/15 hover:border-goldAccent/60 transition-colors flex items-start justify-between gap-3">
+                  <div>
+                    <span class="block text-xs font-medium text-creamText">Bespoke Song Arrangement</span>
+                    <span class="block text-[11px] text-white/55 mt-1">Custom first dance or corporate walk-on track</span>
+                  </div>
+                  <span class="addon-indicator text-goldAccent text-sm font-mono">+</span>
+                </button>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="text-xs text-creamText/80 space-y-1">
+                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-goldAccent">Current Selection</span>
+                  <p id="production-selection-summary" class="text-sm text-creamText">
+                    Wedding · 5-Piece Live Band (No add-ons selected)
+                  </p>
                 </div>
-                <button onclick="openBookingWithSubject('Weddings & Corporate — Full Band')" class="text-left text-[11px] uppercase tracking-editorial text-goldAccent hover:text-creamText transition-colors">
-                  Include in Lineup Quote &rarr;
+                <button type="button" onclick="bookSelectedProductionPackage()" class="px-8 py-4 bg-creamText text-espresso text-[11px] uppercase tracking-editorial font-medium hover:bg-goldAccent transition-colors whitespace-nowrap">
+                  Book This Package &rarr;
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Step 1: IMG_4267.JPEG With Live Band & Production Info -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pt-16 border-t border-white/10">
-            <div class="lg:col-span-5">
-              <div onclick="openSinglePhotoLightbox('IMG_4267.JPEG', 'Live Ensemble & Frontline Vocals', 'Weddings & Corporate')" class="gallery-card group cursor-pointer aspect-[4/3] overflow-hidden bg-charcoal border border-white/12">
-                <img
-                  src="IMG_4267.JPEG"
-                  onerror="smartImgFallback(this, 'https://placehold.co/900x675/1D1B19/F4F1EA?text=Live+Ensemble+%E2%80%94+IMG_4267')"
-                  alt="Jordan Scrase Live Ensemble Performance"
-                  class="w-full h-full object-cover"
-                />
-              </div>
-              <p class="text-[11px] uppercase tracking-editorial text-white/55 mt-3">
-                Live Ensemble &amp; Frontline Vocals
-              </p>
-            </div>
-
-            <div class="lg:col-span-7 space-y-6 text-creamText/85 font-light leading-relaxed text-base sm:text-[17px]">
-              <p class="text-[11px] uppercase tracking-wideEditorial text-goldAccent">Weddings &amp; Corporate Production</p>
-              <h3 class="font-serif text-3xl sm:text-5xl text-creamText leading-tight font-light">
-                Concert-calibre live music tailored to your event.
-              </h3>
-              <p>
-                Drawing on international touring experience as High Tenor &amp; Show Captain for <strong>The 12 Tenors</strong> and headline cruise residencies with <strong>Viking Cruises</strong>, Jordan Scrase Productions delivers high-energy live music lineups across the UK, Europe, and worldwide.
-              </p>
-              <p>
-                From intimate solo or duo acoustic sets up to a full 5-piece live band including Jordan on lead vocals, Nord keys, guitars, bass, and drums, every production includes concert-grade sound engineering and bespoke song arrangements.
-              </p>
-              <div class="pt-3 flex flex-wrap items-center gap-4">
-                <button onclick="openBookingWithSubject('Weddings & Corporate — Full Band')" class="px-8 py-4 bg-creamText text-espresso text-[11px] uppercase tracking-editorial font-medium hover:bg-goldAccent transition-colors">
-                  Check Availability &rarr;
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 2: IMG_4269.JPEG With Acoustic / Open-Air Set Info -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pt-16 border-t border-white/10">
-            <div class="lg:col-span-7 lg:order-1 order-2 space-y-6 text-creamText/85 font-light leading-relaxed text-base sm:text-[17px]">
-              <p class="text-[11px] uppercase tracking-wideEditorial text-goldAccent">Ceremonies · Receptions · Destination</p>
-              <h3 class="font-serif text-3xl sm:text-5xl text-creamText leading-tight font-light">
-                Open-air sets, sunset drinks &amp; intimate moments.
-              </h3>
-              <p>
-                Whether performing stripped-back acoustic soul and modern classics for a wedding aisle walk, a sunlit terrace drinks reception, or an executive corporate dinner, each set is shaped around the atmosphere of your venue.
-              </p>
-              <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/10 text-xs">
-                <div>
-                  <span class="block uppercase tracking-editorial text-white/50 mb-1">Vocal Range</span>
-                  <span class="text-creamText text-base font-serif">High Tenor (A2–G5)</span>
-                </div>
-                <div>
-                  <span class="block uppercase tracking-editorial text-white/50 mb-1">Formats</span>
-                  <span class="text-creamText text-base font-serif">Solo · Duo · 5-Piece Band</span>
-                </div>
-                <div>
-                  <span class="block uppercase tracking-editorial text-white/50 mb-1">Territories</span>
-                  <span class="text-creamText text-base font-serif">UK · Europe · Worldwide</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 lg:order-2 order-1">
-              <div onclick="openSinglePhotoLightbox('IMG_4269.JPEG', 'Sunset & Open-Air Live Performance', 'Destination & Outdoor')" class="gallery-card group cursor-pointer aspect-[4/3] overflow-hidden bg-charcoal border border-white/12">
-                <img
-                  src="IMG_4269.JPEG"
-                  onerror="smartImgFallback(this, 'https://placehold.co/900x675/1D1B19/F4F1EA?text=Open-Air+Live+Set+%E2%80%94+IMG_4269')"
-                  alt="Jordan Scrase Open-Air Sunset Vocal Performance"
-                  class="w-full h-full object-cover"
-                />
-              </div>
-              <p class="text-[11px] uppercase tracking-editorial text-white/55 mt-3">
-                Sunset &amp; Open-Air Live Performance
-              </p>
-            </div>
-          </div>
-
-          <!-- Consolidated 6-Photo Outdoor Band Gallery -->
-          <div class="pt-16 border-t border-white/10">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
+          <!-- Live Band & Event Gallery (Visual Proof Directly Below Packages) -->
+          <div class="pt-12 border-t border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
               <div>
-                <p class="text-[11px] uppercase tracking-editorial text-goldAccent mb-2">On Stage</p>
-                <h3 class="font-serif text-3xl sm:text-5xl font-light text-creamText">Outdoor &amp; Full Band Gallery</h3>
+                <p class="text-[11px] uppercase tracking-editorial text-goldAccent mb-2">Productions in Action</p>
+                <h3 class="font-serif text-3xl sm:text-4xl font-light text-creamText">Live Band &amp; Event Gallery</h3>
               </div>
               <span class="text-[11px] uppercase tracking-editorial text-white/50">Click any frame to enlarge</span>
             </div>
@@ -1501,44 +1498,59 @@
     </section>
 
     <!-- ===================================================================
-         6. ACT 3 · EDITORIAL SECTION (CONCISE BANNER + ALABASTER GALLERY)
+         6. ACT 3 · EDITORIAL SECTION (FULL-SCREEN HEADER -> 80PX HEADER + GALLERY)
          =================================================================== -->
-    <section id="section-model" class="scroll-mt-20 border-t border-espresso/12">
-      <div id="model-hero-banner" class="relative h-[340px] sm:h-[420px] overflow-hidden bg-espresso">
-        <!-- Ambient Full-Bleed Backdrop -->
-        <img
-          src="_V5A7855.jpg"
-          onerror="smartImgFallback(this, '')"
-          alt=""
-          aria-hidden="true"
-          class="hidden md:block absolute inset-0 w-full h-full object-cover object-center scale-125 blur-2xl brightness-75 contrast-110 opacity-75 pointer-events-none"
-        />
-        <!-- Main Crisp Centre Portrait -->
-        <div class="relative w-full h-full flex items-center justify-center">
-          <img
-            src="_V5A7855.jpg"
-            onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=EDITORIAL')"
-            alt="Jordan Scrase — Editorial Banner"
-            class="w-full md:w-[54vw] md:max-w-[760px] h-full object-cover object-[center_20%] md:[mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]"
-          />
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/40 to-espresso/20"></div>
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-full absolute inset-0 flex flex-col justify-end pb-10 sm:pb-14">
-          <p class="text-[11px] uppercase tracking-wideEditorial text-goldAccent mb-2">
-            03 · Lookbooks · Campaigns · Portraiture
-          </p>
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl font-light uppercase tracking-editorial text-creamText">
-              Editorial
-            </h2>
-            <p class="font-serif italic text-base sm:text-xl text-creamText/85 max-w-md">
-              Represented by Mustard Models for editorial portraiture and commercial campaigns.
-            </p>
+    <section id="section-model" class="scroll-mt-0">
+      <div id="model-hero-stage" class="page-hero-stage">
+        <div class="page-hero-sticky">
+          <div id="model-hero-frame" class="page-hero-frame">
+            <div id="model-hero-media" class="page-hero-media absolute inset-0 w-full h-full bg-espresso">
+              <!-- Ambient Full-Bleed Backdrop -->
+              <img
+                src="_V5A7855.jpg"
+                onerror="smartImgFallback(this, '')"
+                alt=""
+                aria-hidden="true"
+                class="hidden md:block absolute inset-0 w-full h-full object-cover object-center scale-125 blur-2xl brightness-75 contrast-110 opacity-75 pointer-events-none"
+              />
+              <!-- Main Crisp Centre Portrait -->
+              <div class="relative w-full h-full flex items-center justify-center">
+                <img
+                  src="_V5A7855.jpg"
+                  onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=EDITORIAL')"
+                  alt="Jordan Scrase — Editorial Header"
+                  class="w-full md:w-[54vw] md:max-w-[760px] h-full object-cover object-[center_20%] md:[mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]"
+                />
+              </div>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/25 to-espresso/45 pointer-events-none"></div>
+
+            <div id="model-morph-logo-wrap" class="page-hero-logo-wrap flex flex-col items-center text-center px-6">
+              <p class="hero-kicker text-[10px] sm:text-xs uppercase tracking-wideEditorial text-goldAccent mb-3 sm:mb-4 whitespace-nowrap">
+                03 · LOOKBOOKS · CAMPAIGNS · PORTRAITURE
+              </p>
+              <h2
+                onclick="scrollToTop()"
+                class="cursor-pointer font-serif text-5xl sm:text-7xl md:text-8xl font-normal uppercase tracking-editorial text-creamText whitespace-nowrap"
+              >
+                EDITORIAL
+              </h2>
+              <p class="hero-statement font-serif italic text-lg sm:text-2xl text-creamText/85 mt-4 whitespace-nowrap">
+                “Represented by Mustard Models.”
+              </p>
+            </div>
+
+            <div class="hero-scroll-cue absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
+              <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
+                Scroll to Enter
+              </span>
+              <span class="w-px h-9 bg-gradient-to-b from-goldAccent to-transparent scroll-cue-line"></span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div id="model-content-wrap" class="relative z-10 bg-alabaster text-espresso border-t border-espresso/12 py-16 sm:py-24">
+      <div id="model-content-wrap" class="page-content-after-hero relative z-10 bg-alabaster text-espresso border-t border-espresso/12 py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-6 sm:px-10">
           <!-- Section Header -->
           <div class="border-b border-espresso/12 pb-10 mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -1689,7 +1701,7 @@
     <!-- ===================================================================
          9. START A CREATIVE PROCESS — BOOKING & INQUIRY SECTION
          =================================================================== -->
-    <section id="section-contact" class="scroll-mt-20 bg-alabaster text-espresso border-t border-espresso/12 py-16 sm:py-24">
+    <section id="section-contact" class="scroll-mt-20 bg-alabaster text-espresso border-t border-espresso/12 pt-28 sm:pt-32 pb-16 sm:pb-24">
       <div class="max-w-7xl mx-auto px-6 sm:px-10">
         <div class="border-b border-espresso/12 pb-8 mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -2208,39 +2220,8 @@
         `).join('');
       }
 
-      // Render Weddings & Corporate Packages
-      const packagesGrid = document.getElementById('wedding-packages-grid');
-      if (packagesGrid && ARTIST_CONFIG.weddingPackages) {
-        packagesGrid.innerHTML = ARTIST_CONFIG.weddingPackages.map(pkg => `
-          <article class="bg-charcoal border border-white/12 hover:border-goldAccent/60 p-8 sm:p-10 flex flex-col justify-between space-y-8 transition-colors">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] uppercase tracking-editorial text-goldAccent">${pkg.tier}</span>
-                ${pkg.comingSoon ? '<span class="px-3 py-1 border border-white/15 text-[10px] uppercase tracking-editorial text-goldAccent">Coming Soon</span>' : ''}
-              </div>
-              <h4 class="font-serif text-3xl font-light text-creamText">${pkg.title}</h4>
-              <p class="text-[11px] uppercase tracking-editorial text-white/55">${pkg.idealFor}</p>
-              <p class="text-sm text-creamText/80 font-light leading-relaxed">${pkg.description}</p>
-              <ul class="space-y-2.5 pt-4 border-t border-white/10 text-xs text-creamText/75 font-light">
-                ${pkg.highlights.map(item => `
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-goldAccent mt-0.5">&bull;</span>
-                    <span>${item}</span>
-                  </li>
-                `).join('')}
-              </ul>
-            </div>
-            <div>
-              <button
-                onclick="openBookingWithSubject('${pkg.inquirySubject}')"
-                class="w-full py-4 px-5 text-[11px] uppercase tracking-editorial font-medium transition-colors ${pkg.comingSoon ? 'border border-white/25 text-creamText hover:border-goldAccent hover:text-goldAccent' : 'bg-creamText text-espresso hover:bg-goldAccent'}"
-              >
-                ${pkg.comingSoon ? 'Register Early Interest' : 'Check Availability / Request Lineup &rarr;'}
-              </button>
-            </div>
-          </article>
-        `).join('');
-      }
+      // Render Weddings & Corporate Production Packages
+      renderProductionPackages();
 
       // Render Modelling Gallery
       renderPortfolioGrid();
@@ -2376,24 +2357,51 @@
       }
     }
 
-    // Sticky Scroll-Down Morph: Full-Screen Video Compresses Into 80px Top Header + Adaptive Light/Dark Header Chrome
+    // Sticky Scroll-Down Morph: Full-Screen Headers Across Home, Stage, Live Music & Editorial Compress Into 80px Top Header
     function initHeroScrollReveal() {
-      const stage = document.getElementById('hero-scroll-stage');
-      const frame = document.getElementById('hero-frame');
-      const mediaLayer = document.getElementById('hero-media-layer');
-      const morphLogoWrap = document.getElementById('hero-morph-logo-wrap');
-      const heroKicker = document.getElementById('hero-kicker');
-      const heroStatement = document.getElementById('hero-statement');
-      const heroScrollCue = document.getElementById('hero-scroll-cue');
-      const heroSoundBtn = document.getElementById('hero-sound-btn');
       const headerCenterLogo = document.getElementById('header-center-logo');
       const topChrome = document.getElementById('top-chrome');
-      const summarySection = document.getElementById('section-summary');
+      const heroSoundBtn = document.getElementById('hero-sound-btn');
+
+      const heroConfigs = {
+        home: {
+          stage: document.getElementById('hero-scroll-stage'),
+          frame: document.getElementById('hero-frame'),
+          mediaLayer: document.getElementById('hero-media-layer'),
+          morphLogoWrap: document.getElementById('hero-morph-logo-wrap'),
+          content: document.getElementById('section-summary'),
+          kicker: document.getElementById('hero-kicker'),
+          statement: document.getElementById('hero-statement'),
+          scrollCue: document.getElementById('hero-scroll-cue'),
+          hasSoundBtn: true
+        },
+        stage: {
+          stage: document.getElementById('stage-hero-stage'),
+          frame: document.getElementById('stage-hero-frame'),
+          mediaLayer: document.getElementById('stage-hero-media'),
+          morphLogoWrap: document.getElementById('stage-morph-logo-wrap'),
+          content: document.getElementById('stage-content-wrap')
+        },
+        'live-music': {
+          stage: document.getElementById('music-hero-stage'),
+          frame: document.getElementById('music-hero-frame'),
+          mediaLayer: document.getElementById('music-hero-media'),
+          morphLogoWrap: document.getElementById('music-morph-logo-wrap'),
+          content: document.getElementById('music-content-wrap')
+        },
+        editorial: {
+          stage: document.getElementById('model-hero-stage'),
+          frame: document.getElementById('model-hero-frame'),
+          mediaLayer: document.getElementById('model-hero-media'),
+          morphLogoWrap: document.getElementById('model-morph-logo-wrap'),
+          content: document.getElementById('model-content-wrap')
+        }
+      };
 
       const darkSections = [
-        document.getElementById('stage-hero-banner'),
+        document.getElementById('stage-hero-stage'),
         document.getElementById('section-singer'),
-        document.getElementById('model-hero-banner'),
+        document.getElementById('model-hero-stage'),
         document.getElementById('dj-events')
       ].filter(Boolean);
 
@@ -2402,93 +2410,112 @@
       const updateHeroScroll = () => {
         const vh = window.innerHeight;
         const headerCenterY = HEADER_HEIGHT / 2;
+        const activeHero = heroConfigs[currentView];
 
-        if (stage && frame) {
-          const heroExpandDistance = Math.max(1, vh - HEADER_HEIGHT);
-          stage.style.height = `${vh + heroExpandDistance}px`;
-          if (summarySection) {
-            summarySection.style.marginTop = `${-heroExpandDistance}px`;
-          }
-
-          const rect = stage.getBoundingClientRect();
-          const clampedScroll = Math.min(heroExpandDistance, Math.max(0, -rect.top));
-          const progress = clampedScroll / heroExpandDistance;
-
-          const eased = progress < 0.5
-            ? 2 * progress * progress
-            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-
-          // 1. Compress full-bleed 100vh video container 1:1 with scroll down to 80px header height (flush with Bio/Overview)
-          const currentHeight = vh - clampedScroll;
-          frame.style.height = `${currentHeight.toFixed(1)}px`;
-
-          // 2. Subtle atmospheric fade inside header
-          if (mediaLayer) {
-            const mediaScale = 1 + eased * 0.08;
-            const mediaOpacity = 1 - eased * 0.72;
-            mediaLayer.style.transform = `scale(${mediaScale.toFixed(4)})`;
-            mediaLayer.style.opacity = `${mediaOpacity.toFixed(3)}`;
-          }
-
-          // 3. Glide the centred JORDAN SCRASE logo straight into the centre of the 80px header
-          if (morphLogoWrap) {
-            const startCenterY = vh * 0.5;
-            const currentCenterY = startCenterY + eased * (headerCenterY - startCenterY);
-            const targetScale = window.innerWidth < 640 ? 0.36 : 0.23;
-            const currentScale = 1 - eased * (1 - targetScale);
-
-            morphLogoWrap.style.top = `${currentCenterY.toFixed(1)}px`;
-            morphLogoWrap.style.transform = `translate(-50%, -50%) scale(${currentScale.toFixed(4)})`;
-            morphLogoWrap.style.opacity = progress >= 0.96 ? '0' : '1';
-          }
-
-          // 4. Fade out subtitle, statement & scroll cue
-          const secondaryFade = Math.max(0, 1 - progress * 2.6);
-          if (heroKicker) heroKicker.style.opacity = `${secondaryFade.toFixed(3)}`;
-          if (heroStatement) heroStatement.style.opacity = `${secondaryFade.toFixed(3)}`;
-          if (heroScrollCue) heroScrollCue.style.opacity = `${secondaryFade.toFixed(3)}`;
-
-          if (heroSoundBtn && !heroSoundBtn.classList.contains('hidden')) {
-            const soundFade = Math.max(0, 1 - progress * 2.2);
-            heroSoundBtn.style.opacity = `${soundFade.toFixed(3)}`;
-            heroSoundBtn.style.pointerEvents = soundFade > 0.15 ? 'auto' : 'none';
-          }
-
-          // 5. Hand off cleanly to the fixed top header once docked at 80px
+        if (!activeHero || !activeHero.stage || !activeHero.frame) {
           if (headerCenterLogo) {
-            if (progress >= 0.94) {
-              headerCenterLogo.classList.remove('opacity-0', 'pointer-events-none');
-              headerCenterLogo.classList.add('opacity-100', 'pointer-events-auto');
-            } else {
-              headerCenterLogo.classList.add('opacity-0', 'pointer-events-none');
-              headerCenterLogo.classList.remove('opacity-100', 'pointer-events-auto');
-            }
+            headerCenterLogo.classList.remove('opacity-0', 'pointer-events-none');
+            headerCenterLogo.classList.add('opacity-100', 'pointer-events-auto');
           }
-
-          // 6. Adapt header contrast dynamically between Warm Limestone & Dark Espresso sections
           if (topChrome) {
-            if (progress < 0.94) {
-              topChrome.classList.remove('chrome-light', 'chrome-dark');
+            topChrome.classList.add('chrome-light');
+            topChrome.classList.remove('chrome-dark');
+          }
+          return;
+        }
+
+        const { stage, frame, mediaLayer, morphLogoWrap, content } = activeHero;
+        const kicker = activeHero.kicker || stage.querySelector('.hero-kicker');
+        const statement = activeHero.statement || stage.querySelector('.hero-statement');
+        const scrollCue = activeHero.scrollCue || stage.querySelector('.hero-scroll-cue');
+
+        const heroExpandDistance = Math.max(1, vh - HEADER_HEIGHT);
+        stage.style.height = `${vh + heroExpandDistance}px`;
+        if (content) {
+          content.style.marginTop = `${-heroExpandDistance}px`;
+        }
+
+        const rect = stage.getBoundingClientRect();
+        const clampedScroll = Math.min(heroExpandDistance, Math.max(0, -rect.top));
+        const progress = clampedScroll / heroExpandDistance;
+
+        const eased = progress < 0.5
+          ? 2 * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+        // 1. Compress full-bleed 100vh header 1:1 with scroll down to 80px header height
+        const currentHeight = vh - clampedScroll;
+        frame.style.height = `${currentHeight.toFixed(1)}px`;
+
+        // 2. Subtle atmospheric fade inside header
+        if (mediaLayer) {
+          const mediaScale = 1 + eased * 0.08;
+          const mediaOpacity = 1 - eased * 0.72;
+          mediaLayer.style.transform = `scale(${mediaScale.toFixed(4)})`;
+          mediaLayer.style.opacity = `${mediaOpacity.toFixed(3)}`;
+        }
+
+        // 3. Glide & minimise centred page title straight into the 80px header
+        if (morphLogoWrap) {
+          const startCenterY = vh * 0.5;
+          const currentCenterY = startCenterY + eased * (headerCenterY - startCenterY);
+          const targetScale = window.innerWidth < 640 ? 0.36 : 0.23;
+          const currentScale = 1 - eased * (1 - targetScale);
+
+          morphLogoWrap.style.top = `${currentCenterY.toFixed(1)}px`;
+          morphLogoWrap.style.transform = `translate(-50%, -50%) scale(${currentScale.toFixed(4)})`;
+          morphLogoWrap.style.opacity = progress >= 0.96 ? '0' : '1';
+        }
+
+        // 4. Fade out subtitle, statement & scroll cue
+        const secondaryFade = Math.max(0, 1 - progress * 2.6);
+        if (kicker) kicker.style.opacity = `${secondaryFade.toFixed(3)}`;
+        if (statement) statement.style.opacity = `${secondaryFade.toFixed(3)}`;
+        if (scrollCue) scrollCue.style.opacity = `${secondaryFade.toFixed(3)}`;
+
+        if (activeHero.hasSoundBtn && heroSoundBtn && !heroSoundBtn.classList.contains('hidden')) {
+          const soundFade = Math.max(0, 1 - progress * 2.2);
+          heroSoundBtn.style.opacity = `${soundFade.toFixed(3)}`;
+          heroSoundBtn.style.pointerEvents = soundFade > 0.15 ? 'auto' : 'none';
+        }
+
+        // 5. Hand off cleanly to the fixed top header once docked at 80px
+        if (headerCenterLogo) {
+          if (progress >= 0.94) {
+            headerCenterLogo.classList.remove('opacity-0', 'pointer-events-none');
+            headerCenterLogo.classList.add('opacity-100', 'pointer-events-auto');
+          } else {
+            headerCenterLogo.classList.add('opacity-0', 'pointer-events-none');
+            headerCenterLogo.classList.remove('opacity-100', 'pointer-events-auto');
+          }
+        }
+
+        // 6. Adapt header contrast dynamically between Warm Limestone & Dark Espresso sections
+        if (topChrome) {
+          if (progress < 0.94) {
+            topChrome.classList.remove('chrome-light', 'chrome-dark');
+          } else {
+            const probeY = 42;
+            const isOverDark = darkSections.some(sec => {
+              if (sec.classList.contains('hidden')) return false;
+              const r = sec.getBoundingClientRect();
+              return r.top <= probeY && r.bottom >= probeY;
+            });
+            if (isOverDark) {
+              topChrome.classList.add('chrome-dark');
+              topChrome.classList.remove('chrome-light');
             } else {
-              const probeY = 42;
-              const isOverDark = darkSections.some(sec => {
-                const r = sec.getBoundingClientRect();
-                return r.top <= probeY && r.bottom >= probeY;
-              });
-              if (isOverDark) {
-                topChrome.classList.add('chrome-dark');
-                topChrome.classList.remove('chrome-light');
-              } else {
-                topChrome.classList.add('chrome-light');
-                topChrome.classList.remove('chrome-dark');
-              }
+              topChrome.classList.add('chrome-light');
+              topChrome.classList.remove('chrome-dark');
             }
           }
         }
       };
 
+      window.updateHeroScroll = updateHeroScroll;
       window.addEventListener('scroll', updateHeroScroll, { passive: true });
       window.addEventListener('resize', updateHeroScroll, { passive: true });
+      initViewFromHash();
       updateHeroScroll();
     }
 
@@ -2610,16 +2637,89 @@
       }).join('');
     }
 
-    // Smooth Scroll & Navigation Helpers
+    // Multi-View Click Navigation (Home, Stage, Live Music, Editorial, Inquire)
+    let currentView = 'home';
+
+    const VIEW_SECTIONS = {
+      home: ['hero-scroll-stage', 'section-summary', 'section-latest', 'section-charity'],
+      stage: ['section-stage'],
+      'live-music': ['section-singer'],
+      editorial: ['section-model'],
+      inquire: ['section-contact']
+    };
+
+    const SECTION_TO_VIEW = {
+      'hero-scroll-stage': 'home',
+      'section-summary': 'home',
+      'section-latest': 'home',
+      'section-charity': 'home',
+      'section-stage': 'stage',
+      'reels-grid': 'stage',
+      'section-singer': 'live-music',
+      'section-model': 'editorial',
+      'section-contact': 'inquire'
+    };
+
+    function navigateToView(viewName, scrollTargetId = null, updateHash = true) {
+      if (!VIEW_SECTIONS[viewName]) viewName = 'home';
+      currentView = viewName;
+
+      const allIds = new Set(Object.values(VIEW_SECTIONS).flat());
+      const activeIds = new Set(VIEW_SECTIONS[viewName]);
+
+      allIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.toggle('hidden', !activeIds.has(id));
+        }
+      });
+
+      document.querySelectorAll('.nav-view-btn').forEach(btn => {
+        const isActive = btn.dataset.navView === viewName;
+        btn.classList.toggle('border-current', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+      });
+
+      if (updateHash) {
+        const nextHash = viewName === 'home' ? '#home' : `#${viewName}`;
+        if (window.location.hash !== nextHash) {
+          history.pushState(null, '', nextHash);
+        }
+      }
+
+      if (scrollTargetId && scrollTargetId !== viewName) {
+        const target = document.getElementById(scrollTargetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      if (typeof window.updateHeroScroll === 'function') {
+        window.updateHeroScroll();
+      }
+    }
+
+    function initViewFromHash() {
+      const hash = (window.location.hash || '').replace('#', '').toLowerCase();
+      const initialView = VIEW_SECTIONS[hash] ? hash : 'home';
+      navigateToView(initialView, null, false);
+    }
+
+    window.addEventListener('hashchange', initViewFromHash);
+
     function scrollToTop() {
+      navigateToView('home');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function scrollToSection(sectionId) {
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      const targetView = SECTION_TO_VIEW[sectionId] || 'home';
+      const isTopOfView = (targetView !== 'home' && VIEW_SECTIONS[targetView][0] === sectionId);
+      navigateToView(targetView, isTopOfView ? null : sectionId);
     }
 
     function toggleMobileMenu() {
@@ -2627,6 +2727,117 @@
       if (menu) {
         menu.classList.toggle('hidden');
       }
+    }
+
+    let selectedEventType = 'Wedding';
+    let selectedPackageIndex = 2;
+    let selectedProductionAddons = new Set();
+
+    function setProductionEventType(eventType) {
+      selectedEventType = eventType;
+      document.querySelectorAll('.prod-event-btn').forEach(btn => {
+        const isActive = btn.dataset.eventType === eventType;
+        btn.classList.toggle('bg-creamText', isActive);
+        btn.classList.toggle('text-espresso', isActive);
+        btn.classList.toggle('font-medium', isActive);
+        btn.classList.toggle('text-creamText/75', !isActive);
+      });
+      updateProductionSummary();
+    }
+
+    function selectProductionPackage(index, shouldBook = false) {
+      selectedPackageIndex = index;
+      renderProductionPackages();
+      updateProductionSummary();
+      if (shouldBook) {
+        bookSelectedProductionPackage();
+      }
+    }
+
+    function toggleProductionAddon(btnEl, addonName) {
+      if (selectedProductionAddons.has(addonName)) {
+        selectedProductionAddons.delete(addonName);
+        btnEl.classList.remove('border-goldAccent', 'bg-espresso/60');
+        btnEl.classList.add('border-white/15');
+        const ind = btnEl.querySelector('.addon-indicator');
+        if (ind) ind.textContent = '+';
+      } else {
+        selectedProductionAddons.add(addonName);
+        btnEl.classList.add('border-goldAccent', 'bg-espresso/60');
+        btnEl.classList.remove('border-white/15');
+        const ind = btnEl.querySelector('.addon-indicator');
+        if (ind) ind.textContent = '✓';
+      }
+      updateProductionSummary();
+    }
+
+    function updateProductionSummary() {
+      const summaryEl = document.getElementById('production-selection-summary');
+      const pkg = ARTIST_CONFIG.weddingPackages?.[selectedPackageIndex];
+      if (!summaryEl || !pkg) return;
+      const addonsText = selectedProductionAddons.size > 0
+        ? `+ ${Array.from(selectedProductionAddons).join(' · ')}`
+        : 'No add-ons selected';
+      summaryEl.textContent = `${selectedEventType} · ${pkg.title} (${addonsText})`;
+    }
+
+    function renderProductionPackages() {
+      const packagesGrid = document.getElementById('wedding-packages-grid');
+      if (!packagesGrid || !ARTIST_CONFIG.weddingPackages) return;
+
+      packagesGrid.innerHTML = ARTIST_CONFIG.weddingPackages.map((pkg, idx) => {
+        const isSelected = idx === selectedPackageIndex;
+        return `
+          <article
+            onclick="selectProductionPackage(${idx})"
+            class="cursor-pointer bg-charcoal border ${isSelected ? 'border-goldAccent ring-1 ring-goldAccent/50' : 'border-white/12 hover:border-goldAccent/60'} p-8 sm:p-9 flex flex-col justify-between space-y-7 transition-all"
+          >
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono uppercase tracking-editorial text-goldAccent">${pkg.tier}</span>
+                <span class="px-2.5 py-1 text-[10px] font-mono uppercase tracking-editorial ${isSelected ? 'bg-goldAccent text-espresso font-medium' : 'border border-white/15 text-white/60'}">
+                  ${isSelected ? 'Selected' : 'Select'}
+                </span>
+              </div>
+              <h4 class="font-serif text-3xl font-light text-creamText">${pkg.title}</h4>
+              <p class="text-[11px] uppercase tracking-editorial text-white/55">${pkg.idealFor}</p>
+              <p class="text-[11px] font-mono text-goldAccent/90 border-y border-white/10 py-2.5">${pkg.specs}</p>
+              <p class="text-sm text-creamText/80 font-light leading-relaxed">${pkg.description}</p>
+              <ul class="space-y-2 pt-2 text-xs text-creamText/75 font-light">
+                ${pkg.highlights.map(item => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-goldAccent mt-0.5">&bull;</span>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <div>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); selectProductionPackage(${idx}, true)"
+                class="w-full py-4 px-5 text-[11px] uppercase tracking-editorial font-medium transition-colors ${isSelected ? 'bg-creamText text-espresso hover:bg-goldAccent' : 'border border-white/25 text-creamText hover:bg-creamText hover:text-espresso'}"
+              >
+                Select &amp; Book Package &rarr;
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+      updateProductionSummary();
+    }
+
+    function bookSelectedProductionPackage() {
+      const pkg = ARTIST_CONFIG.weddingPackages?.[selectedPackageIndex];
+      if (!pkg) return;
+      const msgEl = document.getElementById('inquiry-message');
+      if (msgEl) {
+        const addons = selectedProductionAddons.size > 0
+          ? `\nOptional Add-Ons: ${Array.from(selectedProductionAddons).join(', ')}`
+          : '';
+        msgEl.value = `Event Type: ${selectedEventType}\nSelected Package: ${pkg.title} (${pkg.specs})${addons}\n\nVenue / Timing / Notes: `;
+      }
+      openBookingWithSubject(pkg.inquirySubject);
     }
 
     function selectBriefTrack(subjectValue) {
