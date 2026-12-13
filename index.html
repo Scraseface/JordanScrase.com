@@ -39,7 +39,7 @@
           }
         }
       }
-    }
+    };
 
     // Universal Image Extension & Variant Resolver (.png, .PNG, .jpg, .JPG, .jpeg, .JPEG, .webp, _2, -2, -4)
     window.smartImgFallback = function(imgEl, placeholderUrl) {
@@ -114,16 +114,39 @@
       font-family: 'Inter', sans-serif;
     }
 
-    /* Scorpios-inspired full-bleed opening headers that compress into the 80px top header */
-    #hero-scroll-stage,
-    .page-hero-stage {
+    /* Clean Fade Transition When Switching Pages */
+    main {
+      opacity: 1;
+      transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    main.view-fading-out {
+      opacity: 0;
+    }
+
+    /* Fold-Out Architectural Menu Animation */
+    #mobile-menu {
+      transform-origin: top center;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
+    }
+    #mobile-menu.menu-folded {
+      opacity: 0;
+      transform: perspective(1200px) rotateX(-10deg) translateY(-16px) scaleY(0.96);
+      pointer-events: none;
+    }
+    #mobile-menu.menu-unfolded {
+      opacity: 1;
+      transform: perspective(1200px) rotateX(0deg) translateY(0) scaleY(1);
+      pointer-events: auto;
+    }
+
+    /* Full-Screen Opening Video Hero on Home */
+    #hero-scroll-stage {
       height: calc(200vh - 80px);
       position: relative;
       pointer-events: none;
     }
 
-    #hero-sticky-viewport,
-    .page-hero-sticky {
+    #hero-sticky-viewport {
       position: sticky;
       top: 0;
       height: 100vh;
@@ -133,8 +156,7 @@
       pointer-events: none;
     }
 
-    #hero-frame,
-    .page-hero-frame {
+    #hero-frame {
       position: absolute;
       top: 0;
       left: 0;
@@ -146,14 +168,12 @@
       pointer-events: auto;
     }
 
-    #hero-media-layer,
-    .page-hero-media {
+    #hero-media-layer {
       will-change: transform, opacity;
       transform-origin: center 25%;
     }
 
-    #hero-morph-logo-wrap,
-    .page-hero-logo-wrap {
+    #hero-morph-logo-wrap {
       position: absolute;
       left: 50%;
       top: 50%;
@@ -164,10 +184,29 @@
       pointer-events: auto;
     }
 
-    /* Pull content flush with the bottom edge of the shrinking 100vh header */
-    #section-summary,
-    .page-content-after-hero {
+    #section-summary {
       margin-top: calc(-100vh + 80px);
+    }
+
+    /* Full-Screen 100vh Banner Headers on Stage, Live Music & Editorial (No Sticky Hold) */
+    .page-banner-hero {
+      position: relative;
+      height: 100vh;
+      min-height: 540px;
+      width: 100%;
+      overflow: hidden;
+      background-color: #141312;
+    }
+
+    .page-banner-title-wrap {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      transform-origin: center center;
+      will-change: top, transform, opacity;
+      z-index: 45;
+      pointer-events: none;
     }
 
     /* Gentle floating scroll cue */
@@ -185,6 +224,98 @@
     }
     .gallery-card:hover img {
       transform: scale(1.035);
+    }
+
+    /* Aerial Floating & 3D Flight-Flip Animations for Stage Production Cards */
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .stage-float-card {
+      animation: subtleFloat 6.5s ease-in-out infinite;
+      transform-style: preserve-3d;
+      perspective: 1200px;
+    }
+    .stage-float-card:hover {
+      animation-play-state: paused;
+    }
+
+    /* Chinese Ink Brush Stroke Backdrop Behind Featured Stage Cards */
+    .ink-brush-backdrop {
+      position: relative;
+    }
+    .ink-brush-stroke {
+      position: absolute;
+      inset: -14% -16%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.9;
+      transform: rotate(-4deg) scale(1.03);
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+    }
+    .stage-float-card:hover .ink-brush-stroke {
+      transform: rotate(-1.5deg) scale(1.08);
+      opacity: 1;
+    }
+
+    /* Vinyl Record Spin & Groove Texture for Live Music Feature */
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-disc {
+      background:
+        radial-gradient(circle at center, #C5A880 0 11%, #141312 11.5% 13%,
+          #1D1B19 13% 19%, #121110 19% 20%,
+          #1D1B19 20% 28%, #121110 28% 29%,
+          #1D1B19 29% 38%, #121110 38% 39%,
+          #1D1B19 39% 49%, #121110 49% 50%,
+          #1D1B19 50% 100%);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      animation: vinylSpin 14s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-deck:hover .vinyl-disc,
+    .vinyl-deck.is-playing .vinyl-disc {
+      animation-play-state: running;
+    }
+    .vinyl-tonearm {
+      transform-origin: 82% 18%;
+      transform: rotate(-22deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .vinyl-deck:hover .vinyl-tonearm,
+    .vinyl-deck.is-playing .vinyl-tonearm {
+      transform: rotate(2deg);
+    }
+
+    @keyframes flightFlipLaunch {
+      0% {
+        transform: translateY(0) scale(1) rotateY(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-34px) scale(1.08) rotateY(180deg);
+        opacity: 0.15;
+      }
+    }
+    .stage-flight-launch {
+      animation: flightFlipLaunch 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      pointer-events: none;
+    }
+
+    @keyframes foregroundFlipFlightIn {
+      0% {
+        opacity: 0;
+        transform: perspective(1400px) translateY(36px) scale(0.86) rotateY(-180deg);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1400px) translateY(0) scale(1) rotateY(0deg);
+      }
+    }
+    .stage-foreground-card {
+      animation: foregroundFlipFlightIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* 6-Column Paired Lockup: Ultra-flat squashed SCRASE underline beneath JORDAN */
@@ -228,7 +359,7 @@
       opacity: 1;
     }
 
-    /* Adaptive Top Header States (Dark over video/dark sections, Warm Limestone over editorial sections) */
+    /* Adaptive Top Header States */
     header#top-chrome.chrome-light {
       background-color: rgba(243, 239, 234, 0.92);
       backdrop-filter: blur(14px);
@@ -275,7 +406,6 @@
       color: #141312;
     }
 
-    /* Custom select dropdown arrow */
     select {
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236E6962'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
@@ -296,172 +426,115 @@
       subtitle: "PRODUCTIONS · STAGE · LIVE MUSIC · EDITORIAL",
       location: "UK · Europe · China · Worldwide",
       statement: "Let’s create something.",
+      directEmail: "info@jordanscrase.com",
+      web3formsAccessKey: "c2fe12d7-6c00-4880-8d92-67bacc780416",
       heroVideo: "JORDAN SOCIAL.MP4",
       summaryPortrait: "DSC_0391.jpeg",
       modelHeaderImage: "_V5A7855.jpg",
       instagramUrl: "https://www.instagram.com/jscrasey/",
       instagramWidgetUrl: "",
 
-      // Scorpios-Style Interactive "Select a Discipline" Explorer Data
-      disciplines: [
+      // Act 1 · Featured Productions (Asymmetric Floating Collage -> 3D Flight-Flip Foreground Modal)
+      featuredProductions: [
         {
-          id: "stage",
-          number: "01",
-          name: "Stage & Theatre",
-          subtitle: "International Touring · Classical Crossover · Drama",
-          description: "High Tenor & Show Captain for The 12 Tenors across European opera houses, Lead Production Vocalist for Viking Cruises, and classical theatre across the UK.",
-          image: "LTA 2019 CAST A-1060.jpg",
-          targetSection: "section-stage",
-          ctaLabel: "Explore Stage & Archive"
+          id: "12-tenors",
+          title: "The 12 Tenors",
+          role: "High Tenor & Show Captain",
+          company: "World & European Tour",
+          year: "2025–2026",
+          coverImage: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2308.jpg",
+          aspect: "aspect-[4/5]",
+          summary: "Touring major European opera houses, concert halls, and international arenas as High Tenor and Show Captain with The 12 Tenors—leading vocal arrangements, ensemble cohesion, and soaring classical-crossover solos.",
+          highlights: [
+            "High Tenor solo repertoire & close-harmony vocal leadership",
+            "Show Captain responsibilities across European & international dates",
+            "Performed at Alte Oper Erfurt, Suhl & major concert venues"
+          ],
+          photos: [
+            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2308.jpg", title: "The 12 Tenors — Solo Spotlight", category: "European Tour" },
+            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3718.jpg", title: "The 12 Tenors — Full Company Finale", category: "International Tour" },
+            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3732.jpg", title: "The 12 Tenors — Duet Spotlight", category: "Concert Hall" },
+            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2324.jpg", title: "The 12 Tenors — Harmony Lineup", category: "European Tour" },
+            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2427.jpg", title: "The 12 Tenors — Grand Piano Production", category: "Stage Choreography" }
+          ]
         },
         {
-          id: "music",
-          number: "02",
-          name: "Live Music & Events",
-          subtitle: "Weddings · Corporate Galas · Solo to 5-Piece Band",
-          description: "Concert-calibre live music productions scaling from intimate acoustic duo ceremonies up to a 5-piece live band including Jordan on lead vocals.",
-          image: "DSC03810.jpg",
-          targetSection: "section-singer",
-          ctaLabel: "Explore Live Music"
+          id: "me-and-my-shadow",
+          title: "Me and My Shadow",
+          role: "Lead Vocalist & Co-Creator",
+          company: "China National Tour",
+          year: "2026",
+          coverImage: "4f51b140-c805-4b8a-ae4e-215d1dd99520.jpg",
+          aspect: "aspect-[4/5]",
+          summary: "Live vocal and theatrical production touring theatres across China in 2026—uniting close-harmony storytelling, acoustic musicianship, and contemporary stagecraft.",
+          highlights: [
+            "Headline vocal & theatrical lead across major Chinese theatres",
+            "Co-created musical narrative & live arrangements",
+            "Bespoke staging blending intimacy with full-theatre scale"
+          ],
+          photos: [
+            { src: "4f51b140-c805-4b8a-ae4e-215d1dd99520.jpg", title: "Me and My Shadow — Production Poster & Stage", category: "China Tour 2026" }
+          ]
         },
         {
-          id: "model",
-          number: "03",
-          name: "Modelling & Editorial",
-          subtitle: "Mustard Models · Lookbooks · Commercial Campaigns",
-          description: "Editorial fashion series, monochrome portraiture, and commercial campaigns represented by Mustard Models across the UK and Europe.",
-          image: "_V5A7855.jpg",
-          targetSection: "section-model",
-          ctaLabel: "Explore Portfolio & Albums"
+          id: "viking-cruises",
+          title: "Viking Cruises",
+          role: "Lead Production Vocalist",
+          company: "International Ocean Fleet",
+          year: "2024–2025",
+          coverImage: "IMG_0696.jpg",
+          aspect: "aspect-[16/11]",
+          summary: "Performing as Lead Production Vocalist for Viking Cruises across worldwide itineraries—delivering West End, Broadway, classical crossover, and bespoke concert productions backed by live shipboard orchestras.",
+          highlights: [
+            "Headline West End, Broadway & classical crossover production shows",
+            "Live orchestral vocal performance across worldwide ocean voyages",
+            "Featured solo cabaret & ensemble theatrical numbers"
+          ],
+          photos: [
+            { src: "IMG_0766.JPG", title: "Viking Cruises — Headline Production Vocalist", category: "Ocean Fleet" }
+          ]
         },
         {
-          id: "projects",
-          number: "04",
-          name: "Recent & Ongoing",
-          subtitle: "China 2026 · European Concert Halls · Cruise Fleet",
-          description: "Currently headlining Me and My Shadow China 2026, touring Europe with The 12 Tenors, and performing Tribute Legends of Rock across cruise ships & UK theatres.",
-          image: "4f51b140-c805-4b8a-ae4e-215d1dd99520.jpg",
-          targetSection: "section-latest",
-          ctaLabel: "View Current Productions"
-        }
-      ],
-
-      // Act 1 · Stage Scroll-Through Chapters
-      stageChapters: [
-        {
-          chapter: "Chapter 01 · International Touring",
-          title: "The 12 Tenors — High Tenor & Show Captain",
-          caption: "The 12 Tenors · Suhl & Alte Oper Erfurt European Tour",
-          image: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2308.jpg",
+          id: "kiss-that-missed",
+          title: "Kiss That Missed — Minack Theatre",
+          role: "Featured Ensemble & Actor-Musician",
+          company: "The Minack Theatre, Cornwall",
+          year: "2021",
+          coverImage: "LTA 2019 CAST A-1332.jpg",
           aspect: "aspect-[4/3]",
-          text: "Touring major European opera houses, concert halls, and international arenas as High Tenor and Show Captain with The 12 Tenors—leading vocal arrangements, ensemble cohesion, and soaring classical-crossover solos."
-        },
-        {
-          chapter: "Chapter 02 · Global Headline Residencies",
-          title: "Viking Cruises — Lead Production Vocalist",
-          caption: "Headline Production Vocalist · International Ocean Voyages",
-          image: "IMG_0766.JPG",
-          aspect: "aspect-[4/3]",
-          text: "Performing as Lead Production Vocalist for Viking Cruises across worldwide itineraries—delivering West End, Broadway, classical crossover, and bespoke concert productions with live orchestras."
+          summary: "Open-air cliffside theatrical season at Cornwall’s iconic Minack Theatre—combining physical storytelling, live acoustic musicianship, and ensemble comedy overlooking the Atlantic.",
+          highlights: [
+            "Performed on the world-famous cliffside stage in Porthcurno, Cornwall",
+            "Integrated live acoustic guitar & vocal underscore",
+            "Full summer repertory season in open-air theatrical conditions"
+          ],
+          photos: [
+            { src: "LTA 2019 CAST A-1332.jpg", title: "Kiss That Missed — Acoustic Actor-Musician", category: "Minack Theatre" },
+            { src: "IMG_0935.JPG", title: "Dramatic Theatre — Studio Spotlight", category: "Drama" }
+          ]
         }
       ],
 
       // Curated 8 Varied Production Stills (Expandable Peek Gallery)
       actorStills: [
-        {
-          src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3718.jpg",
-          title: "The 12 Tenors — Full Company Finale",
-          category: "International Tour",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3732.jpg",
-          title: "The 12 Tenors — Duet Spotlight",
-          category: "Concert Hall",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2324.jpg",
-          title: "The 12 Tenors — Harmony Lineup",
-          category: "European Tour",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2427.jpg",
-          title: "The 12 Tenors — Grand Piano Production",
-          category: "Stage Choreography",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "IMG_0696.jpg",
-          title: "Tribute Legends of Rock — Headline Set",
-          category: "Rock Tenor",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "IMG_0935.JPG",
-          title: "Dramatic Theatre — Studio Spotlight",
-          category: "Drama",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "LTA 2019 CAST A-0966_2.jpg",
-          title: "Leading Man & Ensemble — Red Tuxedo",
-          category: "Musical Theatre",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "LTA 2019 CAST A-1332.jpg",
-          title: "Acoustic Actor-Musician Feature",
-          category: "Actor-Musician",
-          aspect: "aspect-[4/3]"
-        }
+        { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3718.jpg", title: "The 12 Tenors — Full Company Finale", category: "International Tour", aspect: "aspect-[4/3]" },
+        { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3732.jpg", title: "The 12 Tenors — Duet Spotlight", category: "Concert Hall", aspect: "aspect-[4/3]" },
+        { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2324.jpg", title: "The 12 Tenors — Harmony Lineup", category: "European Tour", aspect: "aspect-[4/3]" },
+        { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2427.jpg", title: "The 12 Tenors — Grand Piano Production", category: "Stage Choreography", aspect: "aspect-[4/3]" },
+        { src: "IMG_0696.jpg", title: "Tribute Legends of Rock — Headline Set", category: "Rock Tenor", aspect: "aspect-[4/3]" },
+        { src: "IMG_0935.JPG", title: "Dramatic Theatre — Studio Spotlight", category: "Drama", aspect: "aspect-[4/3]" },
+        { src: "LTA 2019 CAST A-0966_2.jpg", title: "Leading Man & Ensemble — Red Tuxedo", category: "Musical Theatre", aspect: "aspect-[4/3]" },
+        { src: "LTA 2019 CAST A-1332.jpg", title: "Acoustic Actor-Musician Feature", category: "Actor-Musician", aspect: "aspect-[4/3]" }
       ],
 
-      // Expandable CV Credits Table
+      // CV Credits Table
       actingCredits: [
-        {
-          production: "The 12 Tenors",
-          role: "High Tenor & Show Captain",
-          director: "Production Creative Team",
-          company: "World & European Tour",
-          year: "2025–2026"
-        },
-        {
-          production: "Me and My Shadow",
-          role: "Lead Vocalist & Co-Creator",
-          director: "Jordan Scrase Productions",
-          company: "China Tour",
-          year: "2026"
-        },
-        {
-          production: "Viking Cruises Production Shows",
-          role: "Lead Production Vocalist",
-          director: "Viking Entertainment",
-          company: "International Ocean Fleet",
-          year: "2024–2025"
-        },
-        {
-          production: "Tribute Legends of Rock",
-          role: "Lead Rock Tenor",
-          director: "Touring Production",
-          company: "Cruise Ships & UK Theatres",
-          year: "2024"
-        },
-        {
-          production: "Longborough Festival Opera",
-          role: "Ensemble / Vocalist",
-          director: "Anthony Negus",
-          company: "Longborough Festival",
-          year: "2022"
-        },
-        {
-          production: "Shakespeare Season",
-          role: "Featured Ensemble & Musician",
-          director: "Minack Theatre Company",
-          company: "The Minack Theatre, Cornwall",
-          year: "2021"
-        }
+        { production: "The 12 Tenors", role: "High Tenor & Show Captain", director: "Production Creative Team", company: "World & European Tour", year: "2025–2026" },
+        { production: "Me and My Shadow", role: "Lead Vocalist & Co-Creator", director: "Jordan Scrase Productions", company: "China Tour", year: "2026" },
+        { production: "Viking Cruises Production Shows", role: "Lead Production Vocalist", director: "Viking Entertainment", company: "International Ocean Fleet", year: "2024–2025" },
+        { production: "Tribute Legends of Rock", role: "Lead Rock Tenor", director: "Touring Production", company: "Cruise Ships & UK Theatres", year: "2024" },
+        { production: "Longborough Festival Opera", role: "Ensemble / Vocalist", director: "Anthony Negus", company: "Longborough Festival", year: "2022" },
+        { production: "The Kiss That Missed", role: "Featured Ensemble & Musician", director: "Minack Theatre Company", company: "The Minack Theatre, Cornwall", year: "2021" }
       ],
 
       // Showreels & Vocal Reels
@@ -492,51 +565,17 @@
         }
       ],
 
-      // Act 2 · Live Music Outdoor Band Header & Consolidated 6-Photo Gallery
-      outdoorBandHeader: {
-        src: "DSC03810.jpg",
-        title: "Outdoor Full Band Stage & Backline Setup"
-      },
+      // Act 2 · Live Music Feature Gallery
       singerGallery: [
-        {
-          src: "DSC03839.jpg",
-          title: "Full Live Band — Courtyard Concert",
-          category: "Outdoor Live",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "DSC04531.jpg",
-          title: "Lead Vocals & Nord Stage Setup",
-          category: "Frontline",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "DSC04514.jpg",
-          title: "Dual Frontline & Full Rhythm Section",
-          category: "Live Ensemble",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "DSC04535.jpg",
-          title: "Band Curtain Call — Outdoor Stage",
-          category: "Full Band",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "DSC04233.jpg",
-          title: "Acoustic & Keys Groove Set",
-          category: "Reception Set",
-          aspect: "aspect-[4/3]"
-        },
-        {
-          src: "DSC04383.jpg",
-          title: "Festival & Open-Air Crowd Performance",
-          category: "Live Event",
-          aspect: "aspect-[4/3]"
-        }
+        { src: "DSC03839.jpg", title: "Full Live Band — Courtyard Concert", category: "Outdoor Live", aspect: "aspect-[4/3]" },
+        { src: "DSC04531.jpg", title: "Lead Vocals & Nord Stage Setup", category: "Frontline", aspect: "aspect-[4/3]" },
+        { src: "DSC04514.jpg", title: "Dual Frontline & Full Rhythm Section", category: "Live Ensemble", aspect: "aspect-[4/3]" },
+        { src: "DSC04535.jpg", title: "Band Curtain Call — Outdoor Stage", category: "Full Band", aspect: "aspect-[4/3]" },
+        { src: "DSC04233.jpg", title: "Acoustic & Keys Groove Set", category: "Reception Set", aspect: "aspect-[4/3]" },
+        { src: "DSC04383.jpg", title: "Festival & Open-Air Crowd Performance", category: "Live Event", aspect: "aspect-[4/3]" }
       ],
 
-      // Weddings & Corporate Production Packages (Up to 5-Piece Band Including Jordan as Singer)
+      // Weddings & Corporate Production Packages
       weddingPackages: [
         {
           tier: "Package 01 · Intimate",
@@ -549,8 +588,7 @@
             "Discreet, concert-grade PA system for indoor or outdoor spaces",
             "Custom setlist curated around your venue & schedule"
           ],
-          inquirySubject: "Weddings & Corporate — Solo",
-          comingSoon: false
+          inquirySubject: "Weddings & Corporate — Solo"
         },
         {
           tier: "Package 02 · Signature",
@@ -563,8 +601,7 @@
             "Full sound engineering & seamless venue production management",
             "UK, European & international destination travel options"
           ],
-          inquirySubject: "Weddings & Corporate — 3–4 Piece Ensemble",
-          comingSoon: false
+          inquirySubject: "Weddings & Corporate — 3–4 Piece Ensemble"
         },
         {
           tier: "Package 03 · Headline Production",
@@ -577,12 +614,11 @@
             "Concert-grade PA, stage wash lighting & musical direction",
             "Seamless changeover & background music between live sets"
           ],
-          inquirySubject: "Weddings & Corporate — Full Band",
-          comingSoon: false
+          inquirySubject: "Weddings & Corporate — Full Band"
         }
       ],
 
-      // Act 3 · Modelling Portfolio (Exact Requested Order & Albums)
+      // Act 3 · Editorial Gallery Plates
       portfolio: [
         {
           src: "_V5A7855.jpg",
@@ -690,34 +726,6 @@
         }
       ],
 
-      // Recent and Ongoing Projects (Scorpios "What's On" Style)
-      latestPosts: [
-        {
-          title: "Me and My Shadow China 2026",
-          tag: "2026 Production",
-          location: "China · 2026",
-          image: "4f51b140-c805-4b8a-ae4e-215d1dd99520.jpg",
-          caption: "Live vocal and theatrical production touring China in 2026—combining close-harmony storytelling, live musicianship, and contemporary stagecraft.",
-          instagramUrl: "https://www.instagram.com/jscrasey/"
-        },
-        {
-          title: "The 12 Tenors",
-          tag: "Ongoing Tour",
-          location: "Europe & China",
-          image: "12Tenors-21.12.2025-AlteOper-Erfurt-NadjaSchuetze-9919.jpg",
-          caption: "Performing as High Tenor and Show Captain across major European opera houses, concert halls, and international stages with The 12 Tenors.",
-          instagramUrl: "https://www.instagram.com/jscrasey/"
-        },
-        {
-          title: "Tribute Legends of Rock",
-          tag: "Cruise Ships & UK Tour",
-          location: "Cruise Ships & UK Touring Shows",
-          image: "IMG_0696.jpg",
-          caption: "High-voltage rock anthems and powerhouse tenor vocals celebrating the greatest legends of rock across international cruise ships and UK touring theatre shows.",
-          instagramUrl: "https://www.instagram.com/jscrasey/"
-        }
-      ],
-
       // Charity & Community Work
       charityWork: [
         {
@@ -735,11 +743,11 @@
   </script>
 
   <!-- =====================================================================
-       1. TOP CHROME / SCORPIOS-STYLE ADAPTIVE HEADER (RECEIVES MORPHING LOGO)
+       1. TOP CHROME / ADAPTIVE HEADER (JORDAN FADES OUT BEFORE PAGE TITLE DOCKS)
        ===================================================================== -->
   <header id="top-chrome" class="fixed top-0 inset-x-0 z-40 h-20 pointer-events-none transition-all duration-500 text-creamText">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 h-full grid grid-cols-3 items-center">
-      <!-- Left Navigation: Two-Line Menu Trigger + Quick Section Links -->
+      <!-- Left Navigation: Fold-Out Menu Trigger + Desktop View Switcher -->
       <div class="flex items-center gap-7 pointer-events-auto">
         <button
           onclick="toggleMobileMenu()"
@@ -761,30 +769,29 @@
         </nav>
       </div>
 
-      <!-- Centre Slot: Morphing Logo Docks Here Once Scrolled Into Header -->
+      <!-- Centre Slot: JORDAN / SCRASE Fades Out Before Active Page Title Docks -->
       <div class="flex justify-center">
         <button
           id="header-center-logo"
           onclick="scrollToTop()"
           aria-label="Jordan Scrase Home"
-          class="chrome-link opacity-0 pointer-events-none group jordan-lockup gap-x-1.5 font-serif text-lg sm:text-xl uppercase focus:outline-none transition-opacity duration-200"
+          class="chrome-link opacity-0 pointer-events-none group inline-flex flex-col items-center focus:outline-none transition-opacity duration-200"
         >
-          <span>J</span>
-          <span>O</span>
-          <span>R</span>
-          <span>D</span>
-          <span>A</span>
-          <span>N</span>
-          <span class="scrase-flat-char text-[11px] mt-0.5">S</span>
-          <span class="scrase-flat-char text-[11px] mt-0.5">C</span>
-          <span class="scrase-flat-char text-[11px] mt-0.5">R</span>
-          <span class="scrase-flat-char text-[11px] mt-0.5">A</span>
-          <span class="scrase-flat-char text-[11px] mt-0.5">S</span>
-          <span class="scrase-flat-char text-[11px] mt-0.5">E</span>
+          <span id="header-center-title" class="font-serif text-lg sm:text-xl uppercase tracking-[0.26em] leading-none whitespace-nowrap">
+            JORDAN
+          </span>
+          <span aria-hidden="true" class="jordan-lockup w-28 sm:w-32 mt-1">
+            <span class="scrase-flat-char text-[11px]">S</span>
+            <span class="scrase-flat-char text-[11px]">C</span>
+            <span class="scrase-flat-char text-[11px]">R</span>
+            <span class="scrase-flat-char text-[11px]">A</span>
+            <span class="scrase-flat-char text-[11px]">S</span>
+            <span class="scrase-flat-char text-[11px]">E</span>
+          </span>
         </button>
       </div>
 
-      <!-- Right Controls: Sound Toggle + Primary Reserve / Inquire Trigger -->
+      <!-- Right Controls: Sound Toggle + Primary Inquire Trigger -->
       <div class="flex items-center justify-end gap-3 sm:gap-4 pointer-events-auto">
         <button
           id="hero-sound-btn"
@@ -801,65 +808,65 @@
         </button>
       </div>
     </div>
-
-    <!-- Scorpios-Style Full-Screen Editorial Overlay Menu -->
-    <div id="mobile-menu" class="hidden fixed inset-0 z-50 bg-espresso/98 backdrop-blur-xl pointer-events-auto flex flex-col justify-between p-6 sm:p-12 text-creamText">
-      <div class="max-w-7xl w-full mx-auto flex items-center justify-between border-b border-white/10 pb-5">
-        <button onclick="toggleMobileMenu()" class="inline-flex items-center gap-3 text-[11px] uppercase tracking-editorial text-creamText hover:text-goldAccent transition-colors py-1">
-          <span class="text-lg leading-none">&times;</span>
-          <span>Close</span>
-        </button>
-        <span class="text-[10px] uppercase tracking-wideEditorial text-goldAccent">Jordan Scrase Productions</span>
-        <button onclick="toggleMobileMenu(); scrollToSection('section-contact')" class="px-4 py-2 border border-white/20 text-[11px] uppercase tracking-editorial hover:border-goldAccent hover:text-goldAccent transition-colors">
-          Inquire
-        </button>
-      </div>
-
-      <nav class="max-w-5xl w-full mx-auto my-auto py-8 grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-2">
-        <button onclick="toggleMobileMenu(); scrollToSection('section-summary')" class="group text-left py-4 border-b border-white/10 flex items-baseline justify-between">
-          <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Overview &amp; Ethos</span>
-          <span class="text-[10px] uppercase tracking-editorial text-white/45">00</span>
-        </button>
-        <button onclick="toggleMobileMenu(); scrollToSection('section-stage')" class="group text-left py-4 border-b border-white/10 flex items-baseline justify-between">
-          <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Stage</span>
-          <span class="text-[10px] uppercase tracking-editorial text-goldAccent">Act 01</span>
-        </button>
-        <button onclick="toggleMobileMenu(); scrollToSection('section-singer')" class="group text-left py-4 border-b border-white/10 flex items-baseline justify-between">
-          <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Live Music</span>
-          <span class="text-[10px] uppercase tracking-editorial text-goldAccent">Act 02</span>
-        </button>
-        <button onclick="toggleMobileMenu(); scrollToSection('section-model')" class="group text-left py-4 border-b border-white/10 flex items-baseline justify-between">
-          <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Editorial</span>
-          <span class="text-[10px] uppercase tracking-editorial text-goldAccent">Act 03</span>
-        </button>
-        <button onclick="toggleMobileMenu(); scrollToSection('section-latest')" class="group text-left py-4 border-b border-white/10 flex items-baseline justify-between">
-          <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Recent &amp; Ongoing</span>
-          <span class="text-[10px] uppercase tracking-editorial text-white/45">2026</span>
-        </button>
-        <button onclick="toggleMobileMenu(); scrollToSection('section-charity')" class="group text-left py-4 border-b border-white/10 flex items-baseline justify-between">
-          <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Charity</span>
-          <span class="text-[10px] uppercase tracking-editorial text-white/45">Community</span>
-        </button>
-      </nav>
-
-      <div class="max-w-7xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-editorial text-white/60 border-t border-white/10 pt-5">
-        <span>UK · Europe · China · Worldwide</span>
-        <div class="flex items-center gap-8">
-          <a href="https://www.instagram.com/jscrasey/" target="_blank" rel="noopener noreferrer" class="hover:text-creamText transition-colors">Instagram @jscrasey &nearr;</a>
-          <a href="https://app.spotlight.com/profile" target="_blank" rel="noopener noreferrer" class="hover:text-creamText transition-colors">Spotlight &nearr;</a>
-        </div>
-      </div>
-    </div>
   </header>
 
-  <main class="flex-1">
+  <!-- Fold-Out Frosted-Glass Overlay Menu (Placed at Root So Blur Covers Full Screen Anywhere) -->
+  <div id="mobile-menu" class="menu-folded fixed inset-0 z-50 bg-espresso/65 backdrop-blur-2xl flex flex-col justify-between p-6 sm:p-12 text-creamText">
+    <div class="max-w-7xl w-full mx-auto flex items-center justify-between border-b border-white/15 pb-5">
+      <button onclick="toggleMobileMenu()" class="inline-flex items-center gap-3 text-[11px] uppercase tracking-editorial text-creamText hover:text-goldAccent transition-colors py-1">
+        <span class="text-lg leading-none">&times;</span>
+        <span>Close</span>
+      </button>
+      <span class="text-[10px] uppercase tracking-wideEditorial text-goldAccent">Jordan Scrase Productions</span>
+      <button onclick="toggleMobileMenu(); scrollToSection('section-contact')" class="px-4 py-2 border border-white/25 text-[11px] uppercase tracking-editorial hover:border-goldAccent hover:text-goldAccent transition-colors">
+        Inquire
+      </button>
+    </div>
+
+    <nav class="max-w-5xl w-full mx-auto my-auto py-8 grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-2">
+      <button onclick="toggleMobileMenu(); navigateToView('home')" class="group text-left py-4 border-b border-white/15 flex items-baseline justify-between">
+        <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Overview &amp; Ethos</span>
+        <span class="text-[10px] uppercase tracking-editorial text-white/55">00</span>
+      </button>
+      <button onclick="toggleMobileMenu(); navigateToView('stage')" class="group text-left py-4 border-b border-white/15 flex items-baseline justify-between">
+        <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Stage</span>
+        <span class="text-[10px] uppercase tracking-editorial text-goldAccent">Act 01</span>
+      </button>
+      <button onclick="toggleMobileMenu(); navigateToView('live-music')" class="group text-left py-4 border-b border-white/15 flex items-baseline justify-between">
+        <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Live Music</span>
+        <span class="text-[10px] uppercase tracking-editorial text-goldAccent">Act 02</span>
+      </button>
+      <button onclick="toggleMobileMenu(); navigateToView('editorial')" class="group text-left py-4 border-b border-white/15 flex items-baseline justify-between">
+        <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Editorial</span>
+        <span class="text-[10px] uppercase tracking-editorial text-goldAccent">Act 03</span>
+      </button>
+      <button onclick="toggleMobileMenu(); scrollToSection('section-charity')" class="group text-left py-4 border-b border-white/15 flex items-baseline justify-between">
+        <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Charity</span>
+        <span class="text-[10px] uppercase tracking-editorial text-white/55">Community</span>
+      </button>
+      <button onclick="toggleMobileMenu(); navigateToView('inquire')" class="group text-left py-4 border-b border-white/15 flex items-baseline justify-between">
+        <span class="font-serif text-3xl sm:text-5xl font-light text-creamText group-hover:text-goldAccent transition-colors">Inquire &amp; Book</span>
+        <span class="text-[10px] uppercase tracking-editorial text-goldAccent">Direct</span>
+      </button>
+    </nav>
+
+    <div class="max-w-7xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-editorial text-white/70 border-t border-white/15 pt-5">
+      <span>UK · Europe · China · Worldwide</span>
+      <div class="flex items-center gap-8">
+        <a href="https://www.instagram.com/jscrasey/" target="_blank" rel="noopener noreferrer" class="hover:text-creamText transition-colors">Instagram @jscrasey &nearr;</a>
+        <a href="https://app.spotlight.com/profile" target="_blank" rel="noopener noreferrer" class="hover:text-creamText transition-colors">Spotlight &nearr;</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-viewport" class="flex-1">
     <!-- ===================================================================
          2. FULL-SCREEN OPENING VIDEO THAT MORPHS INTO THE TOP HEADER ON SCROLL
          =================================================================== -->
     <section id="hero-scroll-stage">
       <div id="hero-sticky-viewport">
         <div id="hero-frame">
-          <!-- Full-Bleed Atmospheric Video Layer -->
+          <!-- Full-Colour Atmospheric Video Layer -->
           <div id="hero-media-layer" class="absolute inset-0 w-full h-full bg-espresso">
             <video
               id="hero-promo-video"
@@ -869,13 +876,13 @@
               playsinline
               webkit-playsinline
               preload="auto"
-              class="hidden w-full h-full object-cover grayscale contrast-115 brightness-90"
+              class="hidden w-full h-full object-cover contrast-105 brightness-90"
             ></video>
             <div id="hero-embed-slot" class="hidden w-full h-full"></div>
           </div>
 
           <!-- Soft Atmospheric Vignette -->
-          <div id="hero-vignette" class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/25 to-espresso/45 pointer-events-none"></div>
+          <div id="hero-vignette" class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-espresso/45 pointer-events-none"></div>
 
           <!-- Centred Monumental Brand Lockup That Glides Up Into the 80px Header -->
           <div id="hero-morph-logo-wrap" class="flex flex-col items-center text-center px-6">
@@ -905,7 +912,7 @@
             </p>
           </div>
 
-          <!-- Bottom Scorpios-Style Scroll Cue (Fades Out As Video Compresses Into Header) -->
+          <!-- Bottom Scroll Cue -->
           <div id="hero-scroll-cue" class="absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
             <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
               Scroll to Enter
@@ -945,7 +952,7 @@
               </div>
             </div>
 
-            <div class="lg:col-span-7 space-y-7">
+            <div class="lg:col-span-7 space-y-6">
               <div class="space-y-3">
                 <p class="text-[11px] uppercase tracking-wideEditorial text-bronze">
                   Creative Producer · High Tenor · Performer
@@ -957,43 +964,12 @@
                   British high-tenor vocalist, actor-musician, and creative producer working across international theatre tours, bespoke live music lineups for weddings and corporate galas, and fashion campaigns throughout the UK, Europe, and Asia.
                 </p>
               </div>
-
-              <!-- Architectural Key Offerings Grid -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-y border-espresso/12 text-xs">
-                <div class="space-y-1">
-                  <span class="block uppercase tracking-editorial text-bronze">01 · Stage</span>
-                  <p class="font-serif text-xl text-espresso">The 12 Tenors &amp; Viking</p>
-                  <p class="text-stoneMuted font-light">High Tenor &amp; Show Captain</p>
-                </div>
-                <div class="space-y-1">
-                  <span class="block uppercase tracking-editorial text-bronze">02 · Live Music</span>
-                  <p class="font-serif text-xl text-espresso">Solo to 5-Piece Band</p>
-                  <p class="text-stoneMuted font-light">Weddings, Galas &amp; Events</p>
-                </div>
-                <div class="space-y-1">
-                  <span class="block uppercase tracking-editorial text-bronze">03 · Editorial</span>
-                  <p class="font-serif text-xl text-espresso">Mustard Models</p>
-                  <p class="text-stoneMuted font-light">Campaigns &amp; Lookbooks</p>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-4">
-                <button onclick="scrollToSection('section-contact')" class="px-8 py-4 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors">
-                  Start a Project &rarr;
-                </button>
-                <a href="https://www.instagram.com/jscrasey/" target="_blank" rel="noopener noreferrer" class="px-8 py-4 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors">
-                  @jscrasey &nearr;
-                </a>
-              </div>
             </div>
           </div>
         </div>
 
-        <!-- =================================================================
-             SCORPIOS "WHAT'S ON" STYLE CREATIVE PROCESS & OFFERINGS PREVIEW
-             ================================================================= -->
+        <!-- Scorpios "What's On" Style Creative Process & Offerings Preview -->
         <div class="pt-4 border-t border-espresso">
-          <!-- Top Hairline Section Label -->
           <div class="pb-12 sm:pb-16 flex items-center justify-between gap-4">
             <span class="text-[11px] uppercase tracking-wideEditorial text-espresso font-medium">
               Starting a Creative Process
@@ -1007,10 +983,10 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-16 lg:gap-x-12 xl:gap-x-16 items-start">
             <!-- Left Sticky Featured Column -->
             <div class="lg:col-span-5 lg:sticky lg:top-28">
-              <figure onclick="scrollToSection('section-contact')" class="group cursor-pointer">
+              <figure onclick="navigateToView('inquire')" class="group cursor-pointer">
                 <div class="aspect-[4/5] overflow-hidden bg-sand">
                   <img
-                    src="DSC_0654.jpeg"
+                    src="DSC_0975.jpg"
                     onerror="smartImgFallback(this, 'https://placehold.co/900x1125/141312/F4F1EA?text=CREATIVE+PROCESS')"
                     alt="Starting a Creative Process — Jordan Scrase"
                     class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
@@ -1032,10 +1008,9 @@
 
             <!-- Right Column: Staggered 2-Up Portrait Pair + Full-Width Landscape Postcard -->
             <div class="lg:col-span-7 space-y-16 sm:space-y-24">
-              <!-- Top 2-Column Staggered Row -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-8 items-start">
-                <!-- Middle Card: Live Music & Events (Aligned Flush Top) -->
-                <figure onclick="scrollToSection('section-singer')" class="group cursor-pointer">
+                <!-- Middle Card: Live Music & Events -->
+                <figure onclick="navigateToView('live-music')" class="group cursor-pointer">
                   <div class="aspect-[4/5] overflow-hidden bg-sand">
                     <img
                       src="DSC04531.png"
@@ -1054,8 +1029,8 @@
                   </figcaption>
                 </figure>
 
-                <!-- Rightmost Card: Editorial & Campaigns (Intentionally Staggered Downward) -->
-                <figure onclick="scrollToSection('section-model')" class="sm:mt-28 lg:mt-36 group cursor-pointer">
+                <!-- Rightmost Card: Editorial & Campaigns -->
+                <figure onclick="navigateToView('editorial')" class="sm:mt-28 lg:mt-36 group cursor-pointer">
                   <div class="aspect-[4/5] overflow-hidden bg-sand">
                     <img
                       src="_V5A7855.jpg"
@@ -1076,7 +1051,7 @@
               </div>
 
               <!-- Bottom Full-Width Landscape Postcard: Stage & Productions -->
-              <figure onclick="scrollToSection('section-stage')" class="group cursor-pointer">
+              <figure onclick="navigateToView('stage')" class="group cursor-pointer">
                 <div class="aspect-[5/3] overflow-hidden bg-sand">
                   <img
                     src="12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2427.jpg"
@@ -1087,7 +1062,7 @@
                 </div>
                 <figcaption class="pt-5 space-y-2 text-left max-w-xl">
                   <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">
-                    / Stage &amp; Productions · Bookings
+                    / Stage &amp; Productions · Actor &amp; Musical Theatre
                   </span>
                   <h4 class="font-serif text-xl sm:text-2xl font-normal leading-[1.28] text-espresso group-hover:text-bronze transition-colors">
                     High Tenor &amp; Show Captain for international concert tours, cruise headlining, and theatre.
@@ -1101,161 +1076,199 @@
     </section>
 
     <!-- ===================================================================
-         4. ACT 1 · STAGE SECTION (FULL-SCREEN VIDEO HEADER -> 80PX HEADER + CONTENT)
+         4. ACT 1 · STAGE SECTION (ACTOR & MUSICAL THEATRE CV + FLOATING COLLAGE)
          =================================================================== -->
-    <section id="section-stage" class="scroll-mt-0">
-      <div id="stage-hero-stage" class="page-hero-stage">
-        <div class="page-hero-sticky">
-          <div id="stage-hero-frame" class="page-hero-frame">
-            <div id="stage-hero-media" class="page-hero-media absolute inset-0 w-full h-full bg-espresso">
-              <video
-                id="stage-promo-video"
-                src="9fb52ad4-e04a-4426-a8a3-e599a1537ab2.MP4"
-                autoplay
-                muted
-                loop
-                playsinline
-                webkit-playsinline
-                preload="auto"
-                class="w-full h-full object-cover grayscale contrast-115 brightness-90"
-              ></video>
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/25 to-espresso/45 pointer-events-none"></div>
+    <section id="section-stage" class="hidden scroll-mt-0">
+      <!-- Full-Screen 100vh Banner Header (No Sticky Hold) -->
+      <div id="stage-hero-stage" class="page-banner-hero">
+        <div class="absolute inset-0 w-full h-full bg-espresso">
+          <img
+            src="12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2427.jpg"
+            onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=STAGE')"
+            alt="Jordan Scrase — Stage & Musical Theatre"
+            class="w-full h-full object-cover object-center contrast-105 brightness-90"
+          />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-espresso/45 pointer-events-none"></div>
 
-            <div id="stage-morph-logo-wrap" class="page-hero-logo-wrap flex flex-col items-center text-center px-6">
-              <p class="hero-kicker text-[10px] sm:text-xs uppercase tracking-wideEditorial text-goldAccent mb-3 sm:mb-4 whitespace-nowrap">
-                01 · THEATRE · TOURING · SCREEN
-              </p>
-              <h2
-                onclick="scrollToTop()"
-                class="cursor-pointer font-serif text-5xl sm:text-7xl md:text-8xl font-normal uppercase tracking-editorial text-creamText whitespace-nowrap"
-              >
-                STAGE
-              </h2>
-              <p class="hero-statement font-serif italic text-lg sm:text-2xl text-creamText/85 mt-4 whitespace-nowrap">
-                “High-tenor vocalist &amp; leading-man performer.”
-              </p>
-            </div>
+        <div class="page-banner-subtitle absolute inset-x-0 top-1/2 -translate-y-20 sm:-translate-y-24 z-20 flex flex-col items-center text-center px-6 pointer-events-none">
+          <p class="text-[10px] sm:text-xs uppercase tracking-wideEditorial text-goldAccent whitespace-nowrap">
+            01 · ACTOR · MUSICAL THEATRE · TOURING
+          </p>
+        </div>
 
-            <div class="hero-scroll-cue absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
-              <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
-                Scroll to Enter
-              </span>
-              <span class="w-px h-9 bg-gradient-to-b from-goldAccent to-transparent scroll-cue-line"></span>
-            </div>
-          </div>
+        <div id="stage-morph-logo-wrap" class="page-banner-title-wrap flex flex-col items-center text-center px-6">
+          <h2 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal uppercase tracking-editorial text-creamText whitespace-nowrap">
+            STAGE
+          </h2>
+        </div>
+
+        <div class="page-banner-subtitle absolute inset-x-0 top-1/2 translate-y-12 sm:translate-y-16 z-20 flex flex-col items-center text-center px-6 pointer-events-none">
+          <p class="font-serif italic text-lg sm:text-2xl text-creamText/85 whitespace-nowrap">
+            “Actor &amp; high-tenor musical theatre performer.”
+          </p>
+        </div>
+
+        <div class="page-banner-subtitle absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
+          <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
+            Scroll to Enter
+          </span>
+          <span class="w-px h-9 bg-gradient-to-b from-goldAccent to-transparent scroll-cue-line"></span>
         </div>
       </div>
 
-      <!-- Stage Content & Expandable CV on Warm Limestone Canvas -->
-      <div id="stage-content-wrap" class="page-content-after-hero relative z-10 bg-limestone text-espresso border-t border-espresso/12 py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 space-y-16 sm:space-y-20">
-          <!-- Minimal Bio + Spotlight + CV Drawer Trigger -->
-          <div class="border-b border-espresso/12 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div class="lg:col-span-7 space-y-6">
-              <p class="text-[11px] uppercase tracking-wideEditorial text-bronze">Performer Profile</p>
-              <h3 class="font-serif text-3xl sm:text-5xl text-espresso font-light leading-tight">
-                Musical Theatre, International Touring &amp; Classical Crossover.
-              </h3>
-              <p class="text-base text-espresso/80 font-light leading-relaxed">
-                BA (Hons) Musical Theatre graduate from Laine Theatre Arts. Credits include High Tenor &amp; Show Captain for <strong>The 12 Tenors</strong> (China &amp; European Tour), Lead Production Vocalist for <strong>Viking Cruises</strong>, Shakespeare seasons at the <strong>Minack Theatre</strong>, and <strong>Longborough Festival Opera</strong>.
-              </p>
-              <div class="pt-3 flex flex-wrap items-center gap-3 sm:gap-4">
+      <!-- Stage CV & Floating Productions Portfolio -->
+      <div id="stage-content-wrap" class="relative z-10 bg-limestone text-espresso border-t border-espresso/12 py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 space-y-20 sm:space-y-28">
+          <!-- Top Performer Profile + Headshot (_V5A7577.jpg) + Representation -->
+          <div class="border-b border-espresso/12 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-4">
+              <div onclick="openSinglePhotoLightbox('_V5A7577.jpg', 'Jordan Scrase — Theatrical Headshot', 'Actor & Musical Theatre')" class="gallery-card group cursor-pointer aspect-[3/4] overflow-hidden bg-espresso border border-espresso/15 shadow-lg">
+                <img
+                  src="_V5A7577.jpg"
+                  onerror="smartImgFallback(this, 'https://placehold.co/750x1000/141312/F4F1EA?text=HEADSHOT')"
+                  alt="Jordan Scrase — Theatrical Headshot"
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div class="flex items-center justify-between pt-2.5 text-[10px] uppercase tracking-editorial text-stoneMuted">
+                <span>Theatrical Headshot</span>
+                <span>Click to Enlarge &nearr;</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 space-y-8">
+              <div class="space-y-4">
+                <p class="text-[11px] uppercase tracking-wideEditorial text-bronze">Actor &amp; Musical Theatre CV</p>
+                <h3 class="font-serif text-3xl sm:text-5xl text-espresso font-light leading-tight">
+                  Musical Theatre, International Touring &amp; Classical Crossover.
+                </h3>
+                <p class="text-base text-espresso/80 font-light leading-relaxed">
+                  BA (Hons) Musical Theatre graduate from Laine Theatre Arts. Credits include High Tenor &amp; Show Captain for <strong>The 12 Tenors</strong> (China &amp; European Tour), Lead Production Vocalist for <strong>Viking Cruises</strong>, <strong>Me and My Shadow</strong> (China Tour), and <strong>The Kiss That Missed</strong> at Cornwall’s <strong>Minack Theatre</strong>.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                 <button
-                  onclick="scrollToSection('reels-grid')"
-                  class="px-7 py-4 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors"
+                  onclick="document.getElementById('stage-cv-bottom').scrollIntoView({ behavior: 'smooth' })"
+                  class="px-6 py-3.5 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors"
                 >
-                  Watch Vocal &amp; Stage Reels &darr;
+                  Training, Vocal Range &amp; Credits &darr;
+                </button>
+                <button
+                  onclick="document.getElementById('reels-grid').scrollIntoView({ behavior: 'smooth' })"
+                  class="px-6 py-3.5 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors"
+                >
+                  Showreels &darr;
                 </button>
                 <a
                   href="https://app.spotlight.com/profile"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="px-7 py-4 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors"
+                  class="px-6 py-3.5 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors"
                 >
-                  Spotlight Profile &nearr;
+                  Spotlight &nearr;
                 </a>
+              </div>
+
+              <!-- Compact Representation Strip -->
+              <div class="bg-alabaster border border-espresso/15 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div class="space-y-1">
+                  <span class="block text-[10px] uppercase tracking-editorial text-bronze">Theatrical Representation</span>
+                  <p class="font-serif text-2xl font-normal text-espresso">Gilbert and Payne Management</p>
+                  <p class="text-xs text-stoneMuted">
+                    Linen Hall, Regent Street, London · <a href="mailto:ee@gilbertandpayne.com" class="text-espresso hover:text-bronze underline underline-offset-4">ee@gilbertandpayne.com</a> · 020 7734 7505
+                  </p>
+                </div>
                 <button
-                  id="actor-cv-toggle-btn"
-                  onclick="toggleActorCV()"
-                  aria-expanded="false"
-                  class="px-7 py-4 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors inline-flex items-center gap-3"
+                  onclick="openBookingWithSubject('Stage / Casting')"
+                  class="px-6 py-3.5 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors shrink-0"
                 >
-                  <span id="actor-cv-label">View Full CV &amp; Credits</span>
-                  <span id="actor-cv-icon" class="text-base leading-none text-bronze">+</span>
+                  Casting Inquiry &rarr;
                 </button>
               </div>
             </div>
+          </div>
 
-            <div class="lg:col-span-5 bg-alabaster border border-espresso/15 p-8 space-y-5">
-              <div class="space-y-2">
-                <span class="block text-[10px] uppercase tracking-editorial text-bronze">Theatrical &amp; Concert Bookings</span>
-                <p class="font-serif text-3xl font-normal text-espresso">Gilbert and Payne Management</p>
-                <p class="text-xs text-stoneMuted leading-relaxed">
-                  Linen Hall, 162–168 Regent Street, London W1B 5TB
-                </p>
+          <!-- Asymmetric Scorpios-Style Floating Productions Collage (Click to Flight-Flip into Blurred Foreground) -->
+          <div id="stage-chapters-container" class="space-y-12">
+            <!-- Populated dynamically with The 12 Tenors, Me and My Shadow, Viking Cruises & Kiss That Missed -->
+          </div>
+
+          <!-- Editorial Spotlight Feature on Stage Page -->
+          <div class="pt-16 border-t border-espresso/12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center bg-alabaster border border-espresso/15 p-6 sm:p-10">
+              <div class="lg:col-span-5">
+                <div onclick="openSinglePhotoLightbox('12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2308.jpg', 'The 12 Tenors — High Tenor & Show Captain Spotlight', 'Stage & Touring')" class="gallery-card group cursor-pointer aspect-[3/4] overflow-hidden bg-espresso border border-espresso/15">
+                  <img
+                    src="12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2308.jpg"
+                    onerror="smartImgFallback(this, 'https://placehold.co/750x1000/141312/F4F1EA?text=12+TENORS')"
+                    alt="Jordan Scrase — The 12 Tenors Spotlight"
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
               </div>
-              <div class="pt-3 border-t border-espresso/12 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <a href="mailto:ee@gilbertandpayne.com" class="text-espresso hover:text-bronze underline underline-offset-4">
-                  ee@gilbertandpayne.com
-                </a>
-                <a href="tel:02077347505" class="text-stoneMuted hover:text-espresso">
-                  020 7734 7505
-                </a>
+
+              <div class="lg:col-span-7 space-y-6">
+                <div class="space-y-3">
+                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">
+                    / Featured Craft · High Tenor &amp; Show Captain
+                  </span>
+                  <h3 class="font-serif text-3xl sm:text-5xl font-light text-espresso leading-tight">
+                    Leading Concert Halls, Open-Air Stages &amp; Ocean Liners
+                  </h3>
+                  <p class="text-sm sm:text-base text-espresso/80 font-light leading-relaxed">
+                    Balancing soaring high-tenor vocal lines with dramatic storytelling, actor-musician versatility, and on-stage leadership—whether fronting a twelve-tenor European arena tour, headlining at sea with Viking Cruises, or performing under the open sky at Cornwall’s Minack Theatre.
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-espresso/12 text-xs">
+                  <div class="space-y-1">
+                    <span class="block uppercase tracking-editorial text-bronze">Stage &amp; Vocal Leadership</span>
+                    <p class="text-espresso/85 leading-relaxed">Show Captain duties, close-harmony arrangements, and high-tenor repertoire spanning musical theatre, rock tenor, and classical crossover.</p>
+                  </div>
+                  <div class="space-y-1">
+                    <span class="block uppercase tracking-editorial text-bronze">Actor-Musician Versatility</span>
+                    <p class="text-espresso/85 leading-relaxed">Trained at Laine Theatre Arts with live acoustic and bass accompaniment, physical theatre experience, and multi-accent acting.</p>
+                  </div>
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-4">
+                  <button
+                    onclick="openBookingWithSubject('Stage / Casting')"
+                    class="px-7 py-3.5 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors"
+                  >
+                    Inquire for Stage &amp; Casting &rarr;
+                  </button>
+                  <button
+                    onclick="document.getElementById('reels-grid').scrollIntoView({ behavior: 'smooth' })"
+                    class="px-6 py-3.5 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors"
+                  >
+                    Watch Showreels &darr;
+                  </button>
+                </div>
               </div>
-              <button
-                onclick="openBookingWithSubject('Stage / Casting')"
-                class="w-full py-3.5 px-5 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors"
-              >
-                Book for Stage / Guest Entertainer &rarr;
-              </button>
             </div>
           </div>
 
-          <!-- Productized Stage & Production Offerings -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-b border-espresso/12 pb-16">
-            <article class="bg-alabaster border border-espresso/12 p-7 flex flex-col justify-between space-y-5">
-              <div class="space-y-2.5">
-                <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">/ 01 · Concert &amp; Touring</span>
-                <h4 class="font-serif text-2xl font-normal text-espresso">International Concert Soloist</h4>
-                <p class="text-xs sm:text-sm text-espresso/75 font-light leading-relaxed">
-                  High Tenor &amp; Show Captain for arenas, European opera houses, and classical crossover productions.
-                </p>
-              </div>
-              <button onclick="openBookingWithSubject('Stage / Casting')" class="text-left text-[11px] uppercase tracking-editorial text-espresso hover:text-bronze transition-colors">
-                Inquire for Touring Dates &rarr;
-              </button>
-            </article>
-
-            <article class="bg-alabaster border border-espresso/12 p-7 flex flex-col justify-between space-y-5">
-              <div class="space-y-2.5">
-                <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">/ 02 · Cruise &amp; Gala</span>
-                <h4 class="font-serif text-2xl font-normal text-espresso">Headline Guest Entertainer</h4>
-                <p class="text-xs sm:text-sm text-espresso/75 font-light leading-relaxed">
-                  Self-contained 45-minute headline vocal shows with full orchestral charts, tracks, or live band direction.
-                </p>
-              </div>
-              <button onclick="openBookingWithSubject('Stage / Casting')" class="text-left text-[11px] uppercase tracking-editorial text-espresso hover:text-bronze transition-colors">
-                Book Guest Show &rarr;
-              </button>
-            </article>
-
-            <article class="bg-alabaster border border-espresso/12 p-7 flex flex-col justify-between space-y-5">
-              <div class="space-y-2.5">
-                <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">/ 03 · Theatre &amp; Screen</span>
-                <h4 class="font-serif text-2xl font-normal text-espresso">Principal &amp; Actor-Musician</h4>
-                <p class="text-xs sm:text-sm text-espresso/75 font-light leading-relaxed">
-                  Leading-man musical theatre, classical Shakespeare, and screen casting via Gilbert and Payne.
-                </p>
-              </div>
-              <button onclick="openBookingWithSubject('Stage / Casting')" class="text-left text-[11px] uppercase tracking-editorial text-espresso hover:text-bronze transition-colors">
-                Request Casting Availability &rarr;
-              </button>
-            </article>
+          <!-- Showreels -->
+          <div class="pt-16 border-t border-espresso/12">
+            <div class="mb-10">
+              <p class="text-[11px] uppercase tracking-editorial text-bronze mb-2">Screen &amp; Vocal</p>
+              <h3 class="font-serif text-3xl sm:text-5xl font-light text-espresso">Showreels</h3>
+            </div>
+            <div id="reels-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <!-- Populated dynamically -->
+            </div>
           </div>
 
-          <!-- Expandable Full CV, Training & Credits Drawer -->
-          <div id="actor-cv-drawer" class="hidden space-y-12 border-b border-espresso/12 pb-16">
+          <!-- Training, Vocal Range, Skills & Full Credits (At Bottom of Stage Page) -->
+          <div id="stage-cv-bottom" class="pt-16 border-t border-espresso/12 space-y-10">
+            <div>
+              <p class="text-[11px] uppercase tracking-wideEditorial text-bronze mb-2">Curriculum Vitae</p>
+              <h3 class="font-serif text-3xl sm:text-5xl font-light text-espresso">Training, Vocal Range &amp; Credits</h3>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
               <div class="bg-alabaster border border-espresso/15 p-6 space-y-2">
                 <span class="block uppercase tracking-editorial text-bronze">Training</span>
@@ -1286,65 +1299,9 @@
                   </tr>
                 </thead>
                 <tbody id="actor-credits-tbody" class="divide-y divide-espresso/10">
-                  <!-- Populated dynamically from ARTIST_CONFIG.actingCredits -->
+                  <!-- Populated dynamically -->
                 </tbody>
               </table>
-            </div>
-          </div>
-
-          <!-- Editorial Chapters -->
-          <div id="stage-chapters-container" class="space-y-14 sm:space-y-20">
-            <!-- Populated dynamically from ARTIST_CONFIG.stageChapters -->
-          </div>
-
-          <!-- Expandable Stage Stills Grid (Peeking Top Preview) -->
-          <div class="pt-16 border-t border-espresso/12">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-              <div>
-                <p class="text-[11px] uppercase tracking-editorial text-bronze mb-2">Production Archive</p>
-                <h3 class="font-serif text-3xl sm:text-5xl font-light text-espresso">Stage &amp; Tour Stills</h3>
-              </div>
-              <button
-                id="actor-stills-toggle-btn"
-                onclick="toggleActorStills()"
-                aria-expanded="false"
-                class="self-start sm:self-auto px-6 py-3 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors inline-flex items-center gap-2.5"
-              >
-                <span id="actor-stills-toggle-label">Expand Gallery (8 Stills)</span>
-                <span id="actor-stills-toggle-icon" class="text-base leading-none text-bronze">+</span>
-              </button>
-            </div>
-
-            <!-- Collapsible Peek Container: Top of images stick out until clicked -->
-            <div
-              id="actor-stills-wrapper"
-              onclick="if (!isActorStillsExpanded) toggleActorStills()"
-              class="relative max-h-[155px] sm:max-h-[185px] overflow-hidden transition-all duration-700 ease-out cursor-pointer group/peek"
-            >
-              <div id="actor-stills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Populated dynamically from ARTIST_CONFIG.actorStills -->
-              </div>
-
-              <!-- Subtle Bottom Fade & Click-to-Expand Cue When Collapsed -->
-              <div
-                id="actor-stills-fade"
-                class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-limestone via-limestone/85 to-transparent flex items-end justify-center pb-3 transition-opacity duration-500"
-              >
-                <span class="px-6 py-2.5 bg-espresso text-creamText text-[10px] uppercase tracking-editorial group-hover/peek:bg-bronze transition-colors shadow-lg">
-                  Click to Expand All 8 Production Stills &darr;
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Showreels -->
-          <div class="pt-16 border-t border-espresso/12">
-            <div class="mb-10">
-              <p class="text-[11px] uppercase tracking-editorial text-bronze mb-2">Screen &amp; Vocal</p>
-              <h3 class="font-serif text-3xl sm:text-5xl font-light text-espresso">Showreels</h3>
-            </div>
-            <div id="reels-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <!-- Populated dynamically from ARTIST_CONFIG.reels -->
             </div>
           </div>
         </div>
@@ -1352,52 +1309,83 @@
     </section>
 
     <!-- ===================================================================
-         5. ACT 2 · LIVE MUSIC PRODUCTION HOUSE (FULL-SCREEN HEADER -> 80PX HEADER)
+         5. ACT 2 · LIVE MUSIC SECTION (ASYMMETRIC FEATURE TOP -> PACKAGES BELOW)
          =================================================================== -->
-    <section id="section-singer" class="scroll-mt-0">
-      <div id="music-hero-stage" class="page-hero-stage">
-        <div class="page-hero-sticky">
-          <div id="music-hero-frame" class="page-hero-frame">
-            <div id="music-hero-media" class="page-hero-media absolute inset-0 w-full h-full bg-espresso">
-              <img
-                src="DSC03810.png"
-                onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=LIVE+MUSIC')"
-                alt="Live Music Production Stage & Backline Setup"
-                class="w-full h-full object-cover object-center grayscale contrast-115 brightness-90"
-              />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/25 to-espresso/45 pointer-events-none"></div>
+    <section id="section-singer" class="hidden scroll-mt-0">
+      <!-- Full-Screen 100vh Banner Header -->
+      <div id="music-hero-stage" class="page-banner-hero">
+        <div class="absolute inset-0 w-full h-full bg-espresso">
+          <img
+            src="DSC03810.png"
+            onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=LIVE+MUSIC')"
+            alt="Live Music Production Stage & Backline Setup"
+            class="w-full h-full object-cover object-center contrast-105 brightness-90"
+          />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-espresso/45 pointer-events-none"></div>
 
-            <div id="music-morph-logo-wrap" class="page-hero-logo-wrap flex flex-col items-center text-center px-6">
-              <p class="hero-kicker text-[10px] sm:text-xs uppercase tracking-wideEditorial text-goldAccent mb-3 sm:mb-4 whitespace-nowrap">
-                02 · PRODUCTION HOUSE · WEDDINGS &amp; CORPORATE
-              </p>
-              <h2
-                onclick="scrollToTop()"
-                class="cursor-pointer font-serif text-5xl sm:text-7xl md:text-8xl font-normal uppercase tracking-editorial text-creamText whitespace-nowrap"
-              >
-                LIVE MUSIC
-              </h2>
-              <p class="hero-statement font-serif italic text-lg sm:text-2xl text-creamText/85 mt-4 whitespace-nowrap">
-                “Turnkey live music packages for your event.”
-              </p>
-            </div>
+        <div class="page-banner-subtitle absolute inset-x-0 top-1/2 -translate-y-20 sm:-translate-y-24 z-20 flex flex-col items-center text-center px-6 pointer-events-none">
+          <p class="text-[10px] sm:text-xs uppercase tracking-wideEditorial text-goldAccent whitespace-nowrap">
+            02 · PRODUCTION HOUSE · WEDDINGS &amp; CORPORATE
+          </p>
+        </div>
 
-            <div class="hero-scroll-cue absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
-              <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
-                Scroll to Enter
-              </span>
-              <span class="w-px h-9 bg-gradient-to-b from-goldAccent to-transparent scroll-cue-line"></span>
-            </div>
-          </div>
+        <div id="music-morph-logo-wrap" class="page-banner-title-wrap flex flex-col items-center text-center px-6">
+          <h2 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal uppercase tracking-editorial text-creamText whitespace-nowrap">
+            LIVE MUSIC
+          </h2>
+        </div>
+
+        <div class="page-banner-subtitle absolute inset-x-0 top-1/2 translate-y-12 sm:translate-y-16 z-20 flex flex-col items-center text-center px-6 pointer-events-none">
+          <p class="font-serif italic text-lg sm:text-2xl text-creamText/85 whitespace-nowrap">
+            “Turnkey live music packages for your event.”
+          </p>
+        </div>
+
+        <div class="page-banner-subtitle absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
+          <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
+            Scroll to Enter
+          </span>
+          <span class="w-px h-9 bg-gradient-to-b from-goldAccent to-transparent scroll-cue-line"></span>
         </div>
       </div>
 
-      <!-- Production Packages & Configurator -->
-      <div id="music-content-wrap" class="page-content-after-hero relative z-10 bg-espresso text-creamText border-t border-white/10 py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 space-y-16 sm:space-y-20">
-          <!-- Bookable Production Packages -->
-          <div class="space-y-10">
+      <!-- Live Music Asymmetric Editorial Feature Showcase & Production Packages -->
+      <div id="music-content-wrap" class="relative z-10 bg-espresso text-creamText border-t border-white/10 py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 space-y-20 sm:space-y-28">
+          <!-- Curated Live Music Visual Feature (At Top of Live Music Page) -->
+          <div class="space-y-12">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-8">
+              <div class="space-y-3 max-w-2xl">
+                <p class="text-[11px] uppercase tracking-wideEditorial text-goldAccent">
+                  Act 02 · Live Music &amp; Event Productions
+                </p>
+                <h3 class="font-serif text-3xl sm:text-5xl font-light text-creamText leading-tight">
+                  From Intimate Ceremonies to Headline Live Bands
+                </h3>
+                <p class="text-sm sm:text-base text-creamText/75 font-light leading-relaxed">
+                  Bespoke live vocal and ensemble productions led by Jordan Scrase—curated for weddings, private estates, luxury hospitality, and corporate galas across the UK and Europe.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onclick="document.getElementById('music-packages-section').scrollIntoView({ behavior: 'smooth' })"
+                  class="px-7 py-4 bg-creamText text-espresso text-[11px] uppercase tracking-editorial font-medium hover:bg-goldAccent transition-colors"
+                >
+                  Explore Event Packages &darr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Asymmetric Editorial Feature Spread -->
+            <div id="singer-gallery-grid" class="grid grid-cols-1 md:grid-cols-12 gap-y-16 md:gap-x-10 lg:gap-x-14 items-start">
+              <!-- Populated dynamically from ARTIST_CONFIG.singerGallery -->
+            </div>
+          </div>
+
+          <!-- Bookable Production Packages (Moved Beneath Feature Showcase) -->
+          <div id="music-packages-section" class="pt-16 border-t border-white/10 space-y-10">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-8">
               <div class="space-y-3 max-w-2xl">
                 <p class="text-[11px] uppercase tracking-wideEditorial text-goldAccent">
@@ -1426,7 +1414,7 @@
             </div>
 
             <div id="wedding-packages-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              <!-- Populated dynamically from ARTIST_CONFIG.weddingPackages -->
+              <!-- Populated dynamically -->
             </div>
 
             <!-- Interactive Production Add-Ons & Live Package Summary Bar -->
@@ -1478,85 +1466,69 @@
               </div>
             </div>
           </div>
-
-          <!-- Live Band & Event Gallery (Visual Proof Directly Below Packages) -->
-          <div class="pt-12 border-t border-white/10">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
-              <div>
-                <p class="text-[11px] uppercase tracking-editorial text-goldAccent mb-2">Productions in Action</p>
-                <h3 class="font-serif text-3xl sm:text-4xl font-light text-creamText">Live Band &amp; Event Gallery</h3>
-              </div>
-              <span class="text-[11px] uppercase tracking-editorial text-white/50">Click any frame to enlarge</span>
-            </div>
-
-            <div id="singer-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <!-- Populated dynamically from ARTIST_CONFIG.singerGallery -->
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         6. ACT 3 · EDITORIAL SECTION (FULL-SCREEN HEADER -> 80PX HEADER + GALLERY)
+         6. ACT 3 · EDITORIAL SECTION (FINE-ART GALLERY EXHIBITION LAYOUT)
          =================================================================== -->
-    <section id="section-model" class="scroll-mt-0">
-      <div id="model-hero-stage" class="page-hero-stage">
-        <div class="page-hero-sticky">
-          <div id="model-hero-frame" class="page-hero-frame">
-            <div id="model-hero-media" class="page-hero-media absolute inset-0 w-full h-full bg-espresso">
-              <!-- Ambient Full-Bleed Backdrop -->
-              <img
-                src="_V5A7855.jpg"
-                onerror="smartImgFallback(this, '')"
-                alt=""
-                aria-hidden="true"
-                class="hidden md:block absolute inset-0 w-full h-full object-cover object-center scale-125 blur-2xl brightness-75 contrast-110 opacity-75 pointer-events-none"
-              />
-              <!-- Main Crisp Centre Portrait -->
-              <div class="relative w-full h-full flex items-center justify-center">
-                <img
-                  src="_V5A7855.jpg"
-                  onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=EDITORIAL')"
-                  alt="Jordan Scrase — Editorial Header"
-                  class="w-full md:w-[54vw] md:max-w-[760px] h-full object-cover object-[center_20%] md:[mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]"
-                />
-              </div>
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/25 to-espresso/45 pointer-events-none"></div>
-
-            <div id="model-morph-logo-wrap" class="page-hero-logo-wrap flex flex-col items-center text-center px-6">
-              <p class="hero-kicker text-[10px] sm:text-xs uppercase tracking-wideEditorial text-goldAccent mb-3 sm:mb-4 whitespace-nowrap">
-                03 · LOOKBOOKS · CAMPAIGNS · PORTRAITURE
-              </p>
-              <h2
-                onclick="scrollToTop()"
-                class="cursor-pointer font-serif text-5xl sm:text-7xl md:text-8xl font-normal uppercase tracking-editorial text-creamText whitespace-nowrap"
-              >
-                EDITORIAL
-              </h2>
-              <p class="hero-statement font-serif italic text-lg sm:text-2xl text-creamText/85 mt-4 whitespace-nowrap">
-                “Represented by Mustard Models.”
-              </p>
-            </div>
-
-            <div class="hero-scroll-cue absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
-              <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
-                Scroll to Enter
-              </span>
-              <span class="w-px h-9 bg-gradient-to-b from-goldAccent to-transparent scroll-cue-line"></span>
-            </div>
+    <section id="section-model" class="hidden scroll-mt-0">
+      <!-- Full-Screen 100vh Banner Header -->
+      <div id="model-hero-stage" class="page-banner-hero">
+        <div class="absolute inset-0 w-full h-full bg-espresso">
+          <img
+            src="_V5A7855.jpg"
+            onerror="smartImgFallback(this, '')"
+            alt=""
+            aria-hidden="true"
+            class="hidden md:block absolute inset-0 w-full h-full object-cover object-center scale-125 blur-2xl brightness-75 contrast-110 opacity-75 pointer-events-none"
+          />
+          <div class="relative w-full h-full flex items-center justify-center">
+            <img
+              src="_V5A7855.jpg"
+              onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=EDITORIAL')"
+              alt="Jordan Scrase — Editorial Header"
+              class="w-full md:w-[54vw] md:max-w-[760px] h-full object-cover object-[center_20%] md:[mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]"
+            />
           </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-espresso/45 pointer-events-none"></div>
+
+        <div class="page-banner-subtitle absolute inset-x-0 top-1/2 -translate-y-20 sm:-translate-y-24 z-20 flex flex-col items-center text-center px-6 pointer-events-none">
+          <p class="text-[10px] sm:text-xs uppercase tracking-wideEditorial text-goldAccent whitespace-nowrap">
+            03 · LOOKBOOKS · CAMPAIGNS · PORTRAITURE
+          </p>
+        </div>
+
+        <div id="model-morph-logo-wrap" class="page-banner-title-wrap flex flex-col items-center text-center px-6">
+          <h2 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal uppercase tracking-editorial text-creamText whitespace-nowrap">
+            EDITORIAL
+          </h2>
+        </div>
+
+        <div class="page-banner-subtitle absolute inset-x-0 top-1/2 translate-y-12 sm:translate-y-16 z-20 flex flex-col items-center text-center px-6 pointer-events-none">
+          <p class="font-serif italic text-lg sm:text-2xl text-creamText/85 whitespace-nowrap">
+            “Represented by Mustard Models.”
+          </p>
+        </div>
+
+        <div class="page-banner-subtitle absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
+          <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
+            Scroll to Enter
+          </span>
+          <span class="w-px h-9 bg-gradient-to-b from-goldAccent to-transparent scroll-cue-line"></span>
         </div>
       </div>
 
-      <div id="model-content-wrap" class="page-content-after-hero relative z-10 bg-alabaster text-espresso border-t border-espresso/12 py-16 sm:py-24">
+      <!-- Fine-Art Gallery Exhibition Canvas -->
+      <div id="model-content-wrap" class="relative z-10 bg-alabaster text-espresso border-t border-espresso/12 py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-6 sm:px-10">
-          <!-- Section Header -->
+          <!-- Exhibition Header -->
           <div class="border-b border-espresso/12 pb-10 mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <p class="text-[11px] uppercase tracking-wideEditorial text-bronze mb-3">Act 03 · Editorial · Commercial · Lookbook</p>
-              <h3 class="font-serif text-4xl sm:text-6xl font-light text-espresso">Portfolio &amp; Albums</h3>
+              <p class="text-[11px] uppercase tracking-wideEditorial text-bronze mb-3">Act 03 · Exhibition &amp; Archive</p>
+              <h3 class="font-serif text-4xl sm:text-6xl font-light text-espresso">Selected Works &amp; Series</h3>
             </div>
             <div class="flex flex-wrap items-center gap-6">
               <div class="text-left lg:text-right">
@@ -1573,14 +1545,14 @@
                   Book via Mustard Models &nearr;
                 </a>
                 <button onclick="openBookingWithSubject('Editorial / Commercial')" class="px-7 py-4 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors">
-                  Request Comp Card / Campaign &rarr;
+                  Request Comp Card &rarr;
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Minimal Stats Strip + Filter Pills -->
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 mb-12 border-b border-espresso/12">
+          <!-- Stats Strip + Exhibition Room Filter -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 mb-16 border-b border-espresso/12">
             <div class="flex flex-wrap items-center gap-6 text-xs">
               <div>
                 <span class="uppercase tracking-editorial text-stoneMuted mr-2">Height</span>
@@ -1598,10 +1570,9 @@
               </div>
             </div>
 
-            <!-- Gallery Filter Pills -->
             <div id="portfolio-filters" class="flex flex-wrap gap-2">
               <button onclick="filterPortfolio('All')" data-filter="All" class="filter-btn px-5 py-2.5 text-[11px] uppercase tracking-editorial bg-espresso text-creamText transition-colors">
-                All
+                All Works
               </button>
               <button onclick="filterPortfolio('Headshots')" data-filter="Headshots" class="filter-btn px-5 py-2.5 text-[11px] uppercase tracking-editorial border border-espresso/20 text-stoneMuted hover:text-espresso transition-colors">
                 Headshots
@@ -1615,33 +1586,16 @@
             </div>
           </div>
 
-          <!-- Productized Modelling & Campaign Commissions -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-12 mb-12 border-b border-espresso/12">
-            <article class="bg-limestone border border-espresso/12 p-6 space-y-2">
-              <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">/ 01 · Editorial &amp; Lookbooks</span>
-              <h4 class="font-serif text-2xl font-normal text-espresso">Fashion &amp; Tailoring Series</h4>
-              <p class="text-xs text-espresso/75 font-light leading-relaxed">
-                Studio and location lookbooks, monochrome portraiture, and seasonal brand storytelling.
-              </p>
-            </article>
-            <article class="bg-limestone border border-espresso/12 p-6 space-y-2">
-              <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">/ 02 · Commercial Campaigns</span>
-              <h4 class="font-serif text-2xl font-normal text-espresso">Stills &amp; Motion Productions</h4>
-              <p class="text-xs text-espresso/75 font-light leading-relaxed">
-                National and international lifestyle, luxury hospitality, and menswear campaign bookings.
-              </p>
-            </article>
-            <article class="bg-limestone border border-espresso/12 p-6 space-y-2">
-              <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">/ 03 · Direct &amp; Agency</span>
-              <h4 class="font-serif text-2xl font-normal text-espresso">Mustard Models Representation</h4>
-              <p class="text-xs text-espresso/75 font-light leading-relaxed">
-                Fast availability checks and digital comp cards via Mustard Models or direct inquiry.
-              </p>
-            </article>
+          <!-- Curatorial Statement -->
+          <div class="max-w-2xl mx-auto text-center pb-16 sm:pb-24 space-y-3">
+            <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">/ Curatorial Note</span>
+            <p class="font-serif italic text-2xl sm:text-3xl text-espresso/85 leading-relaxed">
+              “A study in silhouette, texture, and stillness—curated as individual gallery plates across monochrome portraiture, architectural tailoring, and location campaigns.”
+            </p>
           </div>
 
-          <!-- Curated Variety Grid + Multi-Photo Shoot Albums -->
-          <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          <!-- Asymmetric Fine-Art Gallery Wall (Museum Matting, Staggered Scale & Plate Plaques) -->
+          <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-12 gap-y-20 md:gap-x-10 lg:gap-x-14 items-start">
             <!-- Populated dynamically via JS from ARTIST_CONFIG.portfolio -->
           </div>
         </div>
@@ -1649,36 +1603,9 @@
     </section>
 
     <!-- ===================================================================
-         7. WHAT'S ON · RECENT AND ONGOING PROJECTS (SCORPIOS EDITORIAL GRID)
+         7. OUR ETHOS · CHARITY & COMMUNITY SECTION
          =================================================================== -->
-    <section id="section-latest" class="scroll-mt-20 bg-sand text-espresso border-t border-espresso/12 py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-6 sm:px-10">
-        <!-- Section Header -->
-        <div class="border-b border-espresso/12 pb-10 mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div>
-            <p class="text-[11px] uppercase tracking-wideEditorial text-bronze mb-3">What’s On · Current Productions · @jscrasey</p>
-            <h2 class="font-serif text-4xl sm:text-6xl font-light text-espresso">Recent and Ongoing Projects</h2>
-          </div>
-          <a href="https://www.instagram.com/jscrasey/" target="_blank" rel="noopener noreferrer" class="self-start lg:self-auto inline-flex items-center gap-2.5 px-7 py-4 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors">
-            <span>Follow @jscrasey on Instagram</span>
-            <span>&nearr;</span>
-          </a>
-        </div>
-
-        <!-- Optional Live Auto-Syncing Instagram Embed Container -->
-        <div id="instagram-live-widget" class="hidden mb-14"></div>
-
-        <!-- Editorial Projects Grid -->
-        <div id="instagram-feed-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Populated dynamically from ARTIST_CONFIG.latestPosts -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         8. OUR ETHOS · CHARITY & COMMUNITY SECTION (SCORPIOS SPLIT LAYOUT)
-         =================================================================== -->
-    <section id="section-charity" class="scroll-mt-20 bg-limestone text-espresso border-t border-espresso/12 py-16 sm:py-24">
+    <section id="section-charity" class="scroll-mt-20 bg-sand text-espresso border-t border-espresso/12 py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-6 sm:px-10 space-y-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end border-b border-espresso/12 pb-12">
           <div class="lg:col-span-7 space-y-4">
@@ -1693,15 +1620,15 @@
         </div>
 
         <div id="charity-work-list" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <!-- Populated dynamically from ARTIST_CONFIG.charityWork -->
+          <!-- Populated dynamically -->
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         9. START A CREATIVE PROCESS — BOOKING & INQUIRY SECTION
+         8. START A CREATIVE PROCESS — BOOKING & INQUIRY SECTION
          =================================================================== -->
-    <section id="section-contact" class="scroll-mt-20 bg-alabaster text-espresso border-t border-espresso/12 pt-28 sm:pt-32 pb-16 sm:pb-24">
+    <section id="section-contact" class="hidden scroll-mt-20 bg-alabaster text-espresso border-t border-espresso/12 pt-28 sm:pt-32 pb-16 sm:pb-24">
       <div class="max-w-7xl mx-auto px-6 sm:px-10">
         <div class="border-b border-espresso/12 pb-8 mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -1720,7 +1647,6 @@
               Every production, live set, and editorial campaign begins with a conversation. Share your date, setting, and vision below—or reach out via representation.
             </p>
 
-            <!-- 3-Step Creative Process -->
             <div class="grid grid-cols-3 gap-4 py-5 border-y border-espresso/12 text-xs">
               <div class="space-y-1">
                 <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">01 · Brief</span>
@@ -1736,16 +1662,14 @@
               </div>
             </div>
 
-            <!-- Direct Bookings & Creative Inquiries -->
             <div class="space-y-2 border-t border-espresso/12 pt-6">
               <span class="block text-[10px] uppercase tracking-editorial text-bronze">Productions &amp; Direct Bookings</span>
-              <a id="direct-email-link" href="mailto:Jordan.scrase@outlook.com" class="font-serif text-2xl text-espresso hover:text-bronze transition-colors block">
-                Jordan.scrase@outlook.com
+              <a id="direct-email-link" href="mailto:info@jordanscrase.com" class="font-serif text-2xl text-espresso hover:text-bronze transition-colors block">
+                info@jordanscrase.com
               </a>
               <p class="text-xs text-stoneMuted">For weddings &amp; corporate events, live band bookings, music commissions, or creative collaborations.</p>
             </div>
 
-            <!-- Acting Representation: Gilbert and Payne Management -->
             <div class="space-y-1.5 border-t border-espresso/12 pt-6">
               <span class="block text-[10px] uppercase tracking-editorial text-bronze">Acting Representation</span>
               <p class="font-serif text-2xl text-espresso">Gilbert and Payne Management</p>
@@ -1759,7 +1683,6 @@
               </a>
             </div>
 
-            <!-- Editorial Representation: Mustard Models -->
             <div class="space-y-1.5 border-t border-espresso/12 pt-6">
               <span class="block text-[10px] uppercase tracking-editorial text-bronze">Editorial &amp; Commercial Representation</span>
               <p class="font-serif text-2xl text-espresso">Mustard Models</p>
@@ -1773,7 +1696,6 @@
               </a>
             </div>
 
-            <!-- Social & Industry Links -->
             <div class="space-y-3 border-t border-espresso/12 pt-6">
               <span class="block text-[10px] uppercase tracking-editorial text-bronze">Connect Directly</span>
               <div class="flex flex-wrap gap-6 text-xs uppercase tracking-editorial text-espresso">
@@ -1791,7 +1713,6 @@
           <div class="lg:col-span-7">
             <div class="bg-limestone border border-espresso/15 p-6 sm:p-10">
               <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-6">
-                <!-- Quick-Select Creative Track Pills -->
                 <div class="space-y-2.5">
                   <span class="block text-[11px] uppercase tracking-editorial text-stoneMuted">
                     What Are We Creating?
@@ -1897,17 +1818,17 @@
                 </div>
 
                 <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <span class="text-xs text-stoneMuted">Direct response within 24–48 hours.</span>
+                  <span id="booking-form-status" class="text-xs text-stoneMuted">Direct response within 24–48 hours.</span>
                   <button 
                     type="submit" 
-                    class="px-9 py-4 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors"
+                    id="booking-submit-btn"
+                    class="px-9 py-4 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     Start the Conversation &rarr;
                   </button>
                 </div>
               </form>
 
-              <!-- Instant Confirmation Feedback Panel -->
               <div id="booking-confirmation" class="hidden py-10 text-center space-y-4">
                 <div class="w-12 h-12 border border-bronze text-bronze flex items-center justify-center mx-auto">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1929,11 +1850,10 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- =====================================================================
-       10. SEPARATE BOTTOM DARK SECTION: DJ AND EVENTS COMING SOON
+       SEPARATE BOTTOM DARK SECTION: DJ AND EVENTS COMING SOON
        ===================================================================== -->
   <section id="dj-events" class="border-t border-white/10 bg-espresso text-creamText">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 py-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
@@ -1948,7 +1868,7 @@
   </section>
 
   <!-- =====================================================================
-       SCORPIOS-INSPIRED ARCHITECTURAL EDITORIAL FOOTER
+       ARCHITECTURAL EDITORIAL FOOTER
        ===================================================================== -->
   <footer class="border-t border-white/10 bg-espresso text-creamText">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 py-16 space-y-12">
@@ -1976,19 +1896,18 @@
         <div class="md:col-span-4 space-y-3 text-xs">
           <span class="block text-[10px] uppercase tracking-wideEditorial text-goldAccent">Disciplines</span>
           <div class="flex flex-col space-y-2 uppercase tracking-editorial text-[11px] text-white/75">
-            <button onclick="scrollToSection('section-summary')" class="text-left hover:text-goldAccent transition-colors">Overview &amp; Ethos</button>
-            <button onclick="scrollToSection('section-stage')" class="text-left hover:text-goldAccent transition-colors">Act 01 · Stage</button>
-            <button onclick="scrollToSection('section-singer')" class="text-left hover:text-goldAccent transition-colors">Act 02 · Live Music</button>
-            <button onclick="scrollToSection('section-model')" class="text-left hover:text-goldAccent transition-colors">Act 03 · Editorial</button>
+            <button onclick="navigateToView('home')" class="text-left hover:text-goldAccent transition-colors">Overview &amp; Ethos</button>
+            <button onclick="navigateToView('stage')" class="text-left hover:text-goldAccent transition-colors">Act 01 · Stage</button>
+            <button onclick="navigateToView('live-music')" class="text-left hover:text-goldAccent transition-colors">Act 02 · Live Music</button>
+            <button onclick="navigateToView('editorial')" class="text-left hover:text-goldAccent transition-colors">Act 03 · Editorial</button>
           </div>
         </div>
 
         <div class="md:col-span-3 space-y-3 text-xs">
           <span class="block text-[10px] uppercase tracking-wideEditorial text-goldAccent">Connect</span>
           <div class="flex flex-col space-y-2 uppercase tracking-editorial text-[11px] text-white/75">
-            <button onclick="scrollToSection('section-latest')" class="text-left hover:text-goldAccent transition-colors">Recent &amp; Ongoing</button>
             <button onclick="scrollToSection('section-charity')" class="text-left hover:text-goldAccent transition-colors">Charity &amp; Community</button>
-            <button onclick="scrollToSection('section-contact')" class="text-left hover:text-goldAccent transition-colors">Inquire &amp; Book</button>
+            <button onclick="navigateToView('inquire')" class="text-left hover:text-goldAccent transition-colors">Inquire &amp; Book</button>
             <a href="https://www.instagram.com/jscrasey/" target="_blank" rel="noopener noreferrer" class="hover:text-goldAccent transition-colors">Instagram @jscrasey &nearr;</a>
           </div>
         </div>
@@ -1996,39 +1915,45 @@
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-editorial text-white/50">
         <span>Jordan Scrase <span id="current-year"></span> · All Rights Reserved</span>
-        <button onclick="scrollToTop()" class="hover:text-creamText transition-colors">Back to Top &uarr;</button>
+        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hover:text-creamText transition-colors">Back to Top &uarr;</button>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       INSTAGRAM / PROJECT DETAIL MODAL
+       STAGE PRODUCTION FOREGROUND SPOTLIGHT MODAL (BLURS BACKGROUND)
        ===================================================================== -->
-  <div id="insta-modal" class="fixed inset-0 z-50 hidden bg-espresso/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" onclick="closeInstaModal()">
-    <div class="relative max-w-3xl w-full bg-charcoal border border-white/15 overflow-hidden text-creamText grid grid-cols-1 md:grid-cols-12" onclick="event.stopPropagation()">
-      <div class="md:col-span-6 bg-espresso aspect-[4/5] md:aspect-auto">
-        <img id="insta-modal-img" src="" onerror="smartImgFallback(this, 'https://placehold.co/800x1000/141312/F4F1EA?text=Project+Detail')" alt="Project Detail" class="w-full h-full object-cover" />
+  <div id="stage-production-modal" class="fixed inset-0 z-50 hidden bg-espresso/75 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8" onclick="closeStageProductionModal()">
+    <div id="stage-production-card" class="stage-foreground-card relative max-w-4xl w-full bg-alabaster border border-espresso/20 shadow-2xl overflow-hidden text-espresso grid grid-cols-1 md:grid-cols-12" onclick="event.stopPropagation()">
+      <div class="md:col-span-6 bg-espresso aspect-[4/5] md:aspect-auto relative">
+        <img id="stage-prod-img" src="" onerror="smartImgFallback(this, 'https://placehold.co/800x1000/141312/F4F1EA?text=Stage+Production')" alt="Stage Production" class="w-full h-full object-cover" />
       </div>
-      <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+      <div class="md:col-span-6 p-6 sm:p-10 flex flex-col justify-between space-y-6">
         <div class="space-y-4">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3">
-            <span id="insta-modal-tag" class="text-[10px] uppercase tracking-editorial text-goldAccent"></span>
-            <button onclick="closeInstaModal()" class="text-xs uppercase tracking-editorial text-white/60 hover:text-creamText">
+          <div class="flex items-center justify-between border-b border-espresso/12 pb-3">
+            <span id="stage-prod-year" class="text-[10px] font-mono uppercase tracking-editorial text-bronze"></span>
+            <button onclick="closeStageProductionModal()" class="text-xs uppercase tracking-editorial text-stoneMuted hover:text-espresso py-1 px-2">
               Close &times;
             </button>
           </div>
           <div>
-            <p id="insta-modal-location" class="text-[11px] uppercase tracking-editorial text-white/60 mb-1"></p>
-            <h3 id="insta-modal-title" class="font-serif text-2xl sm:text-3xl text-creamText"></h3>
+            <p id="stage-prod-company" class="text-[11px] uppercase tracking-editorial text-stoneMuted mb-1"></p>
+            <h3 id="stage-prod-title" class="font-serif text-3xl sm:text-4xl font-light text-espresso leading-tight"></h3>
+            <p id="stage-prod-role" class="text-xs uppercase tracking-editorial text-bronze mt-1.5"></p>
           </div>
-          <p id="insta-modal-caption" class="text-sm text-creamText/85 font-light leading-relaxed"></p>
+          <p id="stage-prod-summary" class="text-sm text-espresso/85 font-light leading-relaxed"></p>
+          <ul id="stage-prod-highlights" class="space-y-2 pt-2 border-t border-espresso/10 text-xs text-espresso/80 font-light">
+            <!-- Populated dynamically -->
+          </ul>
         </div>
 
-        <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-          <span class="text-xs text-white/55">@jscrasey</span>
-          <a id="insta-modal-link" href="https://www.instagram.com/jscrasey/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 bg-creamText text-espresso text-[11px] uppercase tracking-editorial font-medium hover:bg-goldAccent transition-colors">
-            View on Instagram &nearr;
-          </a>
+        <div class="pt-4 border-t border-espresso/12 flex flex-wrap items-center justify-between gap-3">
+          <button id="stage-prod-gallery-btn" type="button" class="px-5 py-3 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors">
+            View Production Photos &rarr;
+          </button>
+          <button type="button" onclick="closeStageProductionModal(); openBookingWithSubject('Stage / Casting')" class="px-5 py-3 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors">
+            Casting Inquiry
+          </button>
         </div>
       </div>
     </div>
@@ -2049,7 +1974,6 @@
         </button>
       </div>
 
-      <!-- Video / Audio Container -->
       <div id="reel-modal-player" class="aspect-video w-full bg-espresso overflow-hidden border border-white/10 flex flex-col items-center justify-center text-center p-6">
         <!-- Populated dynamically -->
       </div>
@@ -2063,7 +1987,6 @@
        ===================================================================== -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-espresso/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" onclick="closeLightbox()">
     <div class="relative max-w-4xl w-full flex flex-col items-center text-creamText" onclick="event.stopPropagation()">
-      <!-- Top Controls -->
       <div class="w-full flex justify-between items-center mb-4 text-xs uppercase tracking-editorial text-white/65">
         <span id="lightbox-counter">1 / 10</span>
         <button onclick="closeLightbox()" class="text-creamText hover:text-goldAccent py-1 px-2 flex items-center gap-2">
@@ -2072,7 +1995,6 @@
         </button>
       </div>
 
-      <!-- Main Image Container -->
       <div class="relative w-full flex items-center justify-center bg-charcoal/50 overflow-hidden">
         <button onclick="navigateLightbox(-1)" aria-label="Previous Image" class="absolute left-3 sm:left-5 z-10 p-3 bg-espresso/85 hover:bg-espresso text-creamText hover:text-goldAccent border border-white/15 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2089,7 +2011,6 @@
         </button>
       </div>
 
-      <!-- Caption Bar -->
       <div class="w-full mt-4 flex items-center justify-between gap-2 border-t border-white/15 pt-4">
         <h4 id="lightbox-title" class="font-serif text-2xl text-creamText"></h4>
         <span id="lightbox-category" class="text-[11px] uppercase tracking-editorial text-goldAccent"></span>
@@ -2098,7 +2019,7 @@
   </div>
 
   <!-- =====================================================================
-       APPLICATION LOGIC (SCORPIOS INTERACTIVE EXPLORER + SCROLL CHROME)
+       APPLICATION LOGIC
        ===================================================================== -->
   <script>
     let currentFilter = 'All';
@@ -2106,10 +2027,15 @@
     let activeLightboxItems = [...ARTIST_CONFIG.portfolio];
     let currentLightboxIndex = 0;
 
-    // Initialize site content from ARTIST_CONFIG
     function initSite() {
       const yearEl = document.getElementById('current-year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const directEmailLink = document.getElementById('direct-email-link');
+      if (directEmailLink && ARTIST_CONFIG.directEmail) {
+        directEmailLink.href = `mailto:${ARTIST_CONFIG.directEmail}`;
+        directEmailLink.textContent = ARTIST_CONFIG.directEmail;
+      }
 
       document.querySelectorAll('[data-bind="subtitle"]').forEach(el => {
         el.textContent = ARTIST_CONFIG.subtitle;
@@ -2165,105 +2091,202 @@
         `).join('');
       }
 
-      // Render Scroll-Through Stage Visual & Biographical Chapters
+      // Render Asymmetric Scorpios-Style Floating Productions Collage on Stage Page
       const stageChaptersContainer = document.getElementById('stage-chapters-container');
-      if (stageChaptersContainer && ARTIST_CONFIG.stageChapters) {
-        stageChaptersContainer.innerHTML = ARTIST_CONFIG.stageChapters.map((ch, idx) => {
-          const isReversed = idx % 2 === 1;
-          return `
-            <article class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              <div class="lg:col-span-6 ${isReversed ? 'lg:order-2' : ''}">
-                <div onclick="openStageChapterLightbox(${idx})" class="gallery-card group cursor-pointer ${ch.aspect} overflow-hidden bg-sand border border-espresso/15">
-                  <img src="${ch.image}" onerror="smartImgFallback(this, 'https://placehold.co/900x700/EAE4DC/141312?text=${encodeURIComponent(ch.title)}')" alt="${ch.caption}" class="w-full h-full object-cover" loading="lazy" />
-                </div>
-                <p class="text-[11px] uppercase tracking-editorial text-stoneMuted mt-3">${ch.caption}</p>
+      if (stageChaptersContainer && ARTIST_CONFIG.featuredProductions) {
+        const prods = ARTIST_CONFIG.featuredProductions;
+        const brushSvgVariants = [
+          `<svg class="ink-brush-stroke" viewBox="0 0 420 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M44 82C132 48 276 44 374 74C396 81 398 112 372 122C264 156 118 158 38 134C14 126 18 92 44 82Z" fill="#141312" fill-opacity="0.16"/>
+            <path d="M28 196C148 164 312 170 392 206C414 216 406 254 376 258C268 270 112 254 32 230C12 224 10 201 28 196Z" fill="#9E7B4F" fill-opacity="0.18"/>
+            <path d="M56 320C162 292 298 298 378 332C398 340 392 372 366 376C258 392 128 376 48 352C28 346 34 326 56 320Z" fill="#141312" fill-opacity="0.14"/>
+            <path d="M366 372C388 378 408 394 414 412C396 404 378 392 362 380Z" fill="#9E7B4F" fill-opacity="0.22"/>
+          </svg>`,
+          `<svg class="ink-brush-stroke" viewBox="0 0 440 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M58 66C168 42 296 52 388 92C412 103 402 138 372 138C264 138 136 124 48 102C24 96 34 71 58 66Z" fill="#9E7B4F" fill-opacity="0.17"/>
+            <path d="M34 218C144 186 292 184 404 224C426 232 418 268 388 268C276 268 128 258 38 244C16 241 16 223 34 218Z" fill="#141312" fill-opacity="0.15"/>
+            <path d="M72 346C174 324 286 328 374 358C392 364 386 392 362 394C262 402 152 392 64 372C46 368 52 350 72 346Z" fill="#141312" fill-opacity="0.13"/>
+          </svg>`,
+          `<svg class="ink-brush-stroke" viewBox="0 0 460 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M40 78C164 46 318 48 422 86C444 94 438 128 408 130C294 136 142 126 42 106C20 102 20 83 40 78Z" fill="#141312" fill-opacity="0.15"/>
+            <path d="M26 204C158 172 324 176 432 214C452 221 446 254 418 256C298 264 134 252 32 230C12 226 10 208 26 204Z" fill="#9E7B4F" fill-opacity="0.18"/>
+            <path d="M68 318C182 296 312 302 404 334C422 340 416 368 392 370C284 378 158 366 64 344C46 340 50 322 68 318Z" fill="#141312" fill-opacity="0.12"/>
+          </svg>`,
+          `<svg class="ink-brush-stroke" viewBox="0 0 420 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M46 84C146 54 278 56 376 92C398 100 392 132 364 134C258 142 128 132 42 112C22 107 26 90 46 84Z" fill="#9E7B4F" fill-opacity="0.18"/>
+            <path d="M32 214C146 184 294 188 390 224C410 231 404 262 376 264C266 270 122 258 34 238C14 234 14 219 32 214Z" fill="#141312" fill-opacity="0.16"/>
+            <path d="M64 332C162 310 282 314 368 344C386 350 380 376 356 378C256 386 142 374 58 354C40 350 46 336 64 332Z" fill="#141312" fill-opacity="0.13"/>
+          </svg>`
+        ];
+
+        const renderFloatingCard = (prod, idx, delaySec = 0) => `
+          <figure
+            id="stage-float-card-${idx}"
+            onclick="openStageProductionModal(${idx}, this)"
+            style="animation-delay: ${delaySec}s;"
+            class="stage-float-card ink-brush-backdrop gallery-card group cursor-pointer space-y-3"
+          >
+            ${brushSvgVariants[idx % brushSvgVariants.length]}
+            <div class="relative z-10 ${prod.aspect} overflow-hidden bg-sand border border-espresso/15 shadow-[0_24px_56px_-14px_rgba(20,19,18,0.26)] group-hover:shadow-[0_32px_68px_-12px_rgba(20,19,18,0.36)] transition-shadow duration-500">
+              <img
+                src="${prod.coverImage}"
+                onerror="smartImgFallback(this, 'https://placehold.co/800x1000/EAE4DC/141312?text=${encodeURIComponent(prod.title)}')"
+                alt="${prod.title}"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/20 transition-colors duration-300 flex items-end justify-end p-3">
+                <span class="opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 px-3 py-1 bg-espresso/90 text-[10px] uppercase tracking-editorial text-creamText">
+                  Inspect &nearr;
+                </span>
               </div>
-              <div class="lg:col-span-6 ${isReversed ? 'lg:order-1' : ''} space-y-5">
-                <span class="block text-[11px] uppercase tracking-wideEditorial text-bronze">${ch.chapter}</span>
-                <h3 class="font-serif text-3xl sm:text-5xl text-espresso leading-tight font-light">${ch.title}</h3>
-                <p class="text-espresso/80 font-light leading-relaxed text-base sm:text-[17px]">${ch.text}</p>
+            </div>
+            <figcaption class="relative z-10 text-center space-y-0.5 pt-1">
+              <h4 class="font-serif text-xl sm:text-2xl text-espresso group-hover:text-bronze transition-colors leading-snug">
+                ${prod.title}
+              </h4>
+              <p class="text-[10px] uppercase tracking-editorial text-stoneMuted">${prod.role}</p>
+            </figcaption>
+          </figure>
+        `;
+
+        stageChaptersContainer.innerHTML = `
+          <div class="relative py-4 sm:py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-16 lg:gap-x-8 items-start">
+              <!-- Upper-Left Floating Card: The 12 Tenors -->
+              <div class="lg:col-span-3 lg:mt-4 max-w-sm mx-auto lg:mx-0 w-full">
+                ${renderFloatingCard(prods[0], 0, 0)}
+              </div>
+
+              <!-- Central Editorial Statement + Central Floating Card: Me and My Shadow -->
+              <div class="lg:col-span-6 text-center space-y-10 px-2 sm:px-6 lg:mt-10">
+                <div class="space-y-4">
+                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">
+                    / Featured Productions · Click Any Frame
+                  </span>
+                  <h3 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-light leading-[1.08] text-espresso">
+                    Stage, Touring &amp;<br/>Theatrical Craft
+                  </h3>
+                </div>
+
+                <div class="max-w-[320px] sm:max-w-[360px] mx-auto">
+                  ${renderFloatingCard(prods[1], 1, 1.4)}
+                </div>
+
+                <p class="font-serif text-base sm:text-lg text-espresso/80 leading-relaxed max-w-md mx-auto">
+                  From European concert halls and ocean-going headline productions to open-air Shakespearean cliffsides—select any production to bring it forward.
+                </p>
+              </div>
+
+              <!-- Upper-Right Floating Card: Viking Cruises -->
+              <div class="lg:col-span-3 lg:mt-16 max-w-sm mx-auto lg:mx-0 w-full">
+                ${renderFloatingCard(prods[2], 2, 2.6)}
+              </div>
+            </div>
+
+            <!-- Lower-Left Offset Floating Card: Kiss That Missed — Minack Theatre -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 mt-12 lg:-mt-10">
+              <div class="lg:col-start-2 lg:col-span-4 max-w-sm mx-auto lg:mx-0 w-full">
+                ${renderFloatingCard(prods[3], 3, 0.8)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Render Live Music Asymmetric Editorial Feature Showcase (Frameless Plates + Vinyl Deck Accent)
+      const singerGalleryGrid = document.getElementById('singer-gallery-grid');
+      if (singerGalleryGrid && ARTIST_CONFIG.singerGallery) {
+        const musicFeatureLayouts = [
+          {
+            span: 'md:col-span-7',
+            aspect: 'aspect-[4/3]',
+            caption: 'Full-scale live band arrangements tailored to courtyard receptions, marquees, and private estates.'
+          },
+          {
+            span: 'md:col-span-5 md:mt-20',
+            aspect: 'aspect-[4/5]',
+            caption: 'Lead high-tenor vocals paired with Nord stage keys and bespoke musical direction.'
+          },
+          {
+            span: 'md:col-span-5',
+            aspect: 'aspect-[4/5]',
+            caption: 'Dynamic dual-frontline harmonies and tight rhythm section energy.'
+          },
+          {
+            span: 'md:col-span-7 md:mt-16',
+            aspect: 'aspect-[16/10]',
+            caption: 'End-to-end production, stage lighting, and concert-grade sound engineering.'
+          },
+          {
+            span: 'md:col-span-6',
+            aspect: 'aspect-[4/3]',
+            caption: 'Warm acoustic and groove-led sets crafted for champagne receptions and dinner transitions.'
+          },
+          {
+            span: 'md:col-span-6 md:mt-14',
+            aspect: 'aspect-[4/3]',
+            caption: 'High-impact festival and gala performances built to fill the dancefloor.'
+          }
+        ];
+
+        singerGalleryGrid.innerHTML = ARTIST_CONFIG.singerGallery.map((item, idx) => {
+          const layout = musicFeatureLayouts[idx % musicFeatureLayouts.length];
+          return `
+            <article onclick="openGalleryLightbox('singerGallery', ${idx})" class="${layout.span} gallery-card group cursor-pointer space-y-4">
+              <div class="relative ${layout.aspect} overflow-hidden bg-charcoal transition-transform duration-700 ease-out group-hover:-translate-y-1">
+                <img
+                  src="${item.src}"
+                  onerror="smartImgFallback(this, 'https://placehold.co/900x700/1D1B19/F4F1EA?text=${encodeURIComponent(item.title)}')"
+                  alt="${item.title}"
+                  class="w-full h-full object-cover object-center"
+                  loading="lazy"
+                />
+                <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/20 transition-colors duration-500 flex items-end justify-end p-4">
+                  <span class="opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 px-3.5 py-1.5 bg-espresso/90 backdrop-blur-md text-[10px] uppercase tracking-editorial text-creamText">
+                    Enlarge &nearr;
+                  </span>
+                </div>
+              </div>
+              <div class="pt-1 border-t border-white/12 flex items-start justify-between gap-4">
+                <div class="space-y-1 max-w-md">
+                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-goldAccent">0${idx + 1} · ${item.category}</span>
+                  <h4 class="font-serif text-2xl font-light text-creamText group-hover:text-goldAccent transition-colors">${item.title}</h4>
+                  <p class="text-xs text-white/60 font-light leading-relaxed">${layout.caption}</p>
+                </div>
+
+                <!-- Compact Spinning Vinyl Record Accent (Click to Toggle Spin) -->
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); toggleVinylDeck(this)"
+                  aria-label="Toggle vinyl record spin for ${item.title}"
+                  title="Click to spin vinyl"
+                  class="vinyl-deck relative w-14 h-14 sm:w-16 sm:h-16 shrink-0 flex items-center justify-center focus:outline-none"
+                >
+                  <span class="vinyl-disc relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center">
+                    <span class="w-3.5 h-3.5 rounded-full bg-goldAccent flex items-center justify-center">
+                      <span class="w-1 h-1 rounded-full bg-espresso"></span>
+                    </span>
+                  </span>
+                  <svg class="vinyl-tonearm absolute -top-1 -right-1 w-7 h-7 pointer-events-none" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <circle cx="28" cy="8" r="3" fill="#C5A880"/>
+                    <path d="M28 8L24 22L18 28" stroke="#F4F1EA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="15.5" y="27" width="4.5" height="3" rx="0.6" transform="rotate(-35 15.5 27)" fill="#9E7B4F"/>
+                  </svg>
+                </button>
               </div>
             </article>
           `;
         }).join('');
       }
 
-      // Render Stage Production Stills
-      const actorStillsGrid = document.getElementById('actor-stills-grid');
-      if (actorStillsGrid && ARTIST_CONFIG.actorStills) {
-        actorStillsGrid.innerHTML = ARTIST_CONFIG.actorStills.map((item, idx) => `
-          <article onclick="handleActorStillClick(event, ${idx})" class="gallery-card group cursor-pointer space-y-2.5">
-            <div class="relative ${item.aspect} overflow-hidden bg-sand border border-espresso/15">
-              <img src="${item.src}" onerror="smartImgFallback(this, 'https://placehold.co/800x600/EAE4DC/141312?text=${encodeURIComponent(item.title)}')" alt="${item.title}" class="w-full h-full object-cover" loading="lazy" />
-            </div>
-            <div class="flex justify-between items-baseline gap-3 pt-0.5">
-              <h4 class="font-serif text-lg text-espresso group-hover:text-bronze transition-colors">${item.title}</h4>
-              <span class="text-[10px] uppercase tracking-editorial text-stoneMuted shrink-0">${item.category}</span>
-            </div>
-          </article>
-        `).join('');
-      }
-
-      // Render Live Music Outdoor Band Gallery (6 Frames)
-      const singerGalleryGrid = document.getElementById('singer-gallery-grid');
-      if (singerGalleryGrid && ARTIST_CONFIG.singerGallery) {
-        singerGalleryGrid.innerHTML = ARTIST_CONFIG.singerGallery.map((item, idx) => `
-          <article onclick="openGalleryLightbox('singerGallery', ${idx})" class="gallery-card group cursor-pointer space-y-2.5">
-            <div class="relative ${item.aspect} overflow-hidden bg-charcoal border border-white/12">
-              <img src="${item.src}" onerror="smartImgFallback(this, 'https://placehold.co/800x600/1D1B19/F4F1EA?text=${encodeURIComponent(item.title)}')" alt="${item.title}" class="w-full h-full object-cover" loading="lazy" />
-            </div>
-            <div class="flex justify-between items-baseline gap-3 pt-0.5">
-              <h4 class="font-serif text-lg text-creamText group-hover:text-goldAccent transition-colors">${item.title}</h4>
-              <span class="text-[10px] uppercase tracking-editorial text-white/50 shrink-0">${item.category}</span>
-            </div>
-          </article>
-        `).join('');
-      }
-
       // Render Weddings & Corporate Production Packages
       renderProductionPackages();
 
-      // Render Modelling Gallery
+      // Render Fine-Art Gallery Exhibition on Editorial Page
       renderPortfolioGrid();
 
-      // Render Recent and Ongoing Projects (Scorpios "What's On" Style)
-      const instaGrid = document.getElementById('instagram-feed-grid');
-      if (instaGrid && ARTIST_CONFIG.latestPosts) {
-        instaGrid.innerHTML = ARTIST_CONFIG.latestPosts.map((post, idx) => `
-          <article onclick="openInstaModal(${idx})" class="gallery-card group cursor-pointer bg-alabaster border border-espresso/15 hover:border-espresso flex flex-col justify-between transition-colors">
-            <div>
-              <div class="relative aspect-[4/5] overflow-hidden bg-espresso">
-                <img src="${post.image}" onerror="smartImgFallback(this, 'https://placehold.co/800x1000/141312/F4F1EA?text=${encodeURIComponent(post.title)}')" alt="${post.title}" class="w-full h-full object-cover" loading="lazy" />
-                <div class="absolute top-3.5 left-3.5">
-                  <span class="px-3 py-1 bg-espresso/85 backdrop-blur-md text-[10px] uppercase tracking-editorial text-creamText">
-                    ${post.tag}
-                  </span>
-                </div>
-              </div>
-              <div class="p-7 space-y-2.5">
-                <p class="text-[10px] uppercase tracking-editorial text-bronze">${post.location}</p>
-                <h3 class="font-serif text-3xl font-light text-espresso group-hover:text-bronze transition-colors">${post.title}</h3>
-                <p class="text-xs text-stoneMuted font-light leading-relaxed">${post.caption}</p>
-              </div>
-            </div>
-            <div class="px-7 pb-6 pt-3 border-t border-espresso/10 flex items-center justify-between text-[11px] uppercase tracking-editorial text-espresso/80 group-hover:text-bronze">
-              <span>Discover Production</span>
-              <span>&rarr;</span>
-            </div>
-          </article>
-        `).join('');
-      }
-
-      // Optional Live Instagram Widget Embed
-      if (ARTIST_CONFIG.instagramWidgetUrl) {
-        const widgetContainer = document.getElementById('instagram-live-widget');
-        if (widgetContainer) {
-          widgetContainer.classList.remove('hidden');
-          widgetContainer.innerHTML = `<iframe src="${ARTIST_CONFIG.instagramWidgetUrl}" class="w-full min-h-[420px] border border-espresso/15" loading="lazy" title="Instagram Feed"></iframe>`;
-        }
-      }
-
-      // Render Standalone Charity & Community Cards
+      // Render Charity & Community Cards
       const charityList = document.getElementById('charity-work-list');
       if (charityList && ARTIST_CONFIG.charityWork) {
         charityList.innerHTML = ARTIST_CONFIG.charityWork.map(item => `
@@ -2275,7 +2298,6 @@
         `).join('');
       }
 
-      // Initialize Hero Media and Scroll Transitions
       initHeroMedia();
       initHeroScrollReveal();
     }
@@ -2308,7 +2330,7 @@
 
       const revealVideo = () => {
         videoEl.classList.remove('hidden');
-        if (soundBtn) {
+        if (soundBtn && currentView === 'home') {
           soundBtn.classList.remove('hidden');
           soundBtn.textContent = videoEl.muted ? 'Sound Off' : 'Sound On';
         }
@@ -2339,7 +2361,6 @@
       }
     }
 
-    // Toggle Muted / Unmuted Audio on the Opening Hero Video
     function toggleHeroSound() {
       const videoEl = document.getElementById('hero-promo-video');
       const soundBtn = document.getElementById('hero-sound-btn');
@@ -2357,44 +2378,57 @@
       }
     }
 
-    // Sticky Scroll-Down Morph: Full-Screen Headers Across Home, Stage, Live Music & Editorial Compress Into 80px Top Header
-    function initHeroScrollReveal() {
+    const VIEW_HEADER_TITLES = {
+      home: 'JORDAN',
+      stage: 'STAGE',
+      'live-music': 'LIVE MUSIC',
+      editorial: 'EDITORIAL',
+      inquire: 'INQUIRE'
+    };
+
+    function updateHeaderCenterBrand(titleText, opacityVal, isInteractive) {
       const headerCenterLogo = document.getElementById('header-center-logo');
+      const headerCenterTitle = document.getElementById('header-center-title');
+      if (!headerCenterLogo || !headerCenterTitle) return;
+
+      headerCenterTitle.textContent = titleText;
+      headerCenterLogo.style.opacity = String(opacityVal);
+
+      if (isInteractive && opacityVal > 0.2) {
+        headerCenterLogo.classList.remove('opacity-0', 'pointer-events-none');
+        headerCenterLogo.classList.add('pointer-events-auto');
+      } else {
+        headerCenterLogo.classList.add('pointer-events-none');
+        headerCenterLogo.classList.remove('pointer-events-auto');
+      }
+    }
+
+    // Scroll Controller: Home Sticky Video Morph + Sub-Page Title Glide-Up & JORDAN Fade-Out Replacement
+    function initHeroScrollReveal() {
       const topChrome = document.getElementById('top-chrome');
       const heroSoundBtn = document.getElementById('hero-sound-btn');
 
-      const heroConfigs = {
-        home: {
-          stage: document.getElementById('hero-scroll-stage'),
-          frame: document.getElementById('hero-frame'),
-          mediaLayer: document.getElementById('hero-media-layer'),
-          morphLogoWrap: document.getElementById('hero-morph-logo-wrap'),
-          content: document.getElementById('section-summary'),
-          kicker: document.getElementById('hero-kicker'),
-          statement: document.getElementById('hero-statement'),
-          scrollCue: document.getElementById('hero-scroll-cue'),
-          hasSoundBtn: true
-        },
+      const homeStage = document.getElementById('hero-scroll-stage');
+      const homeFrame = document.getElementById('hero-frame');
+      const homeMediaLayer = document.getElementById('hero-media-layer');
+      const homeMorphWrap = document.getElementById('hero-morph-logo-wrap');
+      const homeContent = document.getElementById('section-summary');
+      const homeKicker = document.getElementById('hero-kicker');
+      const homeStatement = document.getElementById('hero-statement');
+      const homeScrollCue = document.getElementById('hero-scroll-cue');
+
+      const bannerHeroes = {
         stage: {
-          stage: document.getElementById('stage-hero-stage'),
-          frame: document.getElementById('stage-hero-frame'),
-          mediaLayer: document.getElementById('stage-hero-media'),
-          morphLogoWrap: document.getElementById('stage-morph-logo-wrap'),
-          content: document.getElementById('stage-content-wrap')
+          hero: document.getElementById('stage-hero-stage'),
+          titleWrap: document.getElementById('stage-morph-logo-wrap')
         },
         'live-music': {
-          stage: document.getElementById('music-hero-stage'),
-          frame: document.getElementById('music-hero-frame'),
-          mediaLayer: document.getElementById('music-hero-media'),
-          morphLogoWrap: document.getElementById('music-morph-logo-wrap'),
-          content: document.getElementById('music-content-wrap')
+          hero: document.getElementById('music-hero-stage'),
+          titleWrap: document.getElementById('music-morph-logo-wrap')
         },
         editorial: {
-          stage: document.getElementById('model-hero-stage'),
-          frame: document.getElementById('model-hero-frame'),
-          mediaLayer: document.getElementById('model-hero-media'),
-          morphLogoWrap: document.getElementById('model-morph-logo-wrap'),
-          content: document.getElementById('model-content-wrap')
+          hero: document.getElementById('model-hero-stage'),
+          titleWrap: document.getElementById('model-morph-logo-wrap')
         }
       };
 
@@ -2410,105 +2444,143 @@
       const updateHeroScroll = () => {
         const vh = window.innerHeight;
         const headerCenterY = HEADER_HEIGHT / 2;
-        const activeHero = heroConfigs[currentView];
 
-        if (!activeHero || !activeHero.stage || !activeHero.frame) {
-          if (headerCenterLogo) {
-            headerCenterLogo.classList.remove('opacity-0', 'pointer-events-none');
-            headerCenterLogo.classList.add('opacity-100', 'pointer-events-auto');
+        // Case A: Home Page Sticky Opening Video Morph
+        if (currentView === 'home' && homeStage && homeFrame) {
+          const heroExpandDistance = Math.max(1, vh - HEADER_HEIGHT);
+          homeStage.style.height = `${vh + heroExpandDistance}px`;
+          if (homeContent) {
+            homeContent.style.marginTop = `${-heroExpandDistance}px`;
           }
+
+          const rect = homeStage.getBoundingClientRect();
+          const clampedScroll = Math.min(heroExpandDistance, Math.max(0, -rect.top));
+          const progress = clampedScroll / heroExpandDistance;
+          const eased = progress < 0.5
+            ? 2 * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+          homeFrame.style.height = `${(vh - clampedScroll).toFixed(1)}px`;
+
+          if (homeMediaLayer) {
+            homeMediaLayer.style.transform = `scale(${(1 + eased * 0.08).toFixed(4)})`;
+            homeMediaLayer.style.opacity = `${(1 - eased * 0.72).toFixed(3)}`;
+          }
+
+          if (homeMorphWrap) {
+            const startCenterY = vh * 0.5;
+            const currentCenterY = startCenterY + eased * (headerCenterY - startCenterY);
+            const targetScale = window.innerWidth < 640 ? 0.36 : 0.23;
+            const currentScale = 1 - eased * (1 - targetScale);
+
+            homeMorphWrap.style.top = `${currentCenterY.toFixed(1)}px`;
+            homeMorphWrap.style.transform = `translate(-50%, -50%) scale(${currentScale.toFixed(4)})`;
+            homeMorphWrap.style.opacity = progress >= 0.96 ? '0' : '1';
+          }
+
+          const secondaryFade = Math.max(0, 1 - progress * 2.6);
+          if (homeKicker) homeKicker.style.opacity = `${secondaryFade.toFixed(3)}`;
+          if (homeStatement) homeStatement.style.opacity = `${secondaryFade.toFixed(3)}`;
+          if (homeScrollCue) homeScrollCue.style.opacity = `${secondaryFade.toFixed(3)}`;
+
+          if (heroSoundBtn && !heroSoundBtn.classList.contains('hidden')) {
+            const soundFade = Math.max(0, 1 - progress * 2.2);
+            heroSoundBtn.style.opacity = `${soundFade.toFixed(3)}`;
+            heroSoundBtn.style.pointerEvents = soundFade > 0.15 ? 'auto' : 'none';
+          }
+
+          if (progress >= 0.94) {
+            updateHeaderCenterBrand('JORDAN', 1, true);
+          } else {
+            updateHeaderCenterBrand('JORDAN', 0, false);
+          }
+
           if (topChrome) {
-            topChrome.classList.add('chrome-light');
-            topChrome.classList.remove('chrome-dark');
+            if (progress < 0.94) {
+              topChrome.classList.remove('chrome-light', 'chrome-dark');
+            } else {
+              const probeY = 42;
+              const isOverDark = darkSections.some(sec => {
+                if (sec.classList.contains('hidden')) return false;
+                const r = sec.getBoundingClientRect();
+                return r.top <= probeY && r.bottom >= probeY;
+              });
+              topChrome.classList.toggle('chrome-dark', isOverDark);
+              topChrome.classList.toggle('chrome-light', !isOverDark);
+            }
           }
           return;
         }
 
-        const { stage, frame, mediaLayer, morphLogoWrap, content } = activeHero;
-        const kicker = activeHero.kicker || stage.querySelector('.hero-kicker');
-        const statement = activeHero.statement || stage.querySelector('.hero-statement');
-        const scrollCue = activeHero.scrollCue || stage.querySelector('.hero-scroll-cue');
+        // Case B: Sub-Pages with 100vh Full-Screen Banner (Stage, Live Music, Editorial)
+        const bannerObj = bannerHeroes[currentView];
+        if (bannerObj && bannerObj.hero && bannerObj.titleWrap) {
+          const { hero, titleWrap } = bannerObj;
+          const travelDistance = Math.max(1, vh - HEADER_HEIGHT);
+          const clampedScroll = Math.min(travelDistance, Math.max(0, window.scrollY));
+          const progress = clampedScroll / travelDistance;
+          const eased = progress < 0.5
+            ? 2 * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
 
-        const heroExpandDistance = Math.max(1, vh - HEADER_HEIGHT);
-        stage.style.height = `${vh + heroExpandDistance}px`;
-        if (content) {
-          content.style.marginTop = `${-heroExpandDistance}px`;
-        }
-
-        const rect = stage.getBoundingClientRect();
-        const clampedScroll = Math.min(heroExpandDistance, Math.max(0, -rect.top));
-        const progress = clampedScroll / heroExpandDistance;
-
-        const eased = progress < 0.5
-          ? 2 * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-
-        // 1. Compress full-bleed 100vh header 1:1 with scroll down to 80px header height
-        const currentHeight = vh - clampedScroll;
-        frame.style.height = `${currentHeight.toFixed(1)}px`;
-
-        // 2. Subtle atmospheric fade inside header
-        if (mediaLayer) {
-          const mediaScale = 1 + eased * 0.08;
-          const mediaOpacity = 1 - eased * 0.72;
-          mediaLayer.style.transform = `scale(${mediaScale.toFixed(4)})`;
-          mediaLayer.style.opacity = `${mediaOpacity.toFixed(3)}`;
-        }
-
-        // 3. Glide & minimise centred page title straight into the 80px header
-        if (morphLogoWrap) {
+          // Glide centred page title smoothly into the 80px header
           const startCenterY = vh * 0.5;
           const currentCenterY = startCenterY + eased * (headerCenterY - startCenterY);
-          const targetScale = window.innerWidth < 640 ? 0.36 : 0.23;
+          const targetScale = window.innerWidth < 640 ? 0.36 : 0.24;
           const currentScale = 1 - eased * (1 - targetScale);
 
-          morphLogoWrap.style.top = `${currentCenterY.toFixed(1)}px`;
-          morphLogoWrap.style.transform = `translate(-50%, -50%) scale(${currentScale.toFixed(4)})`;
-          morphLogoWrap.style.opacity = progress >= 0.96 ? '0' : '1';
-        }
+          titleWrap.style.top = `${currentCenterY.toFixed(1)}px`;
+          titleWrap.style.transform = `translate(-50%, -50%) scale(${currentScale.toFixed(4)})`;
+          titleWrap.style.opacity = progress >= 0.96 ? '0' : '1';
 
-        // 4. Fade out subtitle, statement & scroll cue
-        const secondaryFade = Math.max(0, 1 - progress * 2.6);
-        if (kicker) kicker.style.opacity = `${secondaryFade.toFixed(3)}`;
-        if (statement) statement.style.opacity = `${secondaryFade.toFixed(3)}`;
-        if (scrollCue) scrollCue.style.opacity = `${secondaryFade.toFixed(3)}`;
+          // Fade out kicker, italic statement & scroll cue
+          const subFade = Math.max(0, 1 - progress * 2.8);
+          hero.querySelectorAll('.page-banner-subtitle').forEach(el => {
+            el.style.opacity = `${subFade.toFixed(3)}`;
+          });
 
-        if (activeHero.hasSoundBtn && heroSoundBtn && !heroSoundBtn.classList.contains('hidden')) {
-          const soundFade = Math.max(0, 1 - progress * 2.2);
-          heroSoundBtn.style.opacity = `${soundFade.toFixed(3)}`;
-          heroSoundBtn.style.pointerEvents = soundFade > 0.15 ? 'auto' : 'none';
-        }
-
-        // 5. Hand off cleanly to the fixed top header once docked at 80px
-        if (headerCenterLogo) {
-          if (progress >= 0.94) {
-            headerCenterLogo.classList.remove('opacity-0', 'pointer-events-none');
-            headerCenterLogo.classList.add('opacity-100', 'pointer-events-auto');
+          // JORDAN / SCRASE fades out completely in first half (0 -> 0.48), then active page title docks in (0.86 -> 1.0)
+          const pageLabel = VIEW_HEADER_TITLES[currentView] || 'JORDAN';
+          if (progress < 0.48) {
+            const jordanOpacity = Math.max(0, 1 - (progress / 0.48));
+            updateHeaderCenterBrand('JORDAN', jordanOpacity, true);
+          } else if (progress < 0.86) {
+            updateHeaderCenterBrand(pageLabel, 0, false);
           } else {
-            headerCenterLogo.classList.add('opacity-0', 'pointer-events-none');
-            headerCenterLogo.classList.remove('opacity-100', 'pointer-events-auto');
+            const pageTitleOpacity = Math.min(1, (progress - 0.86) / 0.14);
+            updateHeaderCenterBrand(pageLabel, pageTitleOpacity, true);
           }
-        }
 
-        // 6. Adapt header contrast dynamically between Warm Limestone & Dark Espresso sections
-        if (topChrome) {
-          if (progress < 0.94) {
-            topChrome.classList.remove('chrome-light', 'chrome-dark');
-          } else {
-            const probeY = 42;
-            const isOverDark = darkSections.some(sec => {
-              if (sec.classList.contains('hidden')) return false;
-              const r = sec.getBoundingClientRect();
-              return r.top <= probeY && r.bottom >= probeY;
-            });
-            if (isOverDark) {
-              topChrome.classList.add('chrome-dark');
-              topChrome.classList.remove('chrome-light');
+          if (topChrome) {
+            if (progress < 0.94) {
+              topChrome.classList.remove('chrome-light', 'chrome-dark');
             } else {
-              topChrome.classList.add('chrome-light');
-              topChrome.classList.remove('chrome-dark');
+              const probeY = 42;
+              const isOverDark = darkSections.some(sec => {
+                if (sec.classList.contains('hidden')) return false;
+                const r = sec.getBoundingClientRect();
+                return r.top <= probeY && r.bottom >= probeY;
+              });
+              topChrome.classList.toggle('chrome-dark', isOverDark);
+              topChrome.classList.toggle('chrome-light', !isOverDark);
             }
           }
+          return;
+        }
+
+        // Case C: Inquire View (No Full-Screen Banner -> JORDAN Fades Out Into INQUIRE)
+        const inquireScroll = Math.min(180, Math.max(0, window.scrollY));
+        const inqProgress = inquireScroll / 180;
+        if (inqProgress < 0.48) {
+          updateHeaderCenterBrand('JORDAN', Math.max(0, 1 - inqProgress / 0.48), true);
+        } else if (inqProgress < 0.65) {
+          updateHeaderCenterBrand('INQUIRE', 0, false);
+        } else {
+          updateHeaderCenterBrand('INQUIRE', Math.min(1, (inqProgress - 0.65) / 0.35), true);
+        }
+        if (topChrome) {
+          topChrome.classList.add('chrome-light');
+          topChrome.classList.remove('chrome-dark');
         }
       };
 
@@ -2519,26 +2591,72 @@
       updateHeroScroll();
     }
 
-    // Expandable CV Drawer Toggle in Stage Section
-    function toggleActorCV() {
-      const drawer = document.getElementById('actor-cv-drawer');
-      const btn = document.getElementById('actor-cv-toggle-btn');
-      const label = document.getElementById('actor-cv-label');
-      const icon = document.getElementById('actor-cv-icon');
-      if (!drawer) return;
+    // Stage Production Foreground Modal (Aerial Flight-Flip Launch -> Blurred Background Spotlight)
+    function openStageProductionModal(index, cardEl) {
+      const prod = ARTIST_CONFIG.featuredProductions?.[index];
+      if (!prod) return;
 
-      const isHidden = drawer.classList.contains('hidden');
-      if (isHidden) {
-        drawer.classList.remove('hidden');
-        if (btn) btn.setAttribute('aria-expanded', 'true');
-        if (label) label.textContent = 'Hide Full CV, Training & Credits';
-        if (icon) icon.textContent = '−';
+      const launchModal = () => {
+        resetImgFallback(
+          document.getElementById('stage-prod-img'),
+          prod.coverImage,
+          `https://placehold.co/800x1000/141312/F4F1EA?text=${encodeURIComponent(prod.title)}`
+        );
+        document.getElementById('stage-prod-year').textContent = prod.year;
+        document.getElementById('stage-prod-company').textContent = prod.company;
+        document.getElementById('stage-prod-title').textContent = prod.title;
+        document.getElementById('stage-prod-role').textContent = prod.role;
+        document.getElementById('stage-prod-summary').textContent = prod.summary;
+
+        const highlightsEl = document.getElementById('stage-prod-highlights');
+        if (highlightsEl && Array.isArray(prod.highlights)) {
+          highlightsEl.innerHTML = prod.highlights.map(h => `
+            <li class="flex items-start gap-2.5">
+              <span class="text-bronze mt-0.5">&bull;</span>
+              <span>${h}</span>
+            </li>
+          `).join('');
+        }
+
+        const galleryBtn = document.getElementById('stage-prod-gallery-btn');
+        if (galleryBtn) {
+          galleryBtn.onclick = () => {
+            closeStageProductionModal();
+            activeLightboxItems = Array.isArray(prod.photos) && prod.photos.length
+              ? [...prod.photos]
+              : [{ src: prod.coverImage, title: prod.title, category: prod.company }];
+            currentLightboxIndex = 0;
+            showLightboxModal();
+          };
+        }
+
+        const fgCard = document.getElementById('stage-production-card');
+        if (fgCard) {
+          fgCard.classList.remove('stage-foreground-card');
+          void fgCard.offsetWidth;
+          fgCard.classList.add('stage-foreground-card');
+        }
+
+        document.getElementById('stage-production-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        if (cardEl) {
+          cardEl.classList.remove('stage-flight-launch');
+        }
+      };
+
+      if (cardEl) {
+        cardEl.classList.add('stage-flight-launch');
+        setTimeout(launchModal, 260);
       } else {
-        drawer.classList.add('hidden');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-        if (label) label.textContent = 'View Full CV, Training & Credits';
-        if (icon) icon.textContent = '+';
+        launchModal();
       }
+    }
+
+    function closeStageProductionModal() {
+      const modal = document.getElementById('stage-production-modal');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
     // Expandable Production Archive Stills Gallery Toggle
@@ -2581,7 +2699,7 @@
       openGalleryLightbox('actorStills', index);
     }
 
-    // Modelling Portfolio Filtering & Rendering
+    // Editorial Fine-Art Gallery Exhibition Filtering & Rendering
     function filterPortfolio(category) {
       currentFilter = category;
       filteredItems = category === 'All'
@@ -2602,46 +2720,93 @@
       renderPortfolioGrid();
     }
 
+    function toRoman(num) {
+      const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+      return numerals[num - 1] || String(num);
+    }
+
     function renderPortfolioGrid() {
       const grid = document.getElementById('portfolio-grid');
       if (!grid) return;
 
+      const portraitLayouts = [
+        { span: 'md:col-span-7', frameClass: 'p-5 sm:p-10 bg-limestone border border-espresso/12 shadow-[0_24px_60px_-20px_rgba(20,19,18,0.14)]', aspect: 'aspect-[4/5]' },
+        { span: 'md:col-span-5 md:mt-24', frameClass: 'p-3 sm:p-5 bg-white border border-espresso/10', aspect: 'aspect-[3/4]' },
+        { span: 'md:col-span-5', frameClass: '', aspect: 'aspect-[4/5]' },
+        { span: 'md:col-span-6 md:col-start-2', frameClass: 'p-4 sm:p-8 bg-limestone border border-espresso/12', aspect: 'aspect-[4/5]' },
+        { span: 'md:col-span-4 md:mt-28', frameClass: '', aspect: 'aspect-[3/4]' },
+        { span: 'md:col-span-5', frameClass: 'p-3 sm:p-5 bg-white border border-espresso/10', aspect: 'aspect-[4/5]' },
+        { span: 'md:col-span-6 md:col-start-7 md:mt-14', frameClass: 'p-5 sm:p-9 bg-limestone border border-espresso/12', aspect: 'aspect-[4/5]' },
+        { span: 'md:col-span-6 md:col-start-4', frameClass: 'p-6 sm:p-10 bg-white border border-espresso/12', aspect: 'aspect-[4/5]' }
+      ];
+
+      const landscapeLayouts = [
+        { span: 'md:col-span-7 md:mt-16', frameClass: 'p-6 sm:p-12 bg-espresso text-creamText', aspect: 'aspect-[4/3]', darkPlinth: true },
+        { span: 'md:col-span-8 md:col-start-3', frameClass: 'p-6 sm:p-12 bg-limestone border border-espresso/15 shadow-[0_30px_70px_-22px_rgba(20,19,18,0.18)]', aspect: 'aspect-[16/11]' }
+      ];
+
+      let portraitIdx = 0;
+      let landscapeIdx = 0;
+
       grid.innerHTML = filteredItems.map((item, idx) => {
         const hasAlbum = Array.isArray(item.album) && item.album.length > 1;
         const bwClass = item.grayscale ? 'grayscale contrast-115' : '';
+        const isLandscapeFrame = item.aspect && (item.aspect.includes('16/11') || item.aspect.includes('16/10') || item.aspect.includes('4/3') || item.aspect.includes('5/3'));
+        const layout = isLandscapeFrame
+          ? landscapeLayouts[landscapeIdx++ % landscapeLayouts.length]
+          : portraitLayouts[portraitIdx++ % portraitLayouts.length];
+        const plateRoman = toRoman(idx + 1);
+
         return `
-          <article onclick="openLightbox(${idx})" class="gallery-card group cursor-pointer space-y-3">
-            <div class="relative">
-              ${hasAlbum ? '<div class="absolute -top-1.5 inset-x-3 h-2 bg-sand border-t border-x border-espresso/15 pointer-events-none"></div>' : ''}
-              <div class="relative ${item.aspect} overflow-hidden bg-sand border border-espresso/15">
+          <article onclick="openLightbox(${idx})" class="${layout.span} gallery-card group cursor-pointer space-y-4">
+            <div class="${layout.frameClass} transition-transform duration-700 ease-out group-hover:-translate-y-1">
+              <div class="relative ${layout.aspect} overflow-hidden bg-sand">
                 <img
                   src="${item.src}"
-                  onerror="smartImgFallback(this, 'https://placehold.co/800x1066/EAE4DC/141312?text=${encodeURIComponent(item.title)}')"
+                  onerror="smartImgFallback(this, 'https://placehold.co/900x1125/EAE4DC/141312?text=${encodeURIComponent(item.title)}')"
                   alt="${item.title}"
-                  class="w-full h-full object-cover ${bwClass}"
+                  class="w-full h-full object-cover object-top ${bwClass}"
                   loading="lazy"
                 />
-                ${hasAlbum ? `
-                  <div class="absolute top-3.5 right-3.5 px-3 py-1 bg-espresso/85 backdrop-blur-md text-[10px] uppercase tracking-editorial text-creamText flex items-center gap-1.5">
-                    <span>Album · ${item.album.length} Photos</span>
-                  </div>
-                ` : ''}
+                <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/15 transition-colors duration-500 flex items-end justify-end p-4">
+                  <span class="opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 px-3.5 py-1.5 bg-espresso/90 backdrop-blur-md text-[10px] uppercase tracking-editorial text-creamText">
+                    ${hasAlbum ? `View Series (${item.album.length}) &nearr;` : 'Inspect Plate &nearr;'}
+                  </span>
+                </div>
               </div>
+              ${layout.darkPlinth ? `
+                <div class="pt-5 flex items-baseline justify-between gap-4">
+                  <div>
+                    <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-goldAccent">Plate ${plateRoman} · ${item.category}</span>
+                    <h3 class="font-serif text-2xl font-light text-creamText mt-1">${item.title}</h3>
+                  </div>
+                  <span class="text-[10px] font-mono uppercase tracking-editorial text-white/55">${hasAlbum ? `${item.album.length} Works` : 'Single Plate'}</span>
+                </div>
+              ` : ''}
             </div>
-            <div class="flex justify-between items-baseline gap-3 pt-1">
-              <h3 class="font-serif text-xl text-espresso group-hover:text-bronze transition-colors">${item.title}</h3>
-              <span class="text-[10px] uppercase tracking-editorial text-stoneMuted shrink-0">${hasAlbum ? `${item.category} · Album` : item.category}</span>
-            </div>
+
+            ${!layout.darkPlinth ? `
+              <div class="flex items-baseline justify-between gap-4 pt-1 border-t border-espresso/12">
+                <div>
+                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">Plate ${plateRoman} · ${item.category}</span>
+                  <h3 class="font-serif text-2xl font-light text-espresso group-hover:text-bronze transition-colors mt-0.5">${item.title}</h3>
+                </div>
+                <span class="text-[10px] font-mono uppercase tracking-editorial text-stoneMuted shrink-0">
+                  ${hasAlbum ? `Series · ${item.album.length}` : 'Plate'}
+                </span>
+              </div>
+            ` : ''}
           </article>
         `;
       }).join('');
     }
 
-    // Multi-View Click Navigation (Home, Stage, Live Music, Editorial, Inquire)
+    // Multi-View Navigation with Pure Fade Transition
     let currentView = 'home';
+    let isViewTransitioning = false;
 
     const VIEW_SECTIONS = {
-      home: ['hero-scroll-stage', 'section-summary', 'section-latest', 'section-charity'],
+      home: ['hero-scroll-stage', 'section-summary', 'section-charity'],
       stage: ['section-stage'],
       'live-music': ['section-singer'],
       editorial: ['section-model'],
@@ -2651,7 +2816,6 @@
     const SECTION_TO_VIEW = {
       'hero-scroll-stage': 'home',
       'section-summary': 'home',
-      'section-latest': 'home',
       'section-charity': 'home',
       'section-stage': 'stage',
       'reels-grid': 'stage',
@@ -2660,7 +2824,7 @@
       'section-contact': 'inquire'
     };
 
-    function navigateToView(viewName, scrollTargetId = null, updateHash = true) {
+    function applyViewDOM(viewName, scrollTargetId, updateHash) {
       if (!VIEW_SECTIONS[viewName]) viewName = 'home';
       currentView = viewName;
 
@@ -2673,6 +2837,21 @@
           el.classList.toggle('hidden', !activeIds.has(id));
         }
       });
+
+      const videoEl = document.getElementById('hero-promo-video');
+      const soundBtn = document.getElementById('hero-sound-btn');
+      if (videoEl) {
+        if (viewName === 'home') {
+          const p = videoEl.play();
+          if (p !== undefined) p.catch(() => {});
+          if (soundBtn && !videoEl.classList.contains('hidden')) {
+            soundBtn.classList.remove('hidden');
+          }
+        } else {
+          videoEl.pause();
+          if (soundBtn) soundBtn.classList.add('hidden');
+        }
+      }
 
       document.querySelectorAll('.nav-view-btn').forEach(btn => {
         const isActive = btn.dataset.navView === viewName;
@@ -2690,12 +2869,12 @@
       if (scrollTargetId && scrollTargetId !== viewName) {
         const target = document.getElementById(scrollTargetId);
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.scrollIntoView({ behavior: 'instant', block: 'start' });
         } else {
-          window.scrollTo({ top: 0, behavior: 'auto' });
+          window.scrollTo({ top: 0, behavior: 'instant' });
         }
       } else {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
       if (typeof window.updateHeroScroll === 'function') {
@@ -2703,17 +2882,43 @@
       }
     }
 
+    function navigateToView(viewName, scrollTargetId = null, updateHash = true) {
+      if (!VIEW_SECTIONS[viewName]) viewName = 'home';
+      const mainEl = document.getElementById('main-viewport');
+
+      if (!mainEl || viewName === currentView || isViewTransitioning) {
+        applyViewDOM(viewName, scrollTargetId, updateHash);
+        return;
+      }
+
+      isViewTransitioning = true;
+      mainEl.classList.add('view-fading-out');
+
+      setTimeout(() => {
+        applyViewDOM(viewName, scrollTargetId, updateHash);
+        requestAnimationFrame(() => {
+          mainEl.classList.remove('view-fading-out');
+          setTimeout(() => {
+            isViewTransitioning = false;
+          }, 340);
+        });
+      }, 280);
+    }
+
     function initViewFromHash() {
       const hash = (window.location.hash || '').replace('#', '').toLowerCase();
       const initialView = VIEW_SECTIONS[hash] ? hash : 'home';
-      navigateToView(initialView, null, false);
+      applyViewDOM(initialView, null, false);
     }
 
     window.addEventListener('hashchange', initViewFromHash);
 
     function scrollToTop() {
-      navigateToView('home');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (currentView !== 'home') {
+        navigateToView('home');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function scrollToSection(sectionId) {
@@ -2724,11 +2929,23 @@
 
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
-      if (menu) {
-        menu.classList.toggle('hidden');
+      if (!menu) return;
+      const isClosed = menu.classList.contains('menu-folded');
+      if (isClosed) {
+        menu.classList.remove('menu-folded');
+        menu.classList.add('menu-unfolded');
+      } else {
+        menu.classList.remove('menu-unfolded');
+        menu.classList.add('menu-folded');
       }
     }
 
+    function toggleVinylDeck(btnEl) {
+      if (!btnEl) return;
+      btnEl.classList.toggle('is-playing');
+    }
+
+    // Live Music Production Packages & Configurator
     let selectedEventType = 'Wedding';
     let selectedPackageIndex = 2;
     let selectedProductionAddons = new Set();
@@ -2865,28 +3082,84 @@
       scrollToSection('section-contact');
     }
 
-    // Booking Form Submission & Confirmation
-    function handleBookingSubmit(event) {
+    async function handleBookingSubmit(event) {
       event.preventDefault();
       const name = document.getElementById('sender-name').value.trim();
       const email = document.getElementById('sender-email').value.trim();
       const type = document.getElementById('inquiry-type').value;
       const date = document.getElementById('event-date').value;
       const location = document.getElementById('event-location').value.trim();
+      const message = document.getElementById('inquiry-message').value.trim();
 
-      const summaryEl = document.getElementById('confirmation-summary');
-      if (summaryEl) {
-        const dateNote = date ? ` for ${date}` : '';
-        const locNote = location ? ` in ${location}` : '';
-        summaryEl.textContent = `Thank you, ${name}. Your ${type} inquiry${dateNote}${locNote} has been logged, and a response will be sent to ${email} shortly.`;
+      const submitBtn = document.getElementById('booking-submit-btn');
+      const statusEl = document.getElementById('booking-form-status');
+      const originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Inquiry...';
+      }
+      if (statusEl) {
+        statusEl.textContent = `Delivering directly to ${ARTIST_CONFIG.directEmail}...`;
+        statusEl.classList.remove('text-red-700');
       }
 
-      document.getElementById('booking-form').classList.add('hidden');
-      document.getElementById('booking-confirmation').classList.remove('hidden');
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: ARTIST_CONFIG.web3formsAccessKey,
+            subject: `New ${type} Inquiry — ${name}`,
+            from_name: 'Jordan Scrase Website',
+            replyto: email,
+            name: name,
+            email: email,
+            project_type: type,
+            event_date: date || 'Not specified',
+            location: location || 'Not specified',
+            message: message
+          })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          const summaryEl = document.getElementById('confirmation-summary');
+          if (summaryEl) {
+            const dateNote = date ? ` for ${date}` : '';
+            const locNote = location ? ` in ${location}` : '';
+            summaryEl.textContent = `Thank you, ${name}. Your ${type} inquiry${dateNote}${locNote} has been sent to ${ARTIST_CONFIG.directEmail}, and a response will be sent to ${email} shortly.`;
+          }
+
+          document.getElementById('booking-form').classList.add('hidden');
+          document.getElementById('booking-confirmation').classList.remove('hidden');
+        } else {
+          throw new Error(result.message || 'Unable to send message');
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.innerHTML = `There was a temporary issue sending via form — please email <a href="mailto:${ARTIST_CONFIG.directEmail}" class="underline text-espresso">${ARTIST_CONFIG.directEmail}</a> directly.`;
+          statusEl.classList.add('text-red-700');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHTML;
+        }
+      }
     }
 
     function resetBookingForm() {
       document.getElementById('booking-form').reset();
+      const statusEl = document.getElementById('booking-form-status');
+      if (statusEl) {
+        statusEl.textContent = 'Direct response within 24–48 hours.';
+        statusEl.classList.remove('text-red-700');
+      }
       document.getElementById('booking-confirmation').classList.add('hidden');
       document.getElementById('booking-form').classList.remove('hidden');
     }
@@ -2935,36 +3208,7 @@
       document.body.style.overflow = '';
     }
 
-    // Project / Instagram Detail Modal
-    function openInstaModal(index) {
-      const post = ARTIST_CONFIG.latestPosts[index];
-      if (!post) return;
-
-      resetImgFallback(
-        document.getElementById('insta-modal-img'),
-        post.image,
-        `https://placehold.co/800x1000/141312/F4F1EA?text=${encodeURIComponent(post.title)}`
-      );
-      document.getElementById('insta-modal-tag').textContent = post.tag;
-      document.getElementById('insta-modal-location').textContent = post.location;
-      document.getElementById('insta-modal-title').textContent = post.title;
-      document.getElementById('insta-modal-caption').textContent = post.caption;
-      const instaLinkEl = document.getElementById('insta-modal-link');
-      if (instaLinkEl) {
-        instaLinkEl.href = post.instagramUrl || ARTIST_CONFIG.instagramUrl;
-      }
-
-      document.getElementById('insta-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeInstaModal() {
-      const modal = document.getElementById('insta-modal');
-      if (modal) modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    // Lightbox Modal Controls (Portfolio, Albums, Stage Chapters & Galleries)
+    // Lightbox Modal Controls
     function showLightboxModal() {
       updateLightboxContent();
       const modal = document.getElementById('lightbox-modal');
@@ -2983,17 +3227,6 @@
         activeLightboxItems = [...filteredItems];
         currentLightboxIndex = index;
       }
-      showLightboxModal();
-    }
-
-    function openStageChapterLightbox(index) {
-      if (!Array.isArray(ARTIST_CONFIG.stageChapters)) return;
-      activeLightboxItems = ARTIST_CONFIG.stageChapters.map(ch => ({
-        src: ch.image,
-        title: ch.title,
-        category: ch.chapter
-      }));
-      currentLightboxIndex = Math.min(Math.max(0, index), activeLightboxItems.length - 1);
       showLightboxModal();
     }
 
@@ -3045,19 +3278,21 @@
       document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${activeLightboxItems.length}`;
     }
 
-    // Keyboard Support for Modals (Escape & Left/Right Arrows)
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeLightbox();
         closeReelModal();
-        closeInstaModal();
+        closeStageProductionModal();
+        const menu = document.getElementById('mobile-menu');
+        if (menu && menu.classList.contains('menu-unfolded')) {
+          toggleMobileMenu();
+        }
       } else if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
         if (e.key === 'ArrowLeft') navigateLightbox(-1);
         if (e.key === 'ArrowRight') navigateLightbox(1);
       }
     });
 
-    // Boot application when DOM is ready
     window.addEventListener('DOMContentLoaded', initSite);
   </script>
 </body>
