@@ -4,6 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JORDAN SCRASE — Productions · Stage · Live Music · Editorial</title>
+  <meta name="description" content="Jordan Scrase — British high-tenor vocalist, actor-musician, creative producer, and editorial model across the UK, Europe, and worldwide." />
+
+  <!-- Custom J·S Monogram Browser Tab Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141312'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23C5A880' stroke-width='1.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia, serif' font-size='23' letter-spacing='1' fill='%23F4F1EA'%3EJ%C2%B7S%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph & Social Sharing Preview Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Jordan Scrase Productions" />
+  <meta property="og:title" content="JORDAN SCRASE — Productions · Stage · Live Music · Editorial" />
+  <meta property="og:description" content="Creative production house and performance roster uniting international theatre, bespoke live concert music, and editorial storytelling." />
+  <meta property="og:url" content="https://jordanscrase.com/" />
+  <meta property="og:image" content="https://jordanscrase.com/_V5A7855.jpg" />
+  <meta property="og:image:alt" content="Jordan Scrase — Editorial & Performance Portfolio" />
+
+  <!-- Twitter / X Large Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JORDAN SCRASE — Productions · Stage · Live Music · Editorial" />
+  <meta name="twitter:description" content="Creative production house and performance roster uniting international theatre, bespoke live concert music, and editorial storytelling." />
+  <meta name="twitter:image" content="https://jordanscrase.com/_V5A7855.jpg" />
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -188,7 +207,7 @@
       margin-top: calc(-100vh + 80px);
     }
 
-    /* Full-Screen 100vh Banner Headers on Stage, Live Music & Editorial (No Sticky Hold) */
+    /* Full-Screen 100vh Banner Headers on Stage, Live Music & Editorial */
     .page-banner-hero {
       position: relative;
       height: 100vh;
@@ -223,7 +242,76 @@
       transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
     }
     .gallery-card:hover img {
-      transform: scale(1.035);
+      transform: scale(1.03);
+    }
+
+    /* Crisp Architectural Paper Sheet with Soft Overhead Gloss & Spine Crease (Inspired by maga.avif & magazine.jpg) */
+    .magazine-page-surface {
+      position: relative;
+      background-color: #E7E4DE;
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(20, 19, 18, 0.04) 100%);
+    }
+
+    /* Soft Overhead Lamp Gloss & Gentle Diagonal Sunlight Falloff */
+    .magazine-page-surface::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      background:
+        radial-gradient(ellipse 68% 36% at 32% 18%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.14) 48%, transparent 78%),
+        linear-gradient(156deg,
+          rgba(20, 19, 18, 0.08) 0%,
+          rgba(255, 254, 250, 0.48) 24%,
+          rgba(20, 19, 18, 0.09) 42%,
+          rgba(255, 254, 250, 0.44) 64%,
+          rgba(20, 19, 18, 0.08) 100%
+        );
+      mix-blend-mode: soft-light;
+    }
+
+    /* Subtle Coated-Paper Specular Sheen */
+    .magazine-page-surface::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 31;
+      background:
+        radial-gradient(ellipse 52% 24% at 62% 52%, rgba(255, 255, 255, 0.28) 0%, transparent 72%);
+    }
+
+    /* Vertical Spine Gutter Shadow Down the Centre of Double-Page Spreads */
+    .magazine-spine-gutter {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(20, 19, 18, 0.03) 47.5%,
+        rgba(20, 19, 18, 0.14) 50%,
+        rgba(255, 255, 255, 0.45) 50.6%,
+        rgba(20, 19, 18, 0.03) 52.5%,
+        transparent 100%
+      );
+    }
+
+    /* Overlapping Collage Cutout Photo Plate */
+    .collage-cutout {
+      position: relative;
+      overflow: hidden;
+      background-color: #EAE4DC;
+      box-shadow:
+        0 20px 42px -16px rgba(20, 19, 18, 0.32),
+        0 4px 12px -3px rgba(20, 19, 18, 0.12);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
+    }
+
+    .collage-cutout:hover {
+      z-index: 25;
+      box-shadow:
+        0 28px 52px -14px rgba(20, 19, 18, 0.42),
+        0 8px 20px -4px rgba(20, 19, 18, 0.16);
     }
 
     /* Aerial Floating & 3D Flight-Flip Animations for Stage Production Cards */
@@ -437,132 +525,111 @@
       // Act 1 · Featured Productions (Asymmetric Floating Collage -> 3D Flight-Flip Foreground Modal)
       featuredProductions: [
         {
-          id: "12-tenors",
           title: "The 12 Tenors",
           role: "High Tenor & Show Captain",
-          company: "World & European Tour",
-          year: "2025–2026",
-          coverImage: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2308.jpg",
-          aspect: "aspect-[4/5]",
-          summary: "Touring major European opera houses, concert halls, and international arenas as High Tenor and Show Captain with The 12 Tenors—leading vocal arrangements, ensemble cohesion, and soaring classical-crossover solos.",
+          year: "2024 – 2026",
+          company: "Worldwide Concert Tour · Europe & China",
+          aspect: "aspect-[3/4]",
+          coverImage: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3732.jpg",
+          summary: "Fronting major concert halls across Germany, Europe, and China as High Tenor and Show Captain—leading vocal harmonies, staging, and ensemble direction across classical crossover, pop, and rock-tenor repertoire.",
           highlights: [
-            "High Tenor solo repertoire & close-harmony vocal leadership",
-            "Show Captain responsibilities across European & international dates",
-            "Performed at Alte Oper Erfurt, Suhl & major concert venues"
+            "Show Captain & High Tenor soloist across international arena & theatre dates",
+            "Featured solo arrangements spanning musical theatre, operatic pop & rock anthems",
+            "Full company leadership, vocal warm-ups & on-stage musical continuity"
           ],
           photos: [
-            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2308.jpg", title: "The 12 Tenors — Solo Spotlight", category: "European Tour" },
-            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3718.jpg", title: "The 12 Tenors — Full Company Finale", category: "International Tour" },
-            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3732.jpg", title: "The 12 Tenors — Duet Spotlight", category: "Concert Hall" },
-            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2324.jpg", title: "The 12 Tenors — Harmony Lineup", category: "European Tour" },
-            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2427.jpg", title: "The 12 Tenors — Grand Piano Production", category: "Stage Choreography" }
+            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3732.jpg", title: "The 12 Tenors — Lead Soloist", category: "Stage & Touring" },
+            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2427.jpg", title: "The 12 Tenors — Full Company", category: "Stage & Touring" },
+            { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2308.jpg", title: "The 12 Tenors — Concert Spotlight", category: "Stage & Touring" }
           ]
         },
         {
-          id: "me-and-my-shadow",
           title: "Me and My Shadow",
-          role: "Lead Vocalist & Co-Creator",
-          company: "China National Tour",
-          year: "2026",
-          coverImage: "4f51b140-c805-4b8a-ae4e-215d1dd99520.jpg",
-          aspect: "aspect-[4/5]",
-          summary: "Live vocal and theatrical production touring theatres across China in 2026—uniting close-harmony storytelling, acoustic musicianship, and contemporary stagecraft.",
+          role: "Lead Vocalist & Ensemble",
+          year: "2023 – 2024",
+          company: "International China Theatre Tour",
+          aspect: "aspect-[3/4]",
+          coverImage: "DSC_0654.jpg",
+          summary: "Touring major performing arts centres across China in a theatrical showcase blending classic song-and-dance storytelling, close harmony, and physical theatre.",
           highlights: [
-            "Headline vocal & theatrical lead across major Chinese theatres",
-            "Co-created musical narrative & live arrangements",
-            "Bespoke staging blending intimacy with full-theatre scale"
+            "Principal vocal & movement roles across multi-city Chinese theatre tour",
+            "Tight close-harmony vocal arrangements and theatrical staging"
           ],
           photos: [
-            { src: "4f51b140-c805-4b8a-ae4e-215d1dd99520.jpg", title: "Me and My Shadow — Production Poster & Stage", category: "China Tour 2026" }
+            { src: "DSC_0654.jpg", title: "Me and My Shadow — Tailored Performance", category: "Stage & Touring" }
           ]
         },
         {
-          id: "viking-cruises",
           title: "Viking Cruises",
           role: "Lead Production Vocalist",
-          company: "International Ocean Fleet",
-          year: "2024–2025",
+          year: "2023",
+          company: "Viking Ocean Cruises · Worldwide",
+          aspect: "aspect-[4/3]",
           coverImage: "IMG_0696.jpg",
-          aspect: "aspect-[16/11]",
-          summary: "Performing as Lead Production Vocalist for Viking Cruises across worldwide itineraries—delivering West End, Broadway, classical crossover, and bespoke concert productions backed by live shipboard orchestras.",
+          summary: "Headlining resident theatre productions and intimate cabaret showcases aboard Viking’s ocean fleet across Mediterranean, Northern European, and transatlantic itineraries.",
           highlights: [
-            "Headline West End, Broadway & classical crossover production shows",
-            "Live orchestral vocal performance across worldwide ocean voyages",
-            "Featured solo cabaret & ensemble theatrical numbers"
+            "Featured High Tenor in full-scale resident theatre & concert shows",
+            "Solo cabaret performances with live ship orchestra"
           ],
           photos: [
-            { src: "IMG_0766.JPG", title: "Viking Cruises — Headline Production Vocalist", category: "Ocean Fleet" }
+            { src: "IMG_0696.jpg", title: "Viking Cruises — Production Showcase", category: "Stage & Touring" }
           ]
         },
         {
-          id: "kiss-that-missed",
-          title: "Kiss That Missed — Minack Theatre",
-          role: "Featured Ensemble & Actor-Musician",
-          company: "The Minack Theatre, Cornwall",
-          year: "2021",
-          coverImage: "LTA 2019 CAST A-1332.jpg",
-          aspect: "aspect-[4/3]",
-          summary: "Open-air cliffside theatrical season at Cornwall’s iconic Minack Theatre—combining physical storytelling, live acoustic musicianship, and ensemble comedy overlooking the Atlantic.",
+          title: "The Kiss That Missed",
+          role: "Principal Role",
+          year: "2022",
+          company: "The Minack Theatre · Cornwall",
+          aspect: "aspect-[4/5]",
+          coverImage: "_V5A7577.jpg",
+          summary: "Performing at Cornwall’s iconic open-air cliffside amphitheatre overlooking the Atlantic Ocean in an imaginative family musical adaptation.",
           highlights: [
-            "Performed on the world-famous cliffside stage in Porthcurno, Cornwall",
-            "Integrated live acoustic guitar & vocal underscore",
-            "Full summer repertory season in open-air theatrical conditions"
+            "Open-air cliffside theatrical season at the world-famous Minack Theatre",
+            "Actor-musician storytelling, physical comedy & ensemble vocal work"
           ],
           photos: [
-            { src: "LTA 2019 CAST A-1332.jpg", title: "Kiss That Missed — Acoustic Actor-Musician", category: "Minack Theatre" },
-            { src: "IMG_0935.JPG", title: "Dramatic Theatre — Studio Spotlight", category: "Drama" }
+            { src: "_V5A7577.jpg", title: "The Kiss That Missed — Minack Theatre", category: "Stage & Touring" }
           ]
         }
       ],
 
-      // Curated 8 Varied Production Stills (Expandable Peek Gallery)
-      actorStills: [
-        { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3718.jpg", title: "The 12 Tenors — Full Company Finale", category: "International Tour", aspect: "aspect-[4/3]" },
-        { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3732.jpg", title: "The 12 Tenors — Duet Spotlight", category: "Concert Hall", aspect: "aspect-[4/3]" },
-        { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2324.jpg", title: "The 12 Tenors — Harmony Lineup", category: "European Tour", aspect: "aspect-[4/3]" },
-        { src: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2427.jpg", title: "The 12 Tenors — Grand Piano Production", category: "Stage Choreography", aspect: "aspect-[4/3]" },
-        { src: "IMG_0696.jpg", title: "Tribute Legends of Rock — Headline Set", category: "Rock Tenor", aspect: "aspect-[4/3]" },
-        { src: "IMG_0935.JPG", title: "Dramatic Theatre — Studio Spotlight", category: "Drama", aspect: "aspect-[4/3]" },
-        { src: "LTA 2019 CAST A-0966_2.jpg", title: "Leading Man & Ensemble — Red Tuxedo", category: "Musical Theatre", aspect: "aspect-[4/3]" },
-        { src: "LTA 2019 CAST A-1332.jpg", title: "Acoustic Actor-Musician Feature", category: "Actor-Musician", aspect: "aspect-[4/3]" }
-      ],
-
-      // CV Credits Table
-      actingCredits: [
-        { production: "The 12 Tenors", role: "High Tenor & Show Captain", director: "Production Creative Team", company: "World & European Tour", year: "2025–2026" },
-        { production: "Me and My Shadow", role: "Lead Vocalist & Co-Creator", director: "Jordan Scrase Productions", company: "China Tour", year: "2026" },
-        { production: "Viking Cruises Production Shows", role: "Lead Production Vocalist", director: "Viking Entertainment", company: "International Ocean Fleet", year: "2024–2025" },
-        { production: "Tribute Legends of Rock", role: "Lead Rock Tenor", director: "Touring Production", company: "Cruise Ships & UK Theatres", year: "2024" },
-        { production: "Longborough Festival Opera", role: "Ensemble / Vocalist", director: "Anthony Negus", company: "Longborough Festival", year: "2022" },
-        { production: "The Kiss That Missed", role: "Featured Ensemble & Musician", director: "Minack Theatre Company", company: "The Minack Theatre, Cornwall", year: "2021" }
-      ],
-
-      // Showreels & Vocal Reels
+      // Act 1 · Featured Reels (Video Player Modal)
       reels: [
         {
-          title: "Musical Theatre & Leading Man Reel",
-          tag: "Stage & Vocal",
-          duration: "02:45",
-          thumbnail: "LTA 2019 CAST A-1049_2.jpg",
-          description: "High-tenor musical theatre repertoire, leading-man ballads, and ensemble stage presence.",
+          title: "The 12 Tenors — Livin' on a Prayer",
+          tag: "Live Concert & Rock Tenor",
+          duration: "00:20",
+          thumbnail: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-3732.jpg",
+          description: "Front-and-centre rock-tenor solo live on stage with The 12 Tenors.",
+          videoSrc: "Living on prayer edit.mp4",
           embedUrl: ""
         },
         {
-          title: "Live Concert & Rock Tenor Reel",
-          tag: "Touring & Concert",
-          duration: "03:10",
+          title: "Miss Saigon — Why God, Why?",
+          tag: "Musical Theatre & Vocal",
+          duration: "01:39",
+          thumbnail: "_V5A7577.jpg",
+          description: "Studio vocal reel performing 'Why God, Why?' from Miss Saigon — represented by Gilbert and Payne Management.",
+          videoSrc: "WHY GOD.MP4",
+          embedUrl: ""
+        },
+        {
+          title: "The 12 Tenors — (Everything I Do) I Do It for You",
+          tag: "Concert Ballad & High Tenor",
+          duration: "00:34",
           thumbnail: "12Tenors-Suhl-07.02.2026-NadjaSchütze-@nadjas.visuals-2427.jpg",
-          description: "Highlights from European concert halls, rock anthems, and close-harmony touring productions.",
-          embedUrl: ""
-        },
-        {
-          title: "Screen & Dramatic Acting Reel",
-          tag: "Film & Television",
-          duration: "02:15",
-          thumbnail: "IMG_0935.JPG",
-          description: "Naturalistic screen scenes, dramatic monologues, and contemporary character work.",
+          description: "Live orchestral concert performance of '(Everything I Do) I Do It for You' on tour with The 12 Tenors.",
+          videoSrc: "I DO.mp4",
           embedUrl: ""
         }
+      ],
+
+      // Act 1 · Full Acting & Stage Credits Table
+      actingCredits: [
+        { production: "The 12 Tenors", role: "High Tenor & Show Captain", director: "Touring Production", company: "Europe & China Tour", year: "2024–26" },
+        { production: "Me and My Shadow", role: "Lead Vocalist", director: "International Tour", company: "China Theatre Tour", year: "2023–24" },
+        { production: "Viking Ocean Productions", role: "Lead Production Vocalist", director: "Viking Entertainment", company: "Viking Cruises", year: "2023" },
+        { production: "The Kiss That Missed", role: "Principal", director: "Minack Season", company: "The Minack Theatre", year: "2022" }
       ],
 
       // Act 2 · Live Music Feature Gallery
@@ -618,12 +685,28 @@
         }
       ],
 
-      // Act 3 · Editorial Gallery Plates
+      // Act 3 · Editorial Overlapping Magazine Collage
       portfolio: [
         {
+          src: "_V5A7571.jpg",
+          title: "High-Key Studio Headshots",
+          category: "Headshots",
+          plateNo: "PLATE 01",
+          stylingNote: "Crisp studio lighting & clean monochrome tailoring",
+          aspect: "aspect-[4/5]",
+          album: [
+            { src: "_V5A7571.jpg", title: "High-Key Studio Headshot I · Direct", category: "Headshots" },
+            { src: "_V5A7573-2.jpg", title: "High-Key Studio Headshot II · Smile", category: "Headshots" },
+            { src: "_V5A7566.jpg", title: "High-Key Studio Headshot III · Straight", category: "Headshots" },
+            { src: "_V5A7568.jpg", title: "High-Key Studio Headshot IV · Profile Tilt", category: "Headshots" }
+          ]
+        },
+        {
           src: "_V5A7855.jpg",
-          title: "Striped Linen Editorial Series",
+          title: "Striped Linen Editorial",
           category: "Editorial",
+          plateNo: "PLATE 02",
+          stylingNote: "Relaxed vertical-stripe shirting on natural limestone",
           aspect: "aspect-[4/5]",
           album: [
             { src: "_V5A7855.jpg", title: "Striped Linen Editorial I", category: "Editorial" },
@@ -633,15 +716,33 @@
           ]
         },
         {
+          src: "_V5A7972.jpg",
+          title: "Urban Noir & Denim Series",
+          category: "Editorial",
+          plateNo: "PLATE 03",
+          stylingNote: "Structured dark denim & nocturnal street silhouettes",
+          aspect: "aspect-[4/5]",
+          album: [
+            { src: "_V5A7972.jpg", title: "Urban Noir & Denim I · Colour", category: "Editorial" },
+            { src: "_V5A7972-2.jpg", title: "Urban Noir & Denim II · Colour", category: "Editorial" },
+            { src: "_V5A7972.jpg", title: "Urban Noir & Denim III · Monochrome", category: "Editorial", grayscale: true },
+            { src: "_V5A7972-2.jpg", title: "Urban Noir & Denim IV · Monochrome", category: "Editorial", grayscale: true }
+          ]
+        },
+        {
           src: "DSC_0654.jpg",
           title: "Tailored Noir & Stone Wall",
           category: "Editorial",
+          plateNo: "PLATE 04",
+          stylingNote: "Bespoke brocade dinner jacket & bow tie against masonry",
           aspect: "aspect-[4/5]"
         },
         {
           src: "_V5A7670.jpg",
-          title: "Corduroy & White Collar Series",
+          title: "Corduroy & White Collar",
           category: "Editorial",
+          plateNo: "PLATE 05",
+          stylingNote: "Ribbed corduroy overshirt over minimalist white cotton",
           aspect: "aspect-[4/5]",
           album: [
             { src: "_V5A7670.jpg", title: "Corduroy & White Collar I", category: "Editorial" },
@@ -653,6 +754,8 @@
           src: "DSC_0497.jpeg",
           title: "Streetwear & Skate Lookbook",
           category: "Commercial",
+          plateNo: "PLATE 06",
+          stylingNote: "Graphic skatewear & relaxed urban separates in motion",
           aspect: "aspect-[4/5]",
           album: [
             { src: "DSC_0497.jpeg", title: "Streetwear & Skate Lookbook I · Checkerboard", category: "Commercial" },
@@ -661,8 +764,10 @@
         },
         {
           src: "_V5A7781.jpg",
-          title: "Autumn Outerwear & Architecture Series",
+          title: "Autumn Outerwear & Architecture",
           category: "Editorial",
+          plateNo: "PLATE 07",
+          stylingNote: "Heavyweight wool coats against brutalist concrete",
           aspect: "aspect-[4/5]",
           album: [
             { src: "_V5A7781.jpg", title: "Concrete & Wool Outerwear I", category: "Editorial" },
@@ -671,34 +776,26 @@
           ]
         },
         {
-          src: "_V5A7972.jpg",
-          title: "Urban Noir & Denim Series",
-          category: "Editorial",
-          aspect: "aspect-[4/5]",
-          grayscale: true,
-          album: [
-            { src: "_V5A7972.jpg", title: "Urban Noir & Denim I · Monochrome", category: "Editorial", grayscale: true },
-            { src: "_V5A7972-2.jpg", title: "Urban Noir & Denim II · Monochrome", category: "Editorial", grayscale: true }
-          ]
-        },
-        {
           src: "DSC_0834_2.jpg",
           title: "Monochrome Field Series",
           category: "Editorial",
+          plateNo: "PLATE 08",
+          stylingNote: "Fine-gauge knitwear & tailored overcoats on open moorland",
           aspect: "aspect-[4/5]",
           grayscale: true,
           album: [
             { src: "DSC_0834_2.jpg", title: "Monochrome Field I · Profile", category: "Editorial", grayscale: true },
-            { src: "DSC_1096.jpg", title: "Monochrome Field II · Portrait", category: "Editorial", grayscale: true },
+            { src: "DSC_1060.jpg", title: "Monochrome Field II · Full Length", category: "Editorial", grayscale: true },
             { src: "DSC_0975.jpg", title: "Monochrome Field III · Motion", category: "Editorial", grayscale: true },
-            { src: "DSC_1060.jpg", title: "Monochrome Field IV · Full Length", category: "Editorial", grayscale: true },
-            { src: "DSC_0897_2.jpg", title: "Monochrome Field V · Overcoat", category: "Editorial", grayscale: true }
+            { src: "DSC_0897_2.jpg", title: "Monochrome Field IV · Overcoat", category: "Editorial", grayscale: true }
           ]
         },
         {
           src: "IMG_2691.jpg",
-          title: "Open Road — Denim & Cap Series",
+          title: "Open Road — Denim & Cap",
           category: "Commercial",
+          plateNo: "PLATE 09",
+          stylingNote: "Vintage-wash utility denim & coastal campaign framing",
           aspect: "aspect-[4/5]",
           album: [
             { src: "IMG_2691.jpg", title: "Open Road — Profile Frame", category: "Commercial" },
@@ -710,19 +807,9 @@
           src: "DSC03468.jpg",
           title: "Architectural Knitwear Portrait",
           category: "Commercial",
+          plateNo: "PLATE 10",
+          stylingNote: "Sculpted heavy-rib knitwear & clean editorial framing",
           aspect: "aspect-[4/5]"
-        },
-        {
-          src: "_V5A7571.jpg",
-          title: "High-Key Studio Headshots",
-          category: "Headshots",
-          aspect: "aspect-[4/5]",
-          album: [
-            { src: "_V5A7571.jpg", title: "High-Key Studio Headshot I · Direct", category: "Headshots" },
-            { src: "_V5A7573-2.jpg", title: "High-Key Studio Headshot II · Smile", category: "Headshots" },
-            { src: "_V5A7566.jpg", title: "High-Key Studio Headshot III · Straight", category: "Headshots" },
-            { src: "_V5A7568.jpg", title: "High-Key Studio Headshot IV · Profile Tilt", category: "Headshots" }
-          ]
         }
       ],
 
@@ -774,19 +861,22 @@
         <button
           id="header-center-logo"
           onclick="scrollToTop()"
-          aria-label="Jordan Scrase Home"
+          aria-label="Jordan Scrase"
           class="chrome-link opacity-0 pointer-events-none group inline-flex flex-col items-center focus:outline-none transition-opacity duration-200"
         >
-          <span id="header-center-title" class="font-serif text-lg sm:text-xl uppercase tracking-[0.26em] leading-none whitespace-nowrap">
-            JORDAN
-          </span>
-          <span aria-hidden="true" class="jordan-lockup w-28 sm:w-32 mt-1">
-            <span class="scrase-flat-char text-[11px]">S</span>
-            <span class="scrase-flat-char text-[11px]">C</span>
-            <span class="scrase-flat-char text-[11px]">R</span>
-            <span class="scrase-flat-char text-[11px]">A</span>
-            <span class="scrase-flat-char text-[11px]">S</span>
-            <span class="scrase-flat-char text-[11px]">E</span>
+          <span id="header-center-title" class="jordan-lockup gap-x-1.5 sm:gap-x-2 font-serif text-lg sm:text-xl uppercase leading-none whitespace-nowrap">
+            <span>J</span>
+            <span>O</span>
+            <span>R</span>
+            <span>D</span>
+            <span>A</span>
+            <span>N</span>
+            <span class="scrase-flat-char text-[11px] mt-0.5">S</span>
+            <span class="scrase-flat-char text-[11px] mt-0.5">C</span>
+            <span class="scrase-flat-char text-[11px] mt-0.5">R</span>
+            <span class="scrase-flat-char text-[11px] mt-0.5">A</span>
+            <span class="scrase-flat-char text-[11px] mt-0.5">S</span>
+            <span class="scrase-flat-char text-[11px] mt-0.5">E</span>
           </span>
         </button>
       </div>
@@ -810,7 +900,7 @@
     </div>
   </header>
 
-  <!-- Fold-Out Frosted-Glass Overlay Menu (Placed at Root So Blur Covers Full Screen Anywhere) -->
+  <!-- Fold-Out Frosted-Glass Overlay Menu -->
   <div id="mobile-menu" class="menu-folded fixed inset-0 z-50 bg-espresso/65 backdrop-blur-2xl flex flex-col justify-between p-6 sm:p-12 text-creamText">
     <div class="max-w-7xl w-full mx-auto flex items-center justify-between border-b border-white/15 pb-5">
       <button onclick="toggleMobileMenu()" class="inline-flex items-center gap-3 text-[11px] uppercase tracking-editorial text-creamText hover:text-goldAccent transition-colors py-1">
@@ -1079,7 +1169,7 @@
          4. ACT 1 · STAGE SECTION (ACTOR & MUSICAL THEATRE CV + FLOATING COLLAGE)
          =================================================================== -->
     <section id="section-stage" class="hidden scroll-mt-0">
-      <!-- Full-Screen 100vh Banner Header (No Sticky Hold) -->
+      <!-- Full-Screen 100vh Banner Header -->
       <div id="stage-hero-stage" class="page-banner-hero">
         <div class="absolute inset-0 w-full h-full bg-espresso">
           <img
@@ -1159,7 +1249,7 @@
                   onclick="document.getElementById('reels-grid').scrollIntoView({ behavior: 'smooth' })"
                   class="px-6 py-3.5 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors"
                 >
-                  Showreels &darr;
+                  Featured Reels &darr;
                 </button>
                 <a
                   href="https://app.spotlight.com/profile"
@@ -1190,9 +1280,9 @@
             </div>
           </div>
 
-          <!-- Asymmetric Scorpios-Style Floating Productions Collage (Click to Flight-Flip into Blurred Foreground) -->
+          <!-- Asymmetric Scorpios-Style Floating Productions Collage -->
           <div id="stage-chapters-container" class="space-y-12">
-            <!-- Populated dynamically with The 12 Tenors, Me and My Shadow, Viking Cruises & Kiss That Missed -->
+            <!-- Populated dynamically -->
           </div>
 
           <!-- Editorial Spotlight Feature on Stage Page -->
@@ -1244,25 +1334,25 @@
                     onclick="document.getElementById('reels-grid').scrollIntoView({ behavior: 'smooth' })"
                     class="px-6 py-3.5 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors"
                   >
-                    Watch Showreels &darr;
+                    Watch Featured Reels &darr;
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Showreels -->
+          <!-- Featured Reels -->
           <div class="pt-16 border-t border-espresso/12">
             <div class="mb-10">
               <p class="text-[11px] uppercase tracking-editorial text-bronze mb-2">Screen &amp; Vocal</p>
-              <h3 class="font-serif text-3xl sm:text-5xl font-light text-espresso">Showreels</h3>
+              <h3 class="font-serif text-3xl sm:text-5xl font-light text-espresso">Featured Reels</h3>
             </div>
             <div id="reels-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
               <!-- Populated dynamically -->
             </div>
           </div>
 
-          <!-- Training, Vocal Range, Skills & Full Credits (At Bottom of Stage Page) -->
+          <!-- Training, Vocal Range, Skills & Full Credits -->
           <div id="stage-cv-bottom" class="pt-16 border-t border-espresso/12 space-y-10">
             <div>
               <p class="text-[11px] uppercase tracking-wideEditorial text-bronze mb-2">Curriculum Vitae</p>
@@ -1353,7 +1443,7 @@
       <!-- Live Music Asymmetric Editorial Feature Showcase & Production Packages -->
       <div id="music-content-wrap" class="relative z-10 bg-espresso text-creamText border-t border-white/10 py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-6 sm:px-10 space-y-20 sm:space-y-28">
-          <!-- Curated Live Music Visual Feature (At Top of Live Music Page) -->
+          <!-- Curated Live Music Visual Feature -->
           <div class="space-y-12">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-8">
               <div class="space-y-3 max-w-2xl">
@@ -1380,11 +1470,11 @@
 
             <!-- Asymmetric Editorial Feature Spread -->
             <div id="singer-gallery-grid" class="grid grid-cols-1 md:grid-cols-12 gap-y-16 md:gap-x-10 lg:gap-x-14 items-start">
-              <!-- Populated dynamically from ARTIST_CONFIG.singerGallery -->
+              <!-- Populated dynamically -->
             </div>
           </div>
 
-          <!-- Bookable Production Packages (Moved Beneath Feature Showcase) -->
+          <!-- Bookable Production Packages -->
           <div id="music-packages-section" class="pt-16 border-t border-white/10 space-y-10">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-8">
               <div class="space-y-3 max-w-2xl">
@@ -1471,10 +1561,10 @@
     </section>
 
     <!-- ===================================================================
-         6. ACT 3 · EDITORIAL SECTION (FINE-ART GALLERY EXHIBITION LAYOUT)
+         6. ACT 3 · EDITORIAL SECTION (OVERLAPPING GLOSSY MAGAZINE COLLAGE)
          =================================================================== -->
     <section id="section-model" class="hidden scroll-mt-0">
-      <!-- Full-Screen 100vh Banner Header -->
+      <!-- Full-Screen 100vh Magazine Cover Banner Header -->
       <div id="model-hero-stage" class="page-banner-hero">
         <div class="absolute inset-0 w-full h-full bg-espresso">
           <img
@@ -1488,12 +1578,18 @@
             <img
               src="_V5A7855.jpg"
               onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=EDITORIAL')"
-              alt="Jordan Scrase — Editorial Header"
+              alt="Jordan Scrase — Editorial Catalogue Cover"
               class="w-full md:w-[54vw] md:max-w-[760px] h-full object-cover object-[center_20%] md:[mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]"
             />
           </div>
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-espresso/45 pointer-events-none"></div>
+
+        <!-- Catalogue Issue Dateline -->
+        <div class="page-banner-subtitle hidden sm:flex absolute inset-x-10 top-24 z-20 items-center justify-between border-y border-white/25 py-2.5 text-[10px] uppercase tracking-wideEditorial text-creamText/85 pointer-events-none">
+          <span>Issue No. 03 · The Fashion &amp; Portraiture Catalogue</span>
+          <span>London · Bristol · Europe</span>
+        </div>
 
         <div class="page-banner-subtitle absolute inset-x-0 top-1/2 -translate-y-20 sm:-translate-y-24 z-20 flex flex-col items-center text-center px-6 pointer-events-none">
           <p class="text-[10px] sm:text-xs uppercase tracking-wideEditorial text-goldAccent whitespace-nowrap">
@@ -1515,88 +1611,62 @@
 
         <div class="page-banner-subtitle absolute inset-x-0 bottom-7 sm:bottom-10 z-20 flex flex-col items-center text-center pointer-events-none">
           <span class="text-[9px] uppercase tracking-wideEditorial text-creamText/75 mb-2.5">
-            Scroll to Enter
+            Scroll to Browse Catalogue
           </span>
           <span class="w-px h-9 bg-gradient-to-b from-goldAccent to-transparent scroll-cue-line"></span>
         </div>
       </div>
 
-      <!-- Fine-Art Gallery Exhibition Canvas -->
-      <div id="model-content-wrap" class="relative z-10 bg-alabaster text-espresso border-t border-espresso/12 py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10">
-          <!-- Exhibition Header -->
-          <div class="border-b border-espresso/12 pb-10 mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div>
-              <p class="text-[11px] uppercase tracking-wideEditorial text-bronze mb-3">Act 03 · Exhibition &amp; Archive</p>
-              <h3 class="font-serif text-4xl sm:text-6xl font-light text-espresso">Selected Works &amp; Series</h3>
+      <!-- Continuous Magazine Page with Overlapping Cutout Collage & Natural Soft Lamp Gloss -->
+      <div id="model-content-wrap" class="magazine-page-surface relative z-10 text-espresso border-t border-espresso/15 py-10 sm:py-16">
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 space-y-10 sm:space-y-14">
+          <!-- Compact Editorial Masthead & Model Measurements Bar -->
+          <div class="border-b border-espresso/20 pb-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[10px] font-mono uppercase tracking-wideEditorial text-stoneMuted">
+              <span>JORDAN SCRASE · EDITORIAL &amp; COMMERCIAL LOOKBOOK</span>
+              <span>REPRESENTED BY MUSTARD MODELS · ISSUE 03</span>
             </div>
-            <div class="flex flex-wrap items-center gap-6">
-              <div class="text-left lg:text-right">
-                <span class="block text-[10px] uppercase tracking-editorial text-stoneMuted">Represented By</span>
-                <a href="https://www.bigmustard.co.uk" target="_blank" rel="noopener noreferrer" class="font-serif text-2xl text-espresso hover:text-bronze transition-colors">
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div>
+                <h3 class="font-serif text-4xl sm:text-6xl font-light text-espresso leading-[0.96] tracking-tight">
+                  Print &amp; Campaign Collage
+                </h3>
+              </div>
+
+              <!-- Model Vital Stats -->
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-editorial text-espresso/85">
+                <span><strong class="font-mono text-bronze">HT</strong> 6'1" / 185.4 cm</span>
+                <span><strong class="font-mono text-bronze">CHEST</strong> 38"</span>
+                <span><strong class="font-mono text-bronze">WAIST</strong> 31"</span>
+                <span><strong class="font-mono text-bronze">SHOE</strong> UK 10</span>
+                <span><strong class="font-mono text-bronze">EYES / HAIR</strong> Blue-Grey / Dark Brown</span>
+              </div>
+            </div>
+
+            <!-- Category Filter & Agency Links -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <div id="portfolio-filters" class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-editorial">
+                <button onclick="filterPortfolio('All')" data-filter="All" class="filter-btn px-4 py-1.5 bg-espresso text-creamText transition-colors">All Plates (10)</button>
+                <button onclick="filterPortfolio('Headshots')" data-filter="Headshots" class="filter-btn px-4 py-1.5 border border-espresso/20 text-espresso hover:border-espresso transition-colors">01 · Headshots</button>
+                <button onclick="filterPortfolio('Editorial')" data-filter="Editorial" class="filter-btn px-4 py-1.5 border border-espresso/20 text-espresso hover:border-espresso transition-colors">02 · Editorial</button>
+                <button onclick="filterPortfolio('Commercial')" data-filter="Commercial" class="filter-btn px-4 py-1.5 border border-espresso/20 text-espresso hover:border-espresso transition-colors">03 · Commercial</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-5 text-[11px] uppercase tracking-editorial">
+                <a href="https://www.bigmustard.co.uk" target="_blank" rel="noopener noreferrer" class="text-bronze hover:text-espresso transition-colors">
                   Mustard Models &nearr;
                 </a>
-                <span class="block text-xs text-stoneMuted">
-                  <a href="mailto:agency@bigmustard.co.uk" class="hover:text-bronze">agency@bigmustard.co.uk</a> · 0117 955 1964
-                </span>
-              </div>
-              <div class="flex flex-wrap items-center gap-4">
-                <a href="https://www.bigmustard.co.uk" target="_blank" rel="noopener noreferrer" class="px-7 py-4 border border-espresso/25 text-[11px] uppercase tracking-editorial text-espresso hover:border-espresso transition-colors">
-                  Book via Mustard Models &nearr;
-                </a>
-                <button onclick="openBookingWithSubject('Editorial / Commercial')" class="px-7 py-4 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors">
+                <button onclick="openBookingWithSubject('Editorial / Commercial')" class="px-5 py-2 bg-espresso text-creamText hover:bg-bronze transition-colors">
                   Request Comp Card &rarr;
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Stats Strip + Exhibition Room Filter -->
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 mb-16 border-b border-espresso/12">
-            <div class="flex flex-wrap items-center gap-6 text-xs">
-              <div>
-                <span class="uppercase tracking-editorial text-stoneMuted mr-2">Height</span>
-                <span class="text-espresso font-medium">6'1" (185.4 cm)</span>
-              </div>
-              <span class="text-espresso/25">|</span>
-              <div>
-                <span class="uppercase tracking-editorial text-stoneMuted mr-2">Eyes</span>
-                <span class="text-espresso font-medium">Blue-Grey</span>
-              </div>
-              <span class="text-espresso/25">|</span>
-              <div>
-                <span class="uppercase tracking-editorial text-stoneMuted mr-2">Hair</span>
-                <span class="text-espresso font-medium">Dark Brown</span>
-              </div>
-            </div>
-
-            <div id="portfolio-filters" class="flex flex-wrap gap-2">
-              <button onclick="filterPortfolio('All')" data-filter="All" class="filter-btn px-5 py-2.5 text-[11px] uppercase tracking-editorial bg-espresso text-creamText transition-colors">
-                All Works
-              </button>
-              <button onclick="filterPortfolio('Headshots')" data-filter="Headshots" class="filter-btn px-5 py-2.5 text-[11px] uppercase tracking-editorial border border-espresso/20 text-stoneMuted hover:text-espresso transition-colors">
-                Headshots
-              </button>
-              <button onclick="filterPortfolio('Editorial')" data-filter="Editorial" class="filter-btn px-5 py-2.5 text-[11px] uppercase tracking-editorial border border-espresso/20 text-stoneMuted hover:text-espresso transition-colors">
-                Editorial
-              </button>
-              <button onclick="filterPortfolio('Commercial')" data-filter="Commercial" class="filter-btn px-5 py-2.5 text-[11px] uppercase tracking-editorial border border-espresso/20 text-stoneMuted hover:text-espresso transition-colors">
-                Commercial
-              </button>
-            </div>
-          </div>
-
-          <!-- Curatorial Statement -->
-          <div class="max-w-2xl mx-auto text-center pb-16 sm:pb-24 space-y-3">
-            <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">/ Curatorial Note</span>
-            <p class="font-serif italic text-2xl sm:text-3xl text-espresso/85 leading-relaxed">
-              “A study in silhouette, texture, and stillness—curated as individual gallery plates across monochrome portraiture, architectural tailoring, and location campaigns.”
-            </p>
-          </div>
-
-          <!-- Asymmetric Fine-Art Gallery Wall (Museum Matting, Staggered Scale & Plate Plaques) -->
-          <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-12 gap-y-20 md:gap-x-10 lg:gap-x-14 items-start">
-            <!-- Populated dynamically via JS from ARTIST_CONFIG.portfolio -->
+          <!-- Dense Edge-to-Edge Overlapping Magazine Collage -->
+          <div id="portfolio-grid">
+            <!-- Populated dynamically as a continuous overlapping magazine collage -->
           </div>
         </div>
       </div>
@@ -1960,7 +2030,7 @@
   </div>
 
   <!-- =====================================================================
-       SHOWREEL & VOCAL REEL PLAYER MODAL
+       FEATURED REEL & VOCAL REEL PLAYER MODAL
        ===================================================================== -->
   <div id="reel-modal" class="fixed inset-0 z-50 hidden bg-espresso/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" onclick="closeReelModal()">
     <div class="relative max-w-4xl w-full bg-charcoal border border-white/15 p-6 sm:p-8 space-y-5 text-creamText" onclick="event.stopPropagation()">
@@ -2044,7 +2114,7 @@
         el.textContent = `“${ARTIST_CONFIG.statement}”`;
       });
 
-      // Render Showreels & Vocal Reels
+      // Render Featured Reels
       const reelsGrid = document.getElementById('reels-grid');
       if (reelsGrid && ARTIST_CONFIG.reels) {
         reelsGrid.innerHTML = ARTIST_CONFIG.reels.map((reel, idx) => `
@@ -2194,7 +2264,7 @@
         `;
       }
 
-      // Render Live Music Asymmetric Editorial Feature Showcase (Frameless Plates + Vinyl Deck Accent)
+      // Render Live Music Asymmetric Editorial Feature Showcase
       const singerGalleryGrid = document.getElementById('singer-gallery-grid');
       if (singerGalleryGrid && ARTIST_CONFIG.singerGallery) {
         const musicFeatureLayouts = [
@@ -2255,7 +2325,7 @@
                   <p class="text-xs text-white/60 font-light leading-relaxed">${layout.caption}</p>
                 </div>
 
-                <!-- Compact Spinning Vinyl Record Accent (Click to Toggle Spin) -->
+                <!-- Compact Spinning Vinyl Record Accent -->
                 <button
                   type="button"
                   onclick="event.stopPropagation(); toggleVinylDeck(this)"
@@ -2283,7 +2353,7 @@
       // Render Weddings & Corporate Production Packages
       renderProductionPackages();
 
-      // Render Fine-Art Gallery Exhibition on Editorial Page
+      // Render Overlapping Magazine Collage on Editorial Page
       renderPortfolioGrid();
 
       // Render Charity & Community Cards
@@ -2388,10 +2458,8 @@
 
     function updateHeaderCenterBrand(titleText, opacityVal, isInteractive) {
       const headerCenterLogo = document.getElementById('header-center-logo');
-      const headerCenterTitle = document.getElementById('header-center-title');
-      if (!headerCenterLogo || !headerCenterTitle) return;
+      if (!headerCenterLogo) return;
 
-      headerCenterTitle.textContent = titleText;
       headerCenterLogo.style.opacity = String(opacityVal);
 
       if (isInteractive && opacityVal > 0.2) {
@@ -2403,7 +2471,7 @@
       }
     }
 
-    // Scroll Controller: Home Sticky Video Morph + Sub-Page Title Glide-Up & JORDAN Fade-Out Replacement
+    // Scroll Controller: Home Sticky Video Morph + Sub-Page Title Glide-Up & Docking
     function initHeroScrollReveal() {
       const topChrome = document.getElementById('top-chrome');
       const heroSoundBtn = document.getElementById('hero-sound-btn');
@@ -2464,123 +2532,83 @@
 
           if (homeMediaLayer) {
             homeMediaLayer.style.transform = `scale(${(1 + eased * 0.08).toFixed(4)})`;
-            homeMediaLayer.style.opacity = `${(1 - eased * 0.72).toFixed(3)}`;
+            homeMediaLayer.style.opacity = `${(1 - eased * 0.65).toFixed(3)}`;
+          }
+
+          if (homeKicker) {
+            homeKicker.style.opacity = `${Math.max(0, 1 - progress * 2.8).toFixed(3)}`;
+          }
+          if (homeStatement) {
+            homeStatement.style.opacity = `${Math.max(0, 1 - progress * 2.4).toFixed(3)}`;
+          }
+          if (homeScrollCue) {
+            homeScrollCue.style.opacity = `${Math.max(0, 1 - progress * 3.5).toFixed(3)}`;
           }
 
           if (homeMorphWrap) {
-            const startCenterY = vh * 0.5;
-            const currentCenterY = startCenterY + eased * (headerCenterY - startCenterY);
-            const targetScale = window.innerWidth < 640 ? 0.36 : 0.23;
-            const currentScale = 1 - eased * (1 - targetScale);
-
-            homeMorphWrap.style.top = `${currentCenterY.toFixed(1)}px`;
+            const startY = vh * 0.5;
+            const currentY = startY + (headerCenterY - startY) * eased;
+            const currentScale = 1 + (0.24 - 1) * eased;
+            homeMorphWrap.style.top = `${currentY.toFixed(1)}px`;
             homeMorphWrap.style.transform = `translate(-50%, -50%) scale(${currentScale.toFixed(4)})`;
-            homeMorphWrap.style.opacity = progress >= 0.96 ? '0' : '1';
+            homeMorphWrap.style.opacity = progress > 0.88 ? '0' : '1';
           }
 
-          const secondaryFade = Math.max(0, 1 - progress * 2.6);
-          if (homeKicker) homeKicker.style.opacity = `${secondaryFade.toFixed(3)}`;
-          if (homeStatement) homeStatement.style.opacity = `${secondaryFade.toFixed(3)}`;
-          if (homeScrollCue) homeScrollCue.style.opacity = `${secondaryFade.toFixed(3)}`;
-
-          if (heroSoundBtn && !heroSoundBtn.classList.contains('hidden')) {
-            const soundFade = Math.max(0, 1 - progress * 2.2);
-            heroSoundBtn.style.opacity = `${soundFade.toFixed(3)}`;
-            heroSoundBtn.style.pointerEvents = soundFade > 0.15 ? 'auto' : 'none';
+          const showDocked = progress > 0.86;
+          updateHeaderCenterBrand('JORDAN', showDocked ? 1 : 0, showDocked);
+          if (heroSoundBtn && !document.getElementById('hero-promo-video')?.classList.contains('hidden')) {
+            heroSoundBtn.classList.toggle('hidden', progress > 0.75);
           }
+        } else if (bannerHeroes[currentView]) {
+          // Case B: Sub-Page 100vh Banner Header (Stage, Live Music, Editorial)
+          const { hero, titleWrap } = bannerHeroes[currentView];
+          if (hero && titleWrap) {
+            const rect = hero.getBoundingClientRect();
+            const scrollRange = Math.max(1, vh - HEADER_HEIGHT);
+            const rawProgress = Math.min(1, Math.max(0, -rect.top / scrollRange));
+            const eased = rawProgress < 0.5
+              ? 2 * rawProgress * rawProgress
+              : 1 - Math.pow(-2 * rawProgress + 2, 2) / 2;
 
-          if (progress >= 0.94) {
-            updateHeaderCenterBrand('JORDAN', 1, true);
-          } else {
-            updateHeaderCenterBrand('JORDAN', 0, false);
+            const startY = vh * 0.5;
+            const currentY = startY + (headerCenterY - startY) * eased;
+            const currentScale = 1 + (0.28 - 1) * eased;
+
+            titleWrap.style.top = `${currentY.toFixed(1)}px`;
+            titleWrap.style.transform = `translate(-50%, -50%) scale(${currentScale.toFixed(4)})`;
+            titleWrap.style.opacity = rawProgress > 0.9 ? '0' : '1';
+
+            hero.querySelectorAll('.page-banner-subtitle').forEach(el => {
+              el.style.opacity = `${Math.max(0, 1 - rawProgress * 2.6).toFixed(3)}`;
+            });
+
+            const showDocked = rawProgress > 0.88;
+            updateHeaderCenterBrand('JORDAN', showDocked ? 1 : 0, showDocked);
           }
-
-          if (topChrome) {
-            if (progress < 0.94) {
-              topChrome.classList.remove('chrome-light', 'chrome-dark');
-            } else {
-              const probeY = 42;
-              const isOverDark = darkSections.some(sec => {
-                if (sec.classList.contains('hidden')) return false;
-                const r = sec.getBoundingClientRect();
-                return r.top <= probeY && r.bottom >= probeY;
-              });
-              topChrome.classList.toggle('chrome-dark', isOverDark);
-              topChrome.classList.toggle('chrome-light', !isOverDark);
-            }
-          }
-          return;
-        }
-
-        // Case B: Sub-Pages with 100vh Full-Screen Banner (Stage, Live Music, Editorial)
-        const bannerObj = bannerHeroes[currentView];
-        if (bannerObj && bannerObj.hero && bannerObj.titleWrap) {
-          const { hero, titleWrap } = bannerObj;
-          const travelDistance = Math.max(1, vh - HEADER_HEIGHT);
-          const clampedScroll = Math.min(travelDistance, Math.max(0, window.scrollY));
-          const progress = clampedScroll / travelDistance;
-          const eased = progress < 0.5
-            ? 2 * progress * progress
-            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-
-          // Glide centred page title smoothly into the 80px header
-          const startCenterY = vh * 0.5;
-          const currentCenterY = startCenterY + eased * (headerCenterY - startCenterY);
-          const targetScale = window.innerWidth < 640 ? 0.36 : 0.24;
-          const currentScale = 1 - eased * (1 - targetScale);
-
-          titleWrap.style.top = `${currentCenterY.toFixed(1)}px`;
-          titleWrap.style.transform = `translate(-50%, -50%) scale(${currentScale.toFixed(4)})`;
-          titleWrap.style.opacity = progress >= 0.96 ? '0' : '1';
-
-          // Fade out kicker, italic statement & scroll cue
-          const subFade = Math.max(0, 1 - progress * 2.8);
-          hero.querySelectorAll('.page-banner-subtitle').forEach(el => {
-            el.style.opacity = `${subFade.toFixed(3)}`;
-          });
-
-          // JORDAN / SCRASE fades out completely in first half (0 -> 0.48), then active page title docks in (0.86 -> 1.0)
-          const pageLabel = VIEW_HEADER_TITLES[currentView] || 'JORDAN';
-          if (progress < 0.48) {
-            const jordanOpacity = Math.max(0, 1 - (progress / 0.48));
-            updateHeaderCenterBrand('JORDAN', jordanOpacity, true);
-          } else if (progress < 0.86) {
-            updateHeaderCenterBrand(pageLabel, 0, false);
-          } else {
-            const pageTitleOpacity = Math.min(1, (progress - 0.86) / 0.14);
-            updateHeaderCenterBrand(pageLabel, pageTitleOpacity, true);
-          }
-
-          if (topChrome) {
-            if (progress < 0.94) {
-              topChrome.classList.remove('chrome-light', 'chrome-dark');
-            } else {
-              const probeY = 42;
-              const isOverDark = darkSections.some(sec => {
-                if (sec.classList.contains('hidden')) return false;
-                const r = sec.getBoundingClientRect();
-                return r.top <= probeY && r.bottom >= probeY;
-              });
-              topChrome.classList.toggle('chrome-dark', isOverDark);
-              topChrome.classList.toggle('chrome-light', !isOverDark);
-            }
-          }
-          return;
-        }
-
-        // Case C: Inquire View (No Full-Screen Banner -> JORDAN Fades Out Into INQUIRE)
-        const inquireScroll = Math.min(180, Math.max(0, window.scrollY));
-        const inqProgress = inquireScroll / 180;
-        if (inqProgress < 0.48) {
-          updateHeaderCenterBrand('JORDAN', Math.max(0, 1 - inqProgress / 0.48), true);
-        } else if (inqProgress < 0.65) {
-          updateHeaderCenterBrand('INQUIRE', 0, false);
         } else {
-          updateHeaderCenterBrand('INQUIRE', Math.min(1, (inqProgress - 0.65) / 0.35), true);
+          // Case C: Inquire View (No Full-Screen Hero)
+          updateHeaderCenterBrand('JORDAN', 1, true);
         }
+
+        // Update Top Chrome Light/Dark Contrast Theme Based on Section Behind Header
         if (topChrome) {
-          topChrome.classList.add('chrome-light');
-          topChrome.classList.remove('chrome-dark');
+          let isOverDark = false;
+          for (const sec of darkSections) {
+            if (sec.classList.contains('hidden')) continue;
+            const r = sec.getBoundingClientRect();
+            if (r.top <= HEADER_HEIGHT * 0.5 && r.bottom > HEADER_HEIGHT * 0.5) {
+              isOverDark = true;
+              break;
+            }
+          }
+          if (currentView === 'home') {
+            const homeRect = homeStage ? homeStage.getBoundingClientRect() : null;
+            if (homeRect && homeRect.bottom > HEADER_HEIGHT) {
+              isOverDark = true;
+            }
+          }
+          topChrome.classList.toggle('chrome-dark', isOverDark);
+          topChrome.classList.toggle('chrome-light', !isOverDark);
         }
       };
 
@@ -2591,24 +2619,37 @@
       updateHeroScroll();
     }
 
-    // Stage Production Foreground Modal (Aerial Flight-Flip Launch -> Blurred Background Spotlight)
+    // Stage Production 3D Flight-Flip Spotlight Modal
     function openStageProductionModal(index, cardEl) {
       const prod = ARTIST_CONFIG.featuredProductions?.[index];
       if (!prod) return;
 
       const launchModal = () => {
-        resetImgFallback(
-          document.getElementById('stage-prod-img'),
-          prod.coverImage,
-          `https://placehold.co/800x1000/141312/F4F1EA?text=${encodeURIComponent(prod.title)}`
-        );
-        document.getElementById('stage-prod-year').textContent = prod.year;
-        document.getElementById('stage-prod-company').textContent = prod.company;
-        document.getElementById('stage-prod-title').textContent = prod.title;
-        document.getElementById('stage-prod-role').textContent = prod.role;
-        document.getElementById('stage-prod-summary').textContent = prod.summary;
-
+        const modal = document.getElementById('stage-production-modal');
+        const card = document.getElementById('stage-production-card');
+        const imgEl = document.getElementById('stage-prod-img');
+        const yearEl = document.getElementById('stage-prod-year');
+        const companyEl = document.getElementById('stage-prod-company');
+        const titleEl = document.getElementById('stage-prod-title');
+        const roleEl = document.getElementById('stage-prod-role');
+        const summaryEl = document.getElementById('stage-prod-summary');
         const highlightsEl = document.getElementById('stage-prod-highlights');
+        const galleryBtn = document.getElementById('stage-prod-gallery-btn');
+
+        if (imgEl) {
+          resetImgFallback(
+            imgEl,
+            prod.coverImage,
+            `https://placehold.co/800x1000/141312/F4F1EA?text=${encodeURIComponent(prod.title)}`
+          );
+          imgEl.alt = prod.title;
+        }
+        if (yearEl) yearEl.textContent = prod.year;
+        if (companyEl) companyEl.textContent = prod.company;
+        if (titleEl) titleEl.textContent = prod.title;
+        if (roleEl) roleEl.textContent = prod.role;
+        if (summaryEl) summaryEl.textContent = prod.summary;
+
         if (highlightsEl && Array.isArray(prod.highlights)) {
           highlightsEl.innerHTML = prod.highlights.map(h => `
             <li class="flex items-start gap-2.5">
@@ -2618,36 +2659,37 @@
           `).join('');
         }
 
-        const galleryBtn = document.getElementById('stage-prod-gallery-btn');
         if (galleryBtn) {
           galleryBtn.onclick = () => {
             closeStageProductionModal();
-            activeLightboxItems = Array.isArray(prod.photos) && prod.photos.length
-              ? [...prod.photos]
-              : [{ src: prod.coverImage, title: prod.title, category: prod.company }];
-            currentLightboxIndex = 0;
-            showLightboxModal();
+            if (Array.isArray(prod.photos) && prod.photos.length > 0) {
+              activeLightboxItems = [...prod.photos];
+              currentLightboxIndex = 0;
+              showLightboxModal();
+            } else {
+              openSinglePhotoLightbox(prod.coverImage, prod.title, prod.role);
+            }
           };
         }
 
-        const fgCard = document.getElementById('stage-production-card');
-        if (fgCard) {
-          fgCard.classList.remove('stage-foreground-card');
-          void fgCard.offsetWidth;
-          fgCard.classList.add('stage-foreground-card');
+        if (card) {
+          card.classList.remove('stage-foreground-card');
+          void card.offsetWidth;
+          card.classList.add('stage-foreground-card');
         }
 
-        document.getElementById('stage-production-modal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-
-        if (cardEl) {
-          cardEl.classList.remove('stage-flight-launch');
+        if (modal) {
+          modal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
         }
       };
 
       if (cardEl) {
         cardEl.classList.add('stage-flight-launch');
-        setTimeout(launchModal, 260);
+        setTimeout(() => {
+          cardEl.classList.remove('stage-flight-launch');
+          launchModal();
+        }, 240);
       } else {
         launchModal();
       }
@@ -2659,146 +2701,261 @@
       document.body.style.overflow = '';
     }
 
-    // Expandable Production Archive Stills Gallery Toggle
-    let isActorStillsExpanded = false;
+    // Featured Reels Video Player Modal
+    function openReelModal(index) {
+      const reel = ARTIST_CONFIG.reels?.[index];
+      if (!reel) return;
 
-    function toggleActorStills() {
-      const wrapper = document.getElementById('actor-stills-wrapper');
-      const fade = document.getElementById('actor-stills-fade');
-      const btn = document.getElementById('actor-stills-toggle-btn');
-      const label = document.getElementById('actor-stills-toggle-label');
-      const icon = document.getElementById('actor-stills-toggle-icon');
-      if (!wrapper) return;
+      const modal = document.getElementById('reel-modal');
+      const tagEl = document.getElementById('reel-modal-tag');
+      const titleEl = document.getElementById('reel-modal-title');
+      const descEl = document.getElementById('reel-modal-desc');
+      const playerEl = document.getElementById('reel-modal-player');
 
-      isActorStillsExpanded = !isActorStillsExpanded;
+      if (tagEl) tagEl.textContent = `${reel.tag} · ${reel.duration}`;
+      if (titleEl) titleEl.textContent = reel.title;
+      if (descEl) descEl.textContent = reel.description;
 
-      if (isActorStillsExpanded) {
-        wrapper.classList.remove('max-h-[155px]', 'sm:max-h-[185px]', 'overflow-hidden', 'cursor-pointer');
-        wrapper.classList.add('max-h-[2800px]');
-        if (fade) fade.classList.add('opacity-0', 'pointer-events-none');
-        if (btn) btn.setAttribute('aria-expanded', 'true');
-        if (label) label.textContent = 'Collapse Gallery';
-        if (icon) icon.textContent = '−';
-      } else {
-        wrapper.classList.add('max-h-[155px]', 'sm:max-h-[185px]', 'overflow-hidden', 'cursor-pointer');
-        wrapper.classList.remove('max-h-[2800px]');
-        if (fade) fade.classList.remove('opacity-0', 'pointer-events-none');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-        if (label) label.textContent = 'Expand Gallery (8 Stills)';
-        if (icon) icon.textContent = '+';
+      if (playerEl) {
+        if (reel.videoSrc) {
+          playerEl.innerHTML = `
+            <video
+              id="active-reel-video"
+              src="${reel.videoSrc}"
+              poster="${reel.thumbnail}"
+              controls
+              autoplay
+              playsinline
+              class="w-full h-full object-contain bg-black"
+            ></video>
+          `;
+          const vid = document.getElementById('active-reel-video');
+          if (vid) {
+            const orig = reel.videoSrc;
+            const dot = orig.lastIndexOf('.');
+            const base = dot > -1 ? orig.slice(0, dot) : orig;
+            const variants = [
+              `${base}.mp4`,
+              `${base}.MP4`,
+              `${base}.mov`,
+              `${base}.MOV`
+            ].filter(v => v !== orig);
+            let vIdx = 0;
+            vid.addEventListener('error', () => {
+              if (vIdx < variants.length) {
+                vid.src = variants[vIdx++];
+                vid.load();
+              }
+            });
+          }
+        } else if (reel.embedUrl) {
+          playerEl.innerHTML = `<iframe src="${reel.embedUrl}" class="w-full h-full" allow="autoplay; fullscreen" frameborder="0" title="${reel.title}"></iframe>`;
+        } else {
+          playerEl.innerHTML = `
+            <div class="space-y-3">
+              <p class="font-serif text-2xl text-creamText">${reel.title}</p>
+              <p class="text-xs text-white/65 max-w-md mx-auto">Add your video file path to <code>ARTIST_CONFIG.reels</code> to play directly here.</p>
+            </div>
+          `;
+        }
+      }
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
       }
     }
 
-    function handleActorStillClick(event, index) {
-      if (!isActorStillsExpanded) {
-        event.stopPropagation();
-        toggleActorStills();
-        return;
-      }
-      event.stopPropagation();
-      openGalleryLightbox('actorStills', index);
+    function closeReelModal() {
+      const modal = document.getElementById('reel-modal');
+      const playerEl = document.getElementById('reel-modal-player');
+      if (playerEl) playerEl.innerHTML = '';
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
-    // Editorial Fine-Art Gallery Exhibition Filtering & Rendering
+    // Architectural White-Margin Editorial Portfolio Grid & Filter
     function filterPortfolio(category) {
       currentFilter = category;
+      document.querySelectorAll('#portfolio-filters .filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === category;
+        if (isActive) {
+          btn.classList.add('bg-espresso', 'text-creamText');
+          btn.classList.remove('border', 'border-espresso/20', 'text-espresso');
+        } else {
+          btn.classList.remove('bg-espresso', 'text-creamText');
+          btn.classList.add('border', 'border-espresso/20', 'text-espresso');
+        }
+      });
+
       filteredItems = category === 'All'
         ? [...ARTIST_CONFIG.portfolio]
         : ARTIST_CONFIG.portfolio.filter(item => item.category === category);
 
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        const isActive = btn.getAttribute('data-filter') === category;
-        if (isActive) {
-          btn.classList.add('bg-espresso', 'text-creamText');
-          btn.classList.remove('border', 'border-espresso/20', 'text-stoneMuted');
-        } else {
-          btn.classList.remove('bg-espresso', 'text-creamText');
-          btn.classList.add('border', 'border-espresso/20', 'text-stoneMuted');
-        }
-      });
-
       renderPortfolioGrid();
-    }
-
-    function toRoman(num) {
-      const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-      return numerals[num - 1] || String(num);
     }
 
     function renderPortfolioGrid() {
       const grid = document.getElementById('portfolio-grid');
       if (!grid) return;
 
-      const portraitLayouts = [
-        { span: 'md:col-span-7', frameClass: 'p-5 sm:p-10 bg-limestone border border-espresso/12 shadow-[0_24px_60px_-20px_rgba(20,19,18,0.14)]', aspect: 'aspect-[4/5]' },
-        { span: 'md:col-span-5 md:mt-24', frameClass: 'p-3 sm:p-5 bg-white border border-espresso/10', aspect: 'aspect-[3/4]' },
-        { span: 'md:col-span-5', frameClass: '', aspect: 'aspect-[4/5]' },
-        { span: 'md:col-span-6 md:col-start-2', frameClass: 'p-4 sm:p-8 bg-limestone border border-espresso/12', aspect: 'aspect-[4/5]' },
-        { span: 'md:col-span-4 md:mt-28', frameClass: '', aspect: 'aspect-[3/4]' },
-        { span: 'md:col-span-5', frameClass: 'p-3 sm:p-5 bg-white border border-espresso/10', aspect: 'aspect-[4/5]' },
-        { span: 'md:col-span-6 md:col-start-7 md:mt-14', frameClass: 'p-5 sm:p-9 bg-limestone border border-espresso/12', aspect: 'aspect-[4/5]' },
-        { span: 'md:col-span-6 md:col-start-4', frameClass: 'p-6 sm:p-10 bg-white border border-espresso/12', aspect: 'aspect-[4/5]' }
-      ];
-
-      const landscapeLayouts = [
-        { span: 'md:col-span-7 md:mt-16', frameClass: 'p-6 sm:p-12 bg-espresso text-creamText', aspect: 'aspect-[4/3]', darkPlinth: true },
-        { span: 'md:col-span-8 md:col-start-3', frameClass: 'p-6 sm:p-12 bg-limestone border border-espresso/15 shadow-[0_30px_70px_-22px_rgba(20,19,18,0.18)]', aspect: 'aspect-[16/11]' }
-      ];
-
-      let portraitIdx = 0;
-      let landscapeIdx = 0;
-
-      grid.innerHTML = filteredItems.map((item, idx) => {
+      const renderPhotoTile = (item, idx, aspectClass, objectPos = 'object-top', overlayHeadline = '') => {
+        if (!item) return '';
         const hasAlbum = Array.isArray(item.album) && item.album.length > 1;
         const bwClass = item.grayscale ? 'grayscale contrast-115' : '';
-        const isLandscapeFrame = item.aspect && (item.aspect.includes('16/11') || item.aspect.includes('16/10') || item.aspect.includes('4/3') || item.aspect.includes('5/3'));
-        const layout = isLandscapeFrame
-          ? landscapeLayouts[landscapeIdx++ % landscapeLayouts.length]
-          : portraitLayouts[portraitIdx++ % portraitLayouts.length];
-        const plateRoman = toRoman(idx + 1);
-
         return `
-          <article onclick="openLightbox(${idx})" class="${layout.span} gallery-card group cursor-pointer space-y-4">
-            <div class="${layout.frameClass} transition-transform duration-700 ease-out group-hover:-translate-y-1">
-              <div class="relative ${layout.aspect} overflow-hidden bg-sand">
-                <img
-                  src="${item.src}"
-                  onerror="smartImgFallback(this, 'https://placehold.co/900x1125/EAE4DC/141312?text=${encodeURIComponent(item.title)}')"
-                  alt="${item.title}"
-                  class="w-full h-full object-cover object-top ${bwClass}"
-                  loading="lazy"
-                />
-                <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/15 transition-colors duration-500 flex items-end justify-end p-4">
-                  <span class="opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 px-3.5 py-1.5 bg-espresso/90 backdrop-blur-md text-[10px] uppercase tracking-editorial text-creamText">
-                    ${hasAlbum ? `View Series (${item.album.length}) &nearr;` : 'Inspect Plate &nearr;'}
+          <figure
+            onclick="openLightbox(${idx})"
+            class="gallery-card group cursor-pointer space-y-1.5"
+          >
+            <div class="relative overflow-hidden bg-sand ${aspectClass}">
+              <img
+                src="${item.src}"
+                onerror="smartImgFallback(this, 'https://placehold.co/900x1125/EAE4DC/141312?text=${encodeURIComponent(item.title)}')"
+                alt="${item.title}"
+                class="w-full h-full object-cover ${objectPos} ${bwClass} transition-transform duration-700 ease-out"
+                loading="lazy"
+              />
+              ${overlayHeadline ? `
+                <div class="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 z-20 pointer-events-none">
+                  <span class="block font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)] leading-none tracking-tight">
+                    ${overlayHeadline}
                   </span>
                 </div>
-              </div>
-              ${layout.darkPlinth ? `
-                <div class="pt-5 flex items-baseline justify-between gap-4">
-                  <div>
-                    <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-goldAccent">Plate ${plateRoman} · ${item.category}</span>
-                    <h3 class="font-serif text-2xl font-light text-creamText mt-1">${item.title}</h3>
-                  </div>
-                  <span class="text-[10px] font-mono uppercase tracking-editorial text-white/55">${hasAlbum ? `${item.album.length} Works` : 'Single Plate'}</span>
-                </div>
+              ` : ''}
+              ${hasAlbum ? `
+                <span class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 bg-white/90 backdrop-blur-sm font-mono text-[8px] uppercase tracking-editorial text-espresso opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  +${item.album.length} &nearr;
+                </span>
               ` : ''}
             </div>
-
-            ${!layout.darkPlinth ? `
-              <div class="flex items-baseline justify-between gap-4 pt-1 border-t border-espresso/12">
-                <div>
-                  <span class="block font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">Plate ${plateRoman} · ${item.category}</span>
-                  <h3 class="font-serif text-2xl font-light text-espresso group-hover:text-bronze transition-colors mt-0.5">${item.title}</h3>
-                </div>
-                <span class="text-[10px] font-mono uppercase tracking-editorial text-stoneMuted shrink-0">
-                  ${hasAlbum ? `Series · ${item.album.length}` : 'Plate'}
+            <figcaption class="flex items-baseline justify-between gap-2 text-espresso/80">
+              <div class="flex items-baseline gap-1.5 truncate">
+                <span class="font-mono text-[8px] uppercase tracking-editorial text-bronze shrink-0">
+                  ${item.plateNo || `0${idx + 1}`}
                 </span>
+                <h4 class="font-serif text-sm sm:text-base font-normal text-espresso group-hover:text-bronze transition-colors truncate">
+                  ${item.title}
+                </h4>
               </div>
-            ` : ''}
-          </article>
+              <span class="font-mono text-[8px] uppercase tracking-editorial text-stoneMuted shrink-0">
+                ${item.category}
+              </span>
+            </figcaption>
+          </figure>
         `;
-      }).join('');
+      };
+
+      // If filtered to a single category, show clean 3-column magazine contact sheet
+      if (currentFilter !== 'All') {
+        grid.innerHTML = `
+          <div class="max-w-6xl mx-auto bg-white/92 px-5 sm:px-10 md:px-14 py-8 sm:py-12 shadow-[0_24px_60px_-20px_rgba(20,19,18,0.16)] space-y-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+              ${filteredItems.map((item, idx) => renderPhotoTile(item, idx, 'aspect-[4/5]', 'object-top')).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const items = filteredItems;
+
+      // Spread 1 (Inspired by magazine.jpg):
+      // Left Page: Narrow editorial story column + tall vertical feature portrait
+      // Right Page: Dense 4-frame asymmetric contact sheet grid with crisp white gutters
+      const spreadOne = `
+        <div class="magazine-spine-gutter grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pb-12 sm:pb-16 border-b border-espresso/15">
+          <!-- Left Page (Cols 1-6): Narrow Editorial Text Column + Tall Feature Plate -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-start lg:pr-4">
+            <div class="sm:col-span-5 space-y-4 text-espresso/85">
+              <div class="border-b border-espresso/15 pb-2.5">
+                <span class="block font-mono text-[9px] uppercase tracking-wideEditorial text-bronze">01 · PORTFOLIO</span>
+                <h4 class="font-serif text-2xl sm:text-3xl font-light text-espresso leading-tight mt-1">
+                  Form &amp; Presence
+                </h4>
+              </div>
+              <p class="font-serif text-[13px] sm:text-sm leading-relaxed text-espresso/80">
+                <span class="float-left font-serif text-4xl leading-[0.82] pr-2 pt-0.5 text-espresso">A</span>cross high-key studio portraiture, tailored menswear, and architectural location studies, Jordan Scrase brings theatrical physicality and natural camera stillness to every frame.
+              </p>
+              <p class="font-serif text-[13px] sm:text-sm leading-relaxed text-espresso/75">
+                Represented by <strong>Mustard Models</strong> for editorial, lookbook, and commercial campaigns across London, Bristol, and Europe.
+              </p>
+              <div class="pt-2 border-t border-espresso/12 font-mono text-[8.5px] uppercase tracking-editorial text-stoneMuted space-y-1">
+                <span class="block">Agency · Mustard Models</span>
+                <span class="block">Height · 6'1" / 185.4 cm</span>
+                <span class="block">Chest 38" · Waist 31"</span>
+              </div>
+            </div>
+
+            <div class="sm:col-span-7">
+              ${renderPhotoTile(items[0], 0, 'aspect-[3/4.6]', 'object-top')}
+            </div>
+          </div>
+
+          <!-- Right Page (Cols 7-12): 2x2 Asymmetric Contact-Sheet Grid (Inspired by magazine.jpg right page) -->
+          <div class="lg:col-span-6 lg:pl-4 grid grid-cols-2 gap-4 sm:gap-5 items-start">
+            <div class="space-y-4 sm:space-y-5">
+              ${renderPhotoTile(items[1], 1, 'aspect-[4/4.2]', 'object-top')}
+              ${renderPhotoTile(items[3], 3, 'aspect-[4/5]', 'object-top')}
+            </div>
+            <div class="space-y-4 sm:space-y-5">
+              ${renderPhotoTile(items[2], 2, 'aspect-[4/5.2]', 'object-top')}
+              ${renderPhotoTile(items[4], 4, 'aspect-[4/4]', 'object-top')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Spread 2 (Inspired by maga.avif):
+      // Full-bleed double-spread editorial banners with bold display typography crossing the frames ("New Form" / "Follows Function")
+      const spreadTwo = `
+        <div class="magazine-spine-gutter space-y-5 pb-12 sm:pb-16 border-b border-espresso/15">
+          <div class="flex items-center justify-between text-[9px] font-mono uppercase tracking-wideEditorial text-stoneMuted">
+            <span>DOUBLE-PAGE FEATURE · LOOKBOOK &amp; OUTERWEAR</span>
+            <span>PP. 04 — 05</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            ${renderPhotoTile(items[5], 5, 'aspect-[4/4.3]', 'object-top', 'New Form')}
+            ${renderPhotoTile(items[6], 6, 'aspect-[4/4.3]', 'object-top', 'Follows Function')}
+          </div>
+        </div>
+      `;
+
+      // Spread 3: Closing 3-Plate Architectural Contact Sheet
+      const spreadThree = `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between text-[9px] font-mono uppercase tracking-wideEditorial text-stoneMuted">
+            <span>MONOCHROME FIELD &amp; CAMPAIGN ARCHIVE</span>
+            <span>PP. 06 — 07</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            ${renderPhotoTile(items[7], 7, 'aspect-[4/5]', 'object-top')}
+            ${renderPhotoTile(items[8], 8, 'aspect-[4/5]', 'object-top')}
+            ${renderPhotoTile(items[9], 9, 'aspect-[4/5]', 'object-top')}
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = `
+        <div class="max-w-6xl mx-auto bg-white/92 px-5 sm:px-10 md:px-14 py-8 sm:py-12 shadow-[0_24px_60px_-20px_rgba(20,19,18,0.16)] space-y-12 sm:space-y-16">
+          ${spreadOne}
+          ${spreadTwo}
+          ${spreadThree}
+
+          <!-- Back-Page Agency Colophon Inside the White Paper Margin -->
+          <div class="pt-8 border-t border-espresso/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-0.5">
+              <span class="font-mono text-[10px] uppercase tracking-wideEditorial text-bronze">Mustard Models · Direct Bookings &amp; Digital Comp Card</span>
+              <p class="font-serif text-xl text-espresso">
+                <a href="mailto:agency@bigmustard.co.uk" class="underline underline-offset-4 hover:text-bronze">agency@bigmustard.co.uk</a> · 0117 955 1964
+              </p>
+            </div>
+            <button onclick="openBookingWithSubject('Editorial / Commercial')" class="px-6 py-3 bg-espresso text-creamText text-[11px] uppercase tracking-editorial font-medium hover:bg-bronze transition-colors shrink-0">
+              Book Editorial &amp; Campaigns &rarr;
+            </button>
+          </div>
+        </div>
+      `;
     }
 
     // Multi-View Navigation with Pure Fade Transition
@@ -3162,50 +3319,6 @@
       }
       document.getElementById('booking-confirmation').classList.add('hidden');
       document.getElementById('booking-form').classList.remove('hidden');
-    }
-
-    // Showreel & Vocal Reel Modal
-    function openReelModal(index) {
-      const reel = ARTIST_CONFIG.reels[index];
-      if (!reel) return;
-
-      document.getElementById('reel-modal-tag').textContent = `${reel.tag} · ${reel.duration}`;
-      document.getElementById('reel-modal-title').textContent = reel.title;
-      document.getElementById('reel-modal-desc').textContent = reel.description;
-
-      const playerContainer = document.getElementById('reel-modal-player');
-      if (reel.embedUrl) {
-        playerContainer.innerHTML = `<iframe src="${reel.embedUrl}" class="w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${reel.title}"></iframe>`;
-      } else {
-        playerContainer.innerHTML = `
-          <div class="relative w-full h-full flex flex-col items-center justify-center">
-            <img src="${reel.thumbnail}" onerror="smartImgFallback(this, 'https://placehold.co/800x450/141312/F4F1EA?text=${encodeURIComponent(reel.title)}')" alt="${reel.title}" class="absolute inset-0 w-full h-full object-cover opacity-25" />
-            <div class="relative z-10 max-w-md space-y-4">
-              <span class="inline-block px-3.5 py-1 border border-goldAccent/50 text-[10px] uppercase tracking-editorial text-goldAccent">
-                Showreel Preview
-              </span>
-              <h4 class="font-serif text-2xl sm:text-3xl text-creamText">${reel.title}</h4>
-              <p class="text-xs text-white/65 leading-relaxed">
-                For direct casting screener access or representation inquiries, contact Gilbert and Payne Management or request a private link below.
-              </p>
-              <button onclick="closeReelModal(); openBookingWithSubject('Stage / Casting')" class="px-6 py-3 bg-creamText text-espresso text-[11px] uppercase tracking-editorial font-medium hover:bg-goldAccent transition-colors">
-                Request Screener Link
-              </button>
-            </div>
-          </div>
-        `;
-      }
-
-      document.getElementById('reel-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeReelModal() {
-      const modal = document.getElementById('reel-modal');
-      const playerContainer = document.getElementById('reel-modal-player');
-      if (playerContainer) playerContainer.innerHTML = '';
-      if (modal) modal.classList.add('hidden');
-      document.body.style.overflow = '';
     }
 
     // Lightbox Modal Controls
