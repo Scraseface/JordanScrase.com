@@ -15,14 +15,14 @@
   <meta property="og:title" content="JORDAN SCRASE — Productions · Stage · Live Music · Editorial" />
   <meta property="og:description" content="Creative production house and performance roster uniting international theatre, bespoke live concert music, and editorial storytelling." />
   <meta property="og:url" content="https://jordanscrase.com/" />
-  <meta property="og:image" content="https://jordanscrase.com/_V5A7855.jpg" />
+  <meta property="og:image" content="https://jordanscrase.com/_V5A7855_2.jpg" />
   <meta property="og:image:alt" content="Jordan Scrase — Editorial & Performance Portfolio" />
 
   <!-- Twitter / X Large Card Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="JORDAN SCRASE — Productions · Stage · Live Music · Editorial" />
   <meta name="twitter:description" content="Creative production house and performance roster uniting international theatre, bespoke live concert music, and editorial storytelling." />
-  <meta name="twitter:image" content="https://jordanscrase.com/_V5A7855.jpg" />
+  <meta name="twitter:image" content="https://jordanscrase.com/_V5A7855_2.jpg" />
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -85,9 +85,13 @@
         const variantUnderscore = b.endsWith('_2') ? b.slice(0, -2) : b + '_2';
         const variantHyphen = b.endsWith('-2') ? b.slice(0, -2) : b + '-2';
         const variantHyphenFour = b.endsWith('-4') ? b.slice(0, -2) : b + '-4';
+        const swapToHyphen = b.endsWith('_2') ? b.slice(0, -2) + '-2' : null;
+        const swapToUnderscore = b.endsWith('-2') ? b.slice(0, -2) + '_2' : null;
         if (!bases.includes(variantUnderscore)) bases.push(variantUnderscore);
         if (!bases.includes(variantHyphen)) bases.push(variantHyphen);
         if (!bases.includes(variantHyphenFour)) bases.push(variantHyphenFour);
+        if (swapToHyphen && !bases.includes(swapToHyphen)) bases.push(swapToHyphen);
+        if (swapToUnderscore && !bases.includes(swapToUnderscore)) bases.push(swapToUnderscore);
       });
 
       const candidates = [];
@@ -518,7 +522,7 @@
       web3formsAccessKey: "c2fe12d7-6c00-4880-8d92-67bacc780416",
       heroVideo: "JORDAN SOCIAL.MP4",
       summaryPortrait: "DSC_0391.jpeg",
-      modelHeaderImage: "_V5A7855.jpg",
+      modelHeaderImage: "_V5A7855_2.jpg",
       instagramUrl: "https://www.instagram.com/jscrasey/",
       instagramWidgetUrl: "",
 
@@ -702,14 +706,14 @@
           ]
         },
         {
-          src: "_V5A7855.jpg",
+          src: "_V5A7855_2.jpg",
           title: "Striped Linen Editorial",
           category: "Editorial",
           plateNo: "PLATE 02",
           stylingNote: "Relaxed vertical-stripe shirting on natural limestone",
           aspect: "aspect-[4/5]",
           album: [
-            { src: "_V5A7855.jpg", title: "Striped Linen Editorial I", category: "Editorial" },
+            { src: "_V5A7855_2.jpg", title: "Striped Linen Editorial I", category: "Editorial" },
             { src: "_V5A7857.jpg", title: "Striped Linen Editorial II", category: "Editorial" },
             { src: "_V5A7855-2.jpg", title: "Striped Linen Editorial III · Monochrome", category: "Editorial" },
             { src: "_V5A7857-2.jpg", title: "Striped Linen Editorial IV · Monochrome", category: "Editorial" }
@@ -1123,7 +1127,7 @@
                 <figure onclick="navigateToView('editorial')" class="sm:mt-28 lg:mt-36 group cursor-pointer">
                   <div class="aspect-[4/5] overflow-hidden bg-sand">
                     <img
-                      src="_V5A7855.jpg"
+                      src="_V5A7855_2.jpg"
                       onerror="smartImgFallback(this, 'https://placehold.co/900x1125/141312/F4F1EA?text=EDITORIAL')"
                       alt="Editorial &amp; Commercial Campaigns"
                       class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
@@ -1568,7 +1572,7 @@
       <div id="model-hero-stage" class="page-banner-hero">
         <div class="absolute inset-0 w-full h-full bg-espresso">
           <img
-            src="_V5A7855.jpg"
+            src="_V5A7855_2.jpg"
             onerror="smartImgFallback(this, '')"
             alt=""
             aria-hidden="true"
@@ -1576,10 +1580,10 @@
           />
           <div class="relative w-full h-full flex items-center justify-center">
             <img
-              src="_V5A7855.jpg"
+              src="_V5A7855_2.jpg"
               onerror="smartImgFallback(this, 'https://placehold.co/1600x900/141312/F4F1EA?text=EDITORIAL')"
               alt="Jordan Scrase — Editorial Catalogue Cover"
-              class="w-full md:w-[54vw] md:max-w-[760px] h-full object-cover object-[center_20%] md:[mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]"
+              class="w-full md:w-[62vw] md:max-w-[860px] h-full object-cover object-[center_18%] md:[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
             />
           </div>
         </div>
@@ -2860,9 +2864,7 @@
 
       const items = filteredItems;
 
-      // Spread 1 (Inspired by magazine.jpg):
-      // Left Page: Narrow editorial story column + tall vertical feature portrait
-      // Right Page: Dense 4-frame asymmetric contact sheet grid with crisp white gutters
+      // Spread 1: Narrow editorial story column + tall vertical feature portrait + 4-frame contact sheet
       const spreadOne = `
         <div class="magazine-spine-gutter grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pb-12 sm:pb-16 border-b border-espresso/15">
           <!-- Left Page (Cols 1-6): Narrow Editorial Text Column + Tall Feature Plate -->
@@ -2892,7 +2894,7 @@
             </div>
           </div>
 
-          <!-- Right Page (Cols 7-12): 2x2 Asymmetric Contact-Sheet Grid (Inspired by magazine.jpg right page) -->
+          <!-- Right Page (Cols 7-12): 2x2 Asymmetric Contact-Sheet Grid -->
           <div class="lg:col-span-6 lg:pl-4 grid grid-cols-2 gap-4 sm:gap-5 items-start">
             <div class="space-y-4 sm:space-y-5">
               ${renderPhotoTile(items[1], 1, 'aspect-[4/4.2]', 'object-top')}
@@ -2906,8 +2908,7 @@
         </div>
       `;
 
-      // Spread 2 (Inspired by maga.avif):
-      // Full-bleed double-spread editorial banners with bold display typography crossing the frames ("New Form" / "Follows Function")
+      // Spread 2: Double-page feature banners
       const spreadTwo = `
         <div class="magazine-spine-gutter space-y-5 pb-12 sm:pb-16 border-b border-espresso/15">
           <div class="flex items-center justify-between text-[9px] font-mono uppercase tracking-wideEditorial text-stoneMuted">
