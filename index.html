@@ -15,14 +15,14 @@
   <meta property="og:title" content="JORDAN SCRASE" />
   <meta property="og:description" content="Creative production house and performance roster uniting international theatre, bespoke live concert music, and editorial storytelling." />
   <meta property="og:url" content="https://jordanscrase.com/" />
-  <meta property="og:image" content="https://jordanscrase.com/_V5A7855-2.jpg" />
+  <meta property="og:image" content="https://jordanscrase.com/blueblack.jpg" />
   <meta property="og:image:alt" content="Jordan Scrase — Editorial & Performance Portfolio" />
 
   <!-- Twitter / X Large Card Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="JORDAN SCRASE" />
   <meta name="twitter:description" content="Creative production house and performance roster uniting international theatre, bespoke live concert music, and editorial storytelling." />
-  <meta name="twitter:image" content="https://jordanscrase.com/_V5A7855-2.jpg" />
+  <meta name="twitter:image" content="https://jordanscrase.com/blueblack.jpg" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -60,7 +60,9 @@
       }
     };
 
-    // Universal Image Extension & Variant Resolver (.png, .PNG, .jpg, .JPG, .jpeg, .JPEG, .webp, _2, -2, -4)
+    // Universal Image Extension & Variant Resolver
+    // Checks matching extension case first, URL encoding (%20, %28, %29), -2/_2 swaps,
+    // browser "(1)" copy suffixes, and leading-underscore removal (e.g. GitHub Pages/Jekyll).
     window.smartImgFallback = function(imgEl, placeholderUrl) {
       if (!imgEl) return;
       if (!imgEl.dataset.origSrc) {
@@ -74,36 +76,111 @@
       const cleanSrc = origSrc.split('?')[0];
       const lastDot = cleanSrc.lastIndexOf('.');
       const lastSlash = cleanSrc.lastIndexOf('/');
+      const dir = lastSlash > -1 ? cleanSrc.slice(0, lastSlash + 1) : '';
       const hasExt = lastDot > lastSlash;
-      const base = hasExt ? cleanSrc.slice(0, lastDot) : cleanSrc;
+      const nameOnly = hasExt ? cleanSrc.slice(lastSlash + 1, lastDot) : cleanSrc.slice(lastSlash + 1);
+      const origExt = hasExt ? cleanSrc.slice(lastDot) : '';
 
-      const exts = ['.png', '.PNG', '.jpg', '.JPG', '.jpeg', '.JPEG', '.webp', '.WEBP'];
-      const rawBases = [base, base.normalize('NFC'), base.normalize('NFD')];
-      const bases = [];
-      rawBases.forEach(b => {
-        const variants = [b];
-        if (b.includes('#')) variants.push(b.replace(/#/g, '%23'));
-        if (b.includes('%23')) variants.push(b.replace(/%23/g, '#'));
-        if (b.includes(' ')) variants.push(b.replace(/ /g, '%20'));
-        variants.forEach(v => {
-          if (!bases.includes(v)) bases.push(v);
-          const variantUnderscore = v.endsWith('_2') ? v.slice(0, -2) : v + '_2';
-          const variantHyphen = v.endsWith('-2') ? v.slice(0, -2) : v + '-2';
-          const variantHyphenFour = v.endsWith('-4') ? v.slice(0, -2) : v + '-4';
-          if (!bases.includes(variantUnderscore)) bases.push(variantUnderscore);
-          if (!bases.includes(variantHyphen)) bases.push(variantHyphen);
-          if (!bases.includes(variantHyphenFour)) bases.push(variantHyphenFour);
-        });
+      // Decode first to avoid double-encoding paths that already contain %20 etc.
+      let decodedName = nameOnly;
+      try {
+        decodedName = decodeURIComponent(nameOnly);
+      } catch (e) {
+        decodedName = nameOnly;
+      }
+
+      // Build ordered unique filename bases (highest likelihood first)
+      const primaryNames = [];
+      const secondaryNames = [];
+      const pushUnique = (arr, val) => {
+        if (val && !primaryNames.includes(val) && !secondaryNames.includes(val)) {
+          arr.push(val);
+        }
+      };
+
+      const rawSeeds = [decodedName, decodedName.normalize('NFC'), decodedName.normalize('NFD')];
+      rawSeeds.forEach(raw => {
+        pushUnique(primaryNames, raw);
+
+        // Encoded variants for spaces, parentheses, and hashes
+        const encSpaces = raw.replace(/ /g, '%20').replace(/#/g, '%23');
+        const encStrict = encSpaces.replace(/\(/g, '%28').replace(/\)/g, '%29');
+        pushUnique(primaryNames, encSpaces);
+        pushUnique(primaryNames, encStrict);
+
+        // Swap -2 and _2 suffixes so _V5A7855-2 tries _V5A7855_2 before falling back to _V5A7855
+        if (raw.endsWith('-2')) pushUnique(primaryNames, raw.slice(0, -2) + '_2');
+        if (raw.endsWith('_2')) pushUnique(primaryNames, raw.slice(0, -2) + '-2');
+
+        // Handle duplicate suffixes such as " (1)"
+        if (/ ?\(\d+\)$/.test(raw)) {
+          const stripped = raw.replace(/ ?\(\d+\)$/, '');
+          const noSpace = raw.replace(/ \((\d+)\)$/, '($1)');
+          const dashCopy = raw.replace(/ \((\d+)\)$/, '-$1');
+          const underCopy = raw.replace(/ \((\d+)\)$/, '_$1');
+          pushUnique(primaryNames, stripped);
+          pushUnique(primaryNames, noSpace);
+          pushUnique(primaryNames, dashCopy);
+          pushUnique(primaryNames, underCopy);
+          if (stripped.endsWith('-2')) pushUnique(primaryNames, stripped.slice(0, -2) + '_2');
+          if (stripped.endsWith('_2')) pushUnique(primaryNames, stripped.slice(0, -2) + '-2');
+        }
+
+        // Try dropping a leading underscore (e.g. if renamed to bypass Jekyll)
+        if (raw.startsWith('_')) {
+          const noLead = raw.slice(1);
+          pushUnique(primaryNames, noLead);
+          pushUnique(primaryNames, noLead.replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29'));
+          if (noLead.endsWith('-2')) pushUnique(primaryNames, noLead.slice(0, -2) + '_2');
+          if (noLead.endsWith('_2')) pushUnique(primaryNames, noLead.slice(0, -2) + '-2');
+          if (/ ?\(\d+\)$/.test(noLead)) {
+            pushUnique(primaryNames, noLead.replace(/ ?\(\d+\)$/, ''));
+          }
+        }
+
+        // Last-resort variants without -2 / _2 / -4 suffix
+        const baseNoCopy = raw.replace(/ ?\(\d+\)$/, '');
+        if (baseNoCopy.endsWith('_2') || baseNoCopy.endsWith('-2') || baseNoCopy.endsWith('-4')) {
+          const trimmed = baseNoCopy.slice(0, -2);
+          pushUnique(secondaryNames, trimmed);
+          if (trimmed.startsWith('_')) pushUnique(secondaryNames, trimmed.slice(1));
+        }
       });
 
+      // Prioritise matching extension family first (.jpg/.JPG/.jpeg/.JPEG before .png/.webp)
+      const allExts = ['.jpg', '.JPG', '.jpeg', '.JPEG', '.png', '.PNG', '.webp', '.WEBP'];
+      const origExtLower = origExt.toLowerCase();
+      const firstExts = [];
+      const restExts = [];
+      if (origExt) firstExts.push(origExt);
+      allExts.forEach(ext => {
+        if (firstExts.includes(ext)) return;
+        if (origExtLower && ext.toLowerCase() === origExtLower) {
+          firstExts.push(ext);
+        } else {
+          restExts.push(ext);
+        }
+      });
+      const orderedExts = [...firstExts, ...restExts];
+
       const candidates = [];
-      bases.forEach(b => {
-        exts.forEach(ext => {
-          const candidate = b + ext;
-          if (candidate !== origSrc && !candidates.includes(candidate)) {
-            candidates.push(candidate);
-          }
-        });
+      const addCandidate = (c) => {
+        if (c && c !== origSrc && !candidates.includes(c)) {
+          candidates.push(c);
+        }
+      };
+
+      // Pass 1: primary names with most likely extensions
+      primaryNames.forEach(name => {
+        orderedExts.slice(0, 4).forEach(ext => addCandidate(dir + name + ext));
+      });
+      // Pass 2: secondary names with most likely extensions
+      secondaryNames.forEach(name => {
+        orderedExts.slice(0, 4).forEach(ext => addCandidate(dir + name + ext));
+      });
+      // Pass 3: remaining extensions on primary names
+      primaryNames.forEach(name => {
+        orderedExts.slice(4).forEach(ext => addCandidate(dir + name + ext));
       });
 
       if (idx < candidates.length) {
@@ -111,6 +188,9 @@
         imgEl.src = candidates[idx];
       } else {
         imgEl.onerror = null;
+        if (window.console && typeof console.warn === 'function') {
+          console.warn('[Image not found]', origSrc, '— check exact filename, case, folder, or GitHub Pages .nojekyll file.');
+        }
         if (placeholderUrl) {
           imgEl.src = placeholderUrl;
         }
@@ -1038,7 +1118,7 @@
       web3formsAccessKey: "c2fe12d7-6c00-4880-8d92-67bacc780416",
       heroVideo: "JORDAN SOCIAL.MP4",
       summaryPortrait: "DSC_0391.jpeg",
-      modelHeaderImage: "_V5A7855-2.jpg",
+      modelHeaderImage: "blueblack.jpg",
       instagramUrl: "https://www.instagram.com/jscrasey/",
       spotlightUrl: "https://app.spotlight.com/profile",
 
@@ -1376,29 +1456,29 @@
       // Editorial & Commercial Portfolio Series (9 Series)
       portfolio: [
         {
-          src: "_V5A7571.jpg",
+          src: "shirt.jpg",
           title: "Theatrical & Commercial Headshots",
           category: "Headshots",
           plateNo: "Nº001",
           stylingNote: "Natural-light studio headshots for stage, screen & casting",
           aspect: "aspect-[4/5]",
           album: [
-            { src: "_V5A7571.jpg", title: "Headshot I · Studio Portrait", category: "Headshots" },
+            { src: "shirt.jpg", title: "Headshot I · Studio Portrait", category: "Headshots" },
             { src: "_V5A7577.jpg", title: "Headshot II · Studio Portrait", category: "Headshots" }
           ]
         },
         {
-          src: "_V5A7855-2.jpg",
+          src: "blueblack.jpg",
           title: "Striped Linen Editorial",
           category: "Editorial",
           plateNo: "Nº002",
           stylingNote: "Relaxed vertical-stripe shirting on natural limestone",
           aspect: "aspect-[4/5]",
           album: [
-            { src: "_V5A7855-2.jpg", title: "Striped Linen Editorial I · Monochrome", category: "Editorial" },
-            { src: "_V5A7855.jpg", title: "Striped Linen Editorial II · Colour", category: "Editorial" },
-            { src: "_V5A7857.jpg", title: "Striped Linen Editorial III · Colour", category: "Editorial" },
-            { src: "_V5A7857-2 (1).jpg", title: "Striped Linen Editorial IV · Monochrome", category: "Editorial" }
+            { src: "blueblack.jpg", title: "Striped Linen Editorial I · Monochrome", category: "Editorial" },
+            { src: "blue.jpg", title: "Striped Linen Editorial II · Colour", category: "Editorial" },
+            { src: "blue2.jpg", title: "Striped Linen Editorial III · Colour", category: "Editorial" },
+            { src: "blue2black.jpg", title: "Striped Linen Editorial IV · Monochrome", category: "Editorial" }
           ]
         },
         {
@@ -1416,42 +1496,18 @@
           ]
         },
         {
-          src: "DSC_0654.jpg",
-          title: "Tailored Noir & Stone Wall",
-          category: "Editorial",
-          plateNo: "Nº004",
-          stylingNote: "Bespoke brocade dinner jacket & bow tie against masonry",
-          aspect: "aspect-[4/5]",
-          album: [
-            { src: "DSC_0654.jpg", title: "Tailored Noir & Stone Wall I", category: "Editorial" },
-            { src: "DSC_0644.jpg", title: "Tailored Noir & Stone Wall II · Monochrome", category: "Editorial" },
-            { src: "7CDB32B3-BF34-405E-BB3B-86B13F35A3A9.jpg", title: "Tailored Noir — Seated Bowtie Portrait", category: "Editorial" }
-          ]
-        },
-        {
-          src: "DSC_0497.jpeg",
-          title: "Streetwear & Skate Lookbook",
-          category: "Commercial",
-          plateNo: "Nº006",
-          stylingNote: "Graphic skatewear & relaxed urban separates in motion",
-          aspect: "aspect-[4/5]",
-          album: [
-            { src: "DSC_0497.jpeg", title: "Streetwear & Skate Lookbook I · Checkerboard", category: "Commercial" },
-            { src: "Copy of DSC_0589.jpg", title: "Streetwear & Skate Lookbook II · Street", category: "Commercial" },
-            { src: "DSC_0606.jpg", title: "Streetwear & Skate Lookbook III · Monochrome Skate", category: "Commercial" }
-          ]
-        },
-        {
-          src: "_V5A7781.jpg",
+          src: "jacket.jpg",
           title: "Autumn Outerwear & Architecture",
           category: "Editorial",
           plateNo: "Nº007",
           stylingNote: "Heavyweight wool coats against brutalist concrete",
           aspect: "aspect-[4/5]",
           album: [
-            { src: "_V5A7781.jpg", title: "Concrete & Wool Outerwear I", category: "Editorial" },
-            { src: "_V5A7777.jpg", title: "Concrete & Wool Outerwear II", category: "Editorial" },
-            { src: "_V5A7790-4.jpg", title: "Concrete & Wool Outerwear III", category: "Editorial" }
+            { src: "jacket.jpg", title: "Concrete & Wool Outerwear I", category: "Editorial" },
+            { src: "jacket close.jpg", title: "Concrete & Wool Outerwear II", category: "Editorial" },
+            { src: "jacketblack.jpg", title: "Concrete & Wool Outerwear III · Monochrome", category: "Editorial" },
+            { src: "jacketlean.jpg", title: "Concrete & Wool Outerwear IV", category: "Editorial" },
+            { src: "jackethead.jpg", title: "Concrete & Wool Outerwear V · Portrait", category: "Editorial" }
           ]
         },
         {
@@ -1751,7 +1807,7 @@
                   <figure onclick="navigateToView('editorial')" class="glide-reveal sm:mt-12 lg:mt-16 group cursor-pointer">
                     <div class="aspect-[4/5] overflow-hidden bg-sand">
                       <img
-                        src="_V5A7855-2.jpg"
+                        src="blueblack.jpg"
                         onerror="smartImgFallback(this, 'https://placehold.co/900x1125/0A0A0A/FFFFFF?text=EDITORIAL')"
                         alt="Editorial &amp; Commercial Campaigns"
                         class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
@@ -2111,7 +2167,7 @@
       <div id="model-hero-stage" class="page-banner-hero">
         <div class="absolute inset-0 w-full h-full bg-espresso">
           <img
-            src="_V5A7855-2.jpg"
+            src="blueblack.jpg"
             onerror="smartImgFallback(this, 'https://placehold.co/1600x900/0A0A0A/FFFFFF?text=EDITORIAL')"
             alt="Jordan Scrase — Editorial"
             class="w-full h-full object-cover object-top contrast-105 brightness-90"
