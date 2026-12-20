@@ -1120,7 +1120,7 @@
       web3formsAccessKey: "c2fe12d7-6c00-4880-8d92-67bacc780416",
       heroVideo: "JORDAN SOCIAL.MP4",
       summaryPortrait: "DSC_0391.jpg",
-      modelHeaderImage: "blueblack.jpg",
+      modelHeaderImage: "blue.jpg",
       instagramUrl: "https://www.instagram.com/jscrasey/",
       spotlightUrl: "https://app.spotlight.com/profile",
 
@@ -2167,15 +2167,41 @@
          =================================================================== -->
     <section id="section-model" class="hidden scroll-mt-0">
       <div id="model-hero-stage" class="page-banner-hero">
-        <div class="absolute inset-0 w-full h-full bg-espresso">
+        <div class="absolute inset-0 w-full h-full bg-espresso overflow-hidden">
+          <!-- Faded Mirror Backdrop Layer (Fills Left & Right Sides Seamlessly) -->
+          <div class="absolute inset-0 flex pointer-events-none select-none overflow-hidden">
+            <img loading="lazy" decoding="async"
+              src="blue.jpg"
+              onerror="smartImgFallback(this, 'https://placehold.co/800x900/0A0A0A/FFFFFF?text=EDITORIAL')"
+              alt=""
+              aria-hidden="true"
+              class="w-1/2 h-full object-cover object-right scale-x-[-1] blur-2xl opacity-55 brightness-75 saturate-110"
+            />
+            <img loading="lazy" decoding="async"
+              src="blue.jpg"
+              onerror="smartImgFallback(this, 'https://placehold.co/800x900/0A0A0A/FFFFFF?text=EDITORIAL')"
+              alt=""
+              aria-hidden="true"
+              class="w-1/2 h-full object-cover object-left scale-x-[-1] blur-2xl opacity-55 brightness-75 saturate-110"
+            />
+          </div>
+
+          <!-- Soft Side-to-Centre Vignette Fade -->
+          <div
+            class="absolute inset-0 pointer-events-none"
+            style="background: linear-gradient(to right, rgba(10,10,10,0.68) 0%, rgba(10,10,10,0.18) 28%, rgba(10,10,10,0.18) 72%, rgba(10,10,10,0.68) 100%);"
+          ></div>
+
+          <!-- Main Centred Coloured Blue Shirt Portrait (Full Image Visible) -->
           <img loading="lazy" decoding="async"
-            src="blueblack.jpg"
+            src="blue.jpg"
             onerror="smartImgFallback(this, 'https://placehold.co/1600x900/0A0A0A/FFFFFF?text=EDITORIAL')"
             alt="Jordan Scrase — Editorial"
-            class="w-full h-full object-cover object-top contrast-105 brightness-90"
+            class="relative z-10 w-full h-full object-contain object-center contrast-105 brightness-95"
+            style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);"
           />
         </div>
-        <div class="absolute inset-0 bg-black/45 pointer-events-none"></div>
+        <div class="absolute inset-0 z-10 bg-black/25 pointer-events-none"></div>
 
         <div id="model-morph-logo-wrap" class="page-banner-title-wrap flex flex-col items-center text-center px-6">
           <h2 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal uppercase tracking-editorial text-creamText whitespace-nowrap">
